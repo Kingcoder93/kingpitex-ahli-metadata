@@ -1,0 +1,2959 @@
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import {
+  ShieldCheck,
+  LayoutDashboard,
+  ClipboardCheck,
+  History,
+  Settings,
+  Globe,
+  Database,
+  LogOut,
+  Menu,
+  X,
+  Copy,
+  Check,
+  Download,
+  Trash2,
+  AlertTriangle,
+  CheckCircle2,
+  RefreshCw,
+  Search,
+  ChevronRight,
+  Lock,
+  Server,
+  Gauge,
+  Calendar,
+  FileText,
+  Sparkles,
+  ArrowLeft,
+  Eye,
+  BookOpen,
+  Wifi,
+} from 'lucide-react';
+
+// ============================================================================
+// 1. APP METADATA & 8 ISOLATED SPECIALIZATIONS
+// ============================================================================
+const APP_META = {
+  name: 'KINGPITEX AHLI METADATA',
+  version: 'V1.0',
+  tagline: 'YouTube Metadata QC Publisher • Zero-Cost Cloudflare + Gemini Free Tier',
+};
+
+const DB_CONFIG = {
+  name: 'KINGPITEX_LocalDB',
+  version: 1,
+};
+
+const DEFAULT_APP_SETTINGS = {
+  defaultHistorySort: 'newest',
+  historyPageSize: 10,
+  showLimitedVerificationNotice: true,
+  backendEndpointUrl: 'https://kingpitex-ahli-metadata-api.alvianutama23.workers.dev',
+  zeroCostGuardEnabled: true,
+  weeklyCronSchedule: 'Every Sunday 02:00 UTC (Cloudflare Workers Cron)',
+};
+
+const SPECIALIZATIONS = [
+  {
+    id: 'mlbb-short',
+    backendId: 'mlbb_short',
+    channelId: 'mlbb',
+    channelName: 'Mobile Legends',
+    channelShort: 'MLBB',
+    label: 'Mobile Legends Short',
+    format: 'Shorts',
+    defaultLanguage: 'id',
+    defaultLanguageLabel: 'Indonesian',
+    badgeColor: 'bg-blue-100 text-blue-800 border-blue-200',
+    focus: 'MLBB gameplay singkat, epic moments, hero highlights, combo, build, hook cepat.',
+    forbiddenTerms: ['magic chess', 'mcgg', 'commander', 'synergy', 'stickman', 'pz ego'],
+    recommendedTags: ['mobile legends', 'mlbb', 'mlbb shorts', 'mobile legends bang bang'],
+  },
+  {
+    id: 'mlbb-long',
+    backendId: 'mlbb_long',
+    channelId: 'mlbb',
+    channelName: 'Mobile Legends',
+    channelShort: 'MLBB',
+    label: 'Mobile Legends Long-form',
+    format: 'Long-form',
+    defaultLanguage: 'id',
+    defaultLanguageLabel: 'Indonesian',
+    badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+    focus: 'MLBB gameplay penuh, tutorial, strategi, hero guide, build, rank gameplay, analisis.',
+    forbiddenTerms: ['magic chess', 'mcgg', 'commander', 'synergy', 'stickman', 'pz ego'],
+    recommendedTags: ['mobile legends', 'mlbb', 'tutorial mlbb', 'gameplay mobile legends'],
+  },
+  {
+    id: 'mcgg-short',
+    backendId: 'mcgg_short',
+    channelId: 'mcgg',
+    channelName: 'Magic Chess Go Go',
+    channelShort: 'MCGG',
+    label: 'Magic Chess Short',
+    format: 'Shorts',
+    defaultLanguage: 'id',
+    defaultLanguageLabel: 'Indonesian',
+    badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
+    focus: 'Magic Chess Go Go, commander, synergy, hero, combo, formation, momen kemenangan/kejutan.',
+    forbiddenTerms: ['ranked mythic 5v5', 'jungler', 'roamer', 'gold lane', 'stickman', 'pz ego'],
+    recommendedTags: ['magic chess', 'magic chess go go', 'mcgg', 'synergy magic chess'],
+  },
+  {
+    id: 'mcgg-long',
+    backendId: 'mcgg_long',
+    channelId: 'mcgg',
+    channelName: 'Magic Chess Go Go',
+    channelShort: 'MCGG',
+    label: 'Magic Chess Long-form',
+    format: 'Long-form',
+    defaultLanguage: 'id',
+    defaultLanguageLabel: 'Indonesian',
+    badgeColor: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
+    focus: 'Magic Chess Go Go, strategi permainan, commander, synergy, formation, combo, build, tutorial.',
+    forbiddenTerms: ['ranked mythic 5v5', 'jungler', 'roamer', 'gold lane', 'stickman', 'pz ego'],
+    recommendedTags: ['magic chess', 'magic chess go go', 'strategi magic chess', 'commander mcgg'],
+  },
+  {
+    id: 'pz-ego-short',
+    backendId: 'pzego_short',
+    channelId: 'pzego',
+    channelName: 'PZ EGO',
+    channelShort: 'PZ EGO',
+    label: 'PZ EGO Short',
+    format: 'Shorts',
+    defaultLanguage: 'id',
+    defaultLanguageLabel: 'Indonesian',
+    badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
+    focus: 'Misteri, sains, luar angkasa, sejarah kuno, laut dalam, fenomena alam. Bedakan fakta vs teori.',
+    forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'stickman'],
+    recommendedTags: ['fakta unik', 'misteri', 'sains', 'sejarah', 'pz ego'],
+  },
+  {
+    id: 'pz-ego-long',
+    backendId: 'pzego_long',
+    channelId: 'pzego',
+    channelName: 'PZ EGO',
+    channelShort: 'PZ EGO',
+    label: 'PZ EGO Long-form',
+    format: 'Long-form',
+    defaultLanguage: 'id',
+    defaultLanguageLabel: 'Indonesian',
+    badgeColor: 'bg-orange-100 text-orange-800 border-orange-200',
+    focus: 'Dokumenter pengetahuan, misteri, sejarah, sains, fenomena alam. Akurat, tidak mengarang fakta.',
+    forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'stickman'],
+    recommendedTags: ['dokumenter', 'misteri dunia', 'sains populer', 'sejarah kuno', 'pz ego'],
+  },
+  {
+    id: 'stickman-short',
+    backendId: 'stickman_short',
+    channelId: 'stickman',
+    channelName: 'CYBER STICKMAN 007',
+    channelShort: 'CS007',
+    label: 'CYBER STICKMAN 007 Short',
+    format: 'Shorts',
+    defaultLanguage: 'en',
+    defaultLanguageLabel: 'English',
+    badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    focus: '2D Stickman animation, fighting, action stories, visual storytelling. Natural English, not gaming/AI video.',
+    forbiddenTerms: ['mobile legends', 'magic chess', 'gameplay', 'ai video', 'ai generated', 'fakta unik'],
+    recommendedTags: ['stickman animation', '2d animation', 'stickman fight', 'action shorts'],
+  },
+  {
+    id: 'stickman-long',
+    backendId: 'stickman_long',
+    channelId: 'stickman',
+    channelName: 'CYBER STICKMAN 007',
+    channelShort: 'CS007',
+    label: 'CYBER STICKMAN 007 Long-form',
+    format: 'Long-form',
+    defaultLanguage: 'en',
+    defaultLanguageLabel: 'English',
+    badgeColor: 'bg-teal-100 text-teal-800 border-teal-200',
+    focus: '2D Stickman action animation, fighting stories, character battles, visual storytelling. Natural English.',
+    forbiddenTerms: ['mobile legends', 'magic chess', 'gameplay', 'ai video', 'ai generated', 'fakta unik'],
+    recommendedTags: ['stickman animation', 'stickman fight', '2d action animation', 'animated short film'],
+  },
+];
+
+const WORKER_SPEC_TO_BACKEND = Object.fromEntries(
+  SPECIALIZATIONS.map((s) => [s.id, s.backendId])
+);
+
+const WORKER_SPEC_FROM_BACKEND = Object.fromEntries(
+  SPECIALIZATIONS.map((s) => [s.backendId, s.id])
+);
+
+const WORKER_TOKEN_KEY = 'kingpitex_amng_token';
+const WORKER_EMAIL_KEY = 'kingpitex_amng_email';
+
+// ============================================================================
+// 2. CRYPTO, WORKER API CLIENT & INDEXEDDB LOCAL FALLBACK
+// ============================================================================
+async function hashPasswordPBKDF2(password, existingSalt = null) {
+  const salt = existingSalt || crypto.randomUUID();
+  const enc = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(password),
+    { name: 'PBKDF2' },
+    false,
+    ['deriveBits']
+  );
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: enc.encode(salt), iterations: 100000, hash: 'SHA-256' },
+    keyMaterial,
+    256
+  );
+  const hash = Array.from(new Uint8Array(bits))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  return { salt, hash };
+}
+
+function getStoredWorkerToken() {
+  return localStorage.getItem(WORKER_TOKEN_KEY) || sessionStorage.getItem(WORKER_TOKEN_KEY) || '';
+}
+
+function setStoredWorkerToken(token, email) {
+  if (token) {
+    localStorage.setItem(WORKER_TOKEN_KEY, token);
+    sessionStorage.setItem(WORKER_TOKEN_KEY, token);
+  }
+  if (email) {
+    localStorage.setItem(WORKER_EMAIL_KEY, email);
+    sessionStorage.setItem(WORKER_EMAIL_KEY, email);
+  }
+}
+
+function clearStoredWorkerToken() {
+  localStorage.removeItem(WORKER_TOKEN_KEY);
+  localStorage.removeItem(WORKER_EMAIL_KEY);
+  sessionStorage.removeItem(WORKER_TOKEN_KEY);
+  sessionStorage.removeItem(WORKER_EMAIL_KEY);
+}
+
+async function workerFetch(baseUrl, path, options = {}) {
+  const cleanBase = String(baseUrl || '').replace(/\/+$/, '');
+  if (!cleanBase) throw new Error('Backend Worker URL is not configured.');
+  const token = getStoredWorkerToken();
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(options.headers || {}),
+  };
+  const res = await fetch(`${cleanBase}${path}`, {
+    ...options,
+    headers,
+  });
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {
+    data = null;
+  }
+  if (!res.ok) {
+    throw new Error(data?.error || `Worker API error (${res.status})`);
+  }
+  return data;
+}
+
+class KingpitexLocalDB {
+  constructor() {
+    this.db = null;
+  }
+
+  async open() {
+    if (this.db) return this.db;
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_CONFIG.name, DB_CONFIG.version);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('owner')) db.createObjectStore('owner', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('history')) db.createObjectStore('history', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('seo_knowledge')) db.createObjectStore('seo_knowledge', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('research_logs')) db.createObjectStore('research_logs', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'key' });
+        if (!db.objectStoreNames.contains('models')) db.createObjectStore('models', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('usage')) db.createObjectStore('usage', { keyPath: 'dateKey' });
+      };
+      req.onsuccess = (e) => {
+        this.db = e.target.result;
+        resolve(this.db);
+      };
+      req.onerror = () => reject(new Error('Gagal membuka IndexedDB lokal.'));
+    });
+  }
+
+  async _tx(storeName, mode, fn) {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, mode);
+      const store = tx.objectStore(storeName);
+      const req = fn(store);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error(`DB error on ${storeName}`));
+    });
+  }
+
+  async seedDefaults() {
+    const existingSettings = await this._tx('settings', 'readonly', (s) => s.get('app'));
+    if (!existingSettings) {
+      await this._tx('settings', 'readwrite', (s) => s.put({ key: 'app', value: DEFAULT_APP_SETTINGS }));
+    }
+    const existingModels = await this._tx('models', 'readonly', (s) => s.getAll());
+    if (!existingModels || existingModels.length === 0) {
+      const defaultModels = [
+        {
+          id: 'gemini-3.8-flash',
+          name: 'Gemini 3.8 Flash (Free Tier)',
+          provider: 'Google AI Studio',
+          freeTierVerified: true,
+          dailyLimit: 1500,
+          active: true,
+        },
+        {
+          id: 'auto-discovery-flash',
+          name: 'Auto-Discovery Gemini Flash/Lite (Free Tier Fallback)',
+          provider: 'Google AI Studio',
+          freeTierVerified: true,
+          dailyLimit: 1500,
+          active: false,
+        },
+      ];
+      for (const m of defaultModels) {
+        await this._tx('models', 'readwrite', (s) => s.put(m));
+      }
+    }
+    const existingKB = await this._tx('seo_knowledge', 'readonly', (s) => s.getAll());
+    if (!existingKB || existingKB.length === 0) {
+      const seeds = [
+        {
+          id: 'kb-mlbb-1',
+          specializationId: 'mlbb-short',
+          topic: 'Hook Cepat MLBB Shorts',
+          patternSummary: 'Judul <= 65 karakter dengan nama Hero + momen kunci meningkatkan CTR Shorts.',
+          sourceType: 'Internal QC Baseline',
+          updatedAt: new Date().toISOString(),
+        },
+        {
+          id: 'kb-mcgg-1',
+          specializationId: 'mcgg-long',
+          topic: 'Struktur Strategi Magic Chess Go Go',
+          patternSummary: 'Sebutkan Commander + Synergy inti di judul dan 2 baris pertama deskripsi.',
+          sourceType: 'Internal QC Baseline',
+          updatedAt: new Date().toISOString(),
+        },
+        {
+          id: 'kb-pzego-1',
+          specializationId: 'pz-ego-long',
+          topic: 'Kejujuran Fakta vs Teori PZ EGO',
+          patternSummary: 'Hindari clickbait palsu; bedakan fakta ilmiah dan hipotesis secara jelas.',
+          sourceType: 'Internal QC Baseline',
+          updatedAt: new Date().toISOString(),
+        },
+        {
+          id: 'kb-stickman-1',
+          specializationId: 'stickman-short',
+          topic: 'Natural English Animation Positioning',
+          patternSummary: 'Gunakan istilah 2D Stickman Animation & Action Fight; hindari kata gaming/AI video.',
+          sourceType: 'Internal QC Baseline',
+          updatedAt: new Date().toISOString(),
+        },
+      ];
+      for (const kb of seeds) {
+        await this._tx('seo_knowledge', 'readwrite', (s) => s.put(kb));
+      }
+    }
+  }
+
+  async getOwner() {
+    return this._tx('owner', 'readonly', (s) => s.get(1));
+  }
+
+  async createOwnerOnce(owner) {
+    const existing = await this.getOwner();
+    if (existing) throw new Error('Owner account already exists.');
+    return this._tx('owner', 'readwrite', (s) => s.put({ id: 1, ...owner }));
+  }
+
+  async getSettings() {
+    const rec = await this._tx('settings', 'readonly', (s) => s.get('app'));
+    return { ...DEFAULT_APP_SETTINGS, ...(rec?.value || {}) };
+  }
+
+  async saveSettings(newSettings) {
+    const merged = { ...DEFAULT_APP_SETTINGS, ...newSettings };
+    await this._tx('settings', 'readwrite', (s) => s.put({ key: 'app', value: merged }));
+    return merged;
+  }
+
+  async getAllHistory() {
+    const rows = await this._tx('history', 'readonly', (s) => s.getAll());
+    return (rows || []).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  }
+
+  async getHistoryCount() {
+    const rows = await this.getAllHistory();
+    return rows.length;
+  }
+
+  async getHistoryById(id) {
+    return this._tx('history', 'readonly', (s) => s.get(id));
+  }
+
+  async saveHistoryRecord(record) {
+    return this._tx('history', 'readwrite', (s) => s.put(record));
+  }
+
+  async deleteHistoryById(id) {
+    return this._tx('history', 'readwrite', (s) => s.delete(id));
+  }
+
+  async clearAllHistory() {
+    return this._tx('history', 'readwrite', (s) => s.clear());
+  }
+
+  async getSeoKnowledge() {
+    return (await this._tx('seo_knowledge', 'readonly', (s) => s.getAll())) || [];
+  }
+
+  async getResearchLogs() {
+    const rows = (await this._tx('research_logs', 'readonly', (s) => s.getAll())) || [];
+    return rows.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  }
+
+  async getModels() {
+    return (await this._tx('models', 'readonly', (s) => s.getAll())) || [];
+  }
+
+  async setActiveModel(modelId) {
+    const all = await this.getModels();
+    for (const m of all) {
+      await this._tx('models', 'readwrite', (s) => s.put({ ...m, active: m.id === modelId }));
+    }
+    return this.getModels();
+  }
+
+  async getUsage() {
+    const today = new Date().toISOString().slice(0, 10);
+    const rec = await this._tx('usage', 'readonly', (s) => s.get(today));
+    return rec || { dateKey: today, requestsLogged: 0, inputTokens: 0, outputTokens: 0, configuredDailyBudget: 1500 };
+  }
+
+  async recordUsageDelta({ requests = 1, inputTokens = 0, outputTokens = 0 }) {
+    const cur = await this.getUsage();
+    const updated = {
+      ...cur,
+      requestsLogged: cur.requestsLogged + requests,
+      inputTokens: cur.inputTokens + inputTokens,
+      outputTokens: cur.outputTokens + outputTokens,
+    };
+    await this._tx('usage', 'readwrite', (s) => s.put(updated));
+    return updated;
+  }
+}
+
+const kingpitexDB = new KingpitexLocalDB();
+
+// ============================================================================
+// 3. METADATA PARSER, VALIDATOR & LOCAL FALLBACK 4-STAGE QC ENGINE
+// ============================================================================
+function getScoreBand(score) {
+  if (score >= 85) return 'Publish Ready';
+  if (score >= 70) return 'Good / Needs Polish';
+  if (score >= 50) return 'Fair / Risky';
+  return 'Hold / Major Fix Needed';
+}
+
+function validatePublishingPackage(pkg) {
+  const titleLen = (pkg.title || '').trim().length;
+  const descLen = (pkg.description || '').trim().length;
+  const tagsLen = (pkg.tags || '').trim().length;
+  const hashtagCount = (pkg.hashtags || '')
+    .split(/\s+/)
+    .filter((t) => t.startsWith('#') && t.length > 1).length;
+
+  const checks = [
+    {
+      key: 'title',
+      label: 'Title Limit (<= 100 chars)',
+      passed: titleLen > 0 && titleLen <= 100,
+      detail: `${titleLen}/100 chars`,
+    },
+    {
+      key: 'description',
+      label: 'Description Limit (<= 5000 chars)',
+      passed: descLen > 0 && descLen <= 5000,
+      detail: `${descLen}/5000 chars`,
+    },
+    {
+      key: 'tags',
+      label: 'Combined Tags (<= 500 chars)',
+      passed: tagsLen <= 500,
+      detail: `${tagsLen}/500 chars`,
+    },
+    {
+      key: 'hashtags',
+      label: 'Hashtags Limit (<= 60 hashtags)',
+      passed: hashtagCount <= 60,
+      detail: `${hashtagCount} hashtag(s)`,
+    },
+  ];
+
+  return {
+    checks,
+    allPassed: checks.every((c) => c.passed),
+    titleLen,
+    descLen,
+    tagsLen,
+    hashtagCount,
+  };
+}
+
+function parseRawClaudeMetadata(rawText) {
+  const text = String(rawText || '').trim();
+  if (!text) {
+    return { title: '', alternativeTitles: [], description: '', hashtags: [], tags: [] };
+  }
+
+  let title = '';
+  let description = '';
+  let hashtags = [];
+  let tags = [];
+
+  const titleMatch = text.match(/(?:^|\n)(?:\*{0,2})(?:title|judul(?:\s+utama)?)(?:\*{0,2})\s*[:\-]\s*(.+)/i);
+  if (titleMatch) title = titleMatch[1].trim().replace(/^["']|["']$/g, '');
+
+  const descMatch = text.match(
+    /(?:^|\n)(?:\*{0,2})(?:description|deskripsi)(?:\*{0,2})\s*[:\-]\s*([\s\S]*?)(?=\n(?:\*{0,2})(?:hashtags?|tags?|kata kunci|keywords?)(?:\*{0,2})\s*[:\-]|$)/i
+  );
+  if (descMatch) description = descMatch[1].trim();
+
+  const hashMatch = text.match(
+    /(?:^|\n)(?:\*{0,2})(?:hashtags?)(?:\*{0,2})\s*[:\-]\s*([\s\S]*?)(?=\n(?:\*{0,2})(?:tags?|kata kunci|keywords?)(?:\*{0,2})\s*[:\-]|$)/i
+  );
+  if (hashMatch) {
+    hashtags = hashMatch[1]
+      .split(/[\s,]+/)
+      .map((s) => s.trim())
+      .filter((s) => s.startsWith('#') && s.length > 1);
+  }
+
+  const tagsMatch = text.match(/(?:^|\n)(?:\*{0,2})(?:tags?|kata kunci|keywords?)(?:\*{0,2})\s*[:\-]\s*([\s\S]*?)$/i);
+  if (tagsMatch) {
+    tags = tagsMatch[1]
+      .split(/[,\n]+/)
+      .map((s) => s.replace(/^[\-\*\d\.\s]+/, '').trim())
+      .filter(Boolean);
+  }
+
+  if (!title) {
+    const firstLine = text.split('\n').find((l) => l.trim().length > 0) || '';
+    title = firstLine.trim().slice(0, 100);
+  }
+  if (!description) {
+    description = text;
+  }
+  if (hashtags.length === 0) {
+    const inlineHashes = text.match(/#[a-zA-Z0-9_]+/g);
+    if (inlineHashes) hashtags = Array.from(new Set(inlineHashes));
+  }
+
+  return { title, alternativeTitles: [], description, hashtags, tags };
+}
+
+function runKingpitexQC({ parsed, specializationId, supporting, seoKnowledgeList = [] }) {
+  const spec = SPECIALIZATIONS.find((s) => s.id === specializationId) || SPECIALIZATIONS[0];
+  const warnings = [];
+  const changeItems = [];
+
+  const origTitle = (parsed.title || '').trim();
+  const origDesc = (parsed.description || '').trim();
+  const origHashtagsArr = Array.isArray(parsed.hashtags) ? parsed.hashtags : [];
+  const origTagsArr = Array.isArray(parsed.tags) ? parsed.tags : [];
+
+  const combinedTextLower = `${origTitle} ${origDesc} ${origHashtagsArr.join(' ')} ${origTagsArr.join(' ')}`.toLowerCase();
+
+  const foundForbidden = spec.forbiddenTerms.filter((term) => combinedTextLower.includes(term));
+  if (foundForbidden.length > 0) {
+    warnings.push({
+      severity: 'critical',
+      area: 'Cross-Channel Contamination',
+      message: `Ditemukan istilah lintas channel/game yang dilarang untuk ${spec.label}: ${foundForbidden.join(', ')}.`,
+    });
+  }
+
+  let finalTitle = origTitle;
+  let titleStatus = 'KEPT';
+  let titleReason = 'Judul sudah ringkas, relevan, dan memenuhi batas karakter YouTube.';
+  if (finalTitle.length > 100) {
+    finalTitle = finalTitle.slice(0, 97).trim() + '...';
+    titleStatus = 'CORRECTED';
+    titleReason = 'Judul melebihi batas 100 karakter YouTube sehingga dipadatkan tanpa mengubah makna inti.';
+  } else if (finalTitle.length < 15 && finalTitle.length > 0) {
+    titleStatus = 'OPTIMIZED';
+    titleReason = 'Judul terlalu singkat; disarankan memperjelas konteks spesifik konten.';
+  }
+  changeItems.push({
+    key: 'title-0',
+    label: 'TITLE',
+    originalValue: origTitle,
+    finalValue: finalTitle,
+    status: titleStatus,
+    importance: titleStatus === 'CORRECTED' ? 'HIGH' : 'MEDIUM',
+    reason: titleReason,
+    expectedBenefit: 'Menjaga keterbacaan penuh di layar mobile dan mencegah pemotongan judul.',
+  });
+
+  let finalDesc = origDesc;
+  let descStatus = 'KEPT';
+  let descReason = 'Deskripsi jelas, relevan dengan spesialisasi, dan sesuai batas 5000 karakter.';
+  if (finalDesc.length > 5000) {
+    finalDesc = finalDesc.slice(0, 4990).trim();
+    descStatus = 'CORRECTED';
+    descReason = 'Deskripsi melebihi 5000 karakter dan dipangkas aman sesuai batas YouTube.';
+  }
+  changeItems.push({
+    key: 'description-1',
+    label: 'DESCRIPTION',
+    originalValue: origDesc,
+    finalValue: finalDesc,
+    status: descStatus,
+    importance: descStatus === 'CORRECTED' ? 'HIGH' : 'LOW',
+    reason: descReason,
+    expectedBenefit: 'Memastikan struktur SEO deskripsi terbaca utuh tanpa spam.',
+  });
+
+  const cleanHashes = Array.from(
+    new Set(
+      origHashtagsArr
+        .map((h) => (h.startsWith('#') ? h : `#${h}`))
+        .filter((h) => !spec.forbiddenTerms.some((ft) => h.toLowerCase().includes(ft.replace(/\s+/g, ''))))
+    )
+  ).slice(0, spec.format === 'Shorts' ? 5 : 8);
+
+  const origHashStr = origHashtagsArr.join(' ');
+  const finalHashStr = cleanHashes.join(' ');
+  const hashChanged = origHashStr !== finalHashStr;
+  changeItems.push({
+    key: 'hashtags-2',
+    label: 'HASHTAGS',
+    originalValue: origHashStr || '(kosong)',
+    finalValue: finalHashStr || '(kosong)',
+    status: hashChanged ? 'OPTIMIZED' : 'KEPT',
+    importance: 'MEDIUM',
+    reason: hashChanged
+      ? 'Menghapus duplikasi/istilah lintas channel dan merapikan jumlah hashtag optimal.'
+      : 'Jumlah dan relevansi hashtag sudah tepat.',
+    expectedBenefit: 'Mencegah indikasi spam hashtag di algoritma YouTube.',
+  });
+
+  let cleanTags = Array.from(
+    new Set(
+      origTagsArr
+        .map((t) => t.trim())
+        .filter(Boolean)
+        .filter((t) => !spec.forbiddenTerms.some((ft) => t.toLowerCase().includes(ft)))
+    )
+  );
+  let finalTagsStr = cleanTags.join(', ');
+  while (finalTagsStr.length > 500 && cleanTags.length > 1) {
+    cleanTags.pop();
+    finalTagsStr = cleanTags.join(', ');
+  }
+  const origTagsStr = origTagsArr.join(', ');
+  const tagsChanged = origTagsStr !== finalTagsStr;
+  changeItems.push({
+    key: 'tags-3',
+    label: 'TAGS',
+    originalValue: origTagsStr || '(kosong)',
+    finalValue: finalTagsStr || '(kosong)',
+    status: tagsChanged ? 'CORRECTED' : 'KEPT',
+    importance: tagsChanged ? 'HIGH' : 'LOW',
+    reason: tagsChanged
+      ? 'Menyesuaikan panjang gabungan tags agar <= 500 karakter dan bebas istilah lintas channel.'
+      : 'Tags sudah bersih, relevan, dan aman di bawah 500 karakter.',
+    expectedBenefit: 'Menjamin semua tags dapat disimpan tanpa error di YouTube Studio.',
+  });
+
+  const pkg = {
+    title: finalTitle,
+    description: finalDesc,
+    hashtags: finalHashStr,
+    tags: finalTagsStr,
+  };
+  const validation = validatePublishingPackage(pkg);
+
+  const baseScore = Math.max(40, 88 - foundForbidden.length * 18 - (origTitle.length > 100 ? 12 : 0) - (origTagsStr.length > 500 ? 10 : 0));
+  const afterScore = Math.min(96, Math.max(baseScore, validation.allPassed && foundForbidden.length === 0 ? 88 : 65));
+  const overallStatus = validation.allPassed && foundForbidden.length === 0 ? 'READY TO PUBLISH' : 'HOLD — NOT READY';
+
+  const appliedKnowledgeCount = seoKnowledgeList.filter((k) => k.specializationId === spec.id).length;
+
+  return {
+    id: crypto.randomUUID(),
+    timestamp: new Date().toISOString(),
+    sourceEngine: 'Local Deterministic QC Engine (Fallback)',
+    specialization: {
+      id: spec.id,
+      channelId: spec.channelId,
+      channelName: spec.channelName,
+      channelShort: spec.channelShort,
+      label: spec.label,
+      format: spec.format,
+      defaultLanguageLabel: spec.defaultLanguageLabel,
+      badgeColor: spec.badgeColor,
+    },
+    language: { code: spec.defaultLanguage, label: spec.defaultLanguageLabel, confidence: 'high' },
+    alternativeTitles: parsed.alternativeTitles || [],
+    verificationScope: {
+      hasSupportingContext: Boolean(supporting?.summary || supporting?.script || supporting?.transcript || supporting?.thumbnailText),
+      note: 'Audit lokal berbasis aturan 8 spesialisasi & batas YouTube Studio.',
+    },
+    scoreBefore: { total: baseScore, band: getScoreBand(baseScore) },
+    scoreAfter: { total: afterScore, band: getScoreBand(afterScore) },
+    scoreDelta: afterScore - baseScore,
+    auditVerdict:
+      overallStatus === 'READY TO PUBLISH'
+        ? { status: 'LOLOS FINAL QC (LOKAL)', tone: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
+        : { status: 'PERLU REVISI MANUAL', tone: 'bg-rose-50 text-rose-800 border-rose-200' },
+    integrityWarnings: warnings,
+    changeReport: {
+      items: changeItems,
+      summary: {
+        totalEvaluated: changeItems.length,
+        retained: changeItems.filter((i) => i.status === 'KEPT').length,
+        optimized: changeItems.filter((i) => i.status === 'OPTIMIZED').length,
+        corrected: changeItems.filter((i) => i.status === 'CORRECTED').length,
+        criticalIssues: warnings.filter((w) => w.severity === 'critical').length,
+      },
+    },
+    publishingPackage: pkg,
+    publishingValidation: validation,
+    publishingReadiness: {
+      overallStatus,
+      editorialStatus: foundForbidden.length === 0 ? 'PASSED' : 'HOLD — CRITICAL ISSUES',
+      platformValidationStatus: validation.allPassed ? 'PASSED' : 'FAILED',
+      blockingReasons: warnings.filter((w) => w.severity === 'critical').map((w) => w.message),
+    },
+    appliedKnowledgeCount,
+    tokenEstimate: {
+      input: Math.ceil((origTitle.length + origDesc.length + origTagsStr.length) / 4),
+      output: Math.ceil((finalTitle.length + finalDesc.length + finalTagsStr.length) / 4),
+    },
+  };
+}
+
+function mapWorkerHistoryRowToUI(row) {
+  const feSpecId = WORKER_SPEC_FROM_BACKEND[row.specialization_id] || SPECIALIZATIONS[0].id;
+  const spec = SPECIALIZATIONS.find((s) => s.id === feSpecId) || SPECIALIZATIONS[0];
+  let parsedFull = null;
+  let parsedReport = [];
+  try {
+    parsedFull = row.full_result_json ? JSON.parse(row.full_result_json) : null;
+  } catch {
+    parsedFull = null;
+  }
+  try {
+    parsedReport = row.change_report_json ? JSON.parse(row.change_report_json) : [];
+  } catch {
+    parsedReport = [];
+  }
+
+  const pkg = {
+    title: row.final_title || '',
+    description: row.final_description || '',
+    hashtags: row.final_hashtags || '',
+    tags: row.final_tags || '',
+  };
+  const val = validatePublishingPackage(pkg);
+  const scoreBeforeVal = Number(row.score_before || 0);
+  const scoreAfterVal = Number(row.score_after || 0);
+  const overallStatus = row.qc_status === 'HOLD — NOT READY' ? 'HOLD — NOT READY' : 'READY TO PUBLISH';
+
+  const normalizedItems = (Array.isArray(parsedReport) ? parsedReport : []).map((c, idx) => {
+    const comp = String(c.component || 'TITLE').toUpperCase();
+    const key = comp.toLowerCase();
+    const finalVal =
+      key === 'title'
+        ? pkg.title
+        : key === 'description'
+          ? pkg.description
+          : key === 'hashtags'
+            ? pkg.hashtags
+            : pkg.tags;
+    return {
+      key: `${key}-${idx}`,
+      label: comp,
+      originalValue: key === 'title' ? row.original_title || '' : '(Lihat hasil AI QC)',
+      finalValue: finalVal,
+      status: c.status || 'OPTIMIZED',
+      importance: c.status === 'CORRECTED' ? 'HIGH' : 'MEDIUM',
+      reason: c.reason || 'Diaudit oleh Gemini Free Tier via Cloudflare Worker.',
+      expectedBenefit: c.impact || 'Meningkatkan relevansi & kepatuhan standar channel.',
+    };
+  });
+
+  const warningsList = (parsedFull?.warnings || []).map((w) =>
+    typeof w === 'string' ? { severity: 'warning', area: 'AI QC Notice', message: w } : w
+  );
+
+  const qcResult = {
+    id: row.id,
+    timestamp: row.created_at,
+    sourceEngine: 'Cloudflare Worker + Gemini Free Tier',
+    specialization: {
+      id: spec.id,
+      channelId: spec.channelId,
+      channelName: spec.channelName,
+      channelShort: spec.channelShort,
+      label: spec.label,
+      format: spec.format,
+      defaultLanguageLabel: spec.defaultLanguageLabel,
+      badgeColor: spec.badgeColor,
+    },
+    language: { code: spec.defaultLanguage, label: row.language || spec.defaultLanguageLabel, confidence: 'high' },
+    alternativeTitles: [],
+    verificationScope: {
+      hasSupportingContext: false,
+      note: 'Riwayat dimuat langsung dari database Cloudflare D1.',
+    },
+    scoreBefore: { total: scoreBeforeVal, band: getScoreBand(scoreBeforeVal) },
+    scoreAfter: { total: scoreAfterVal, band: getScoreBand(scoreAfterVal) },
+    scoreDelta: scoreAfterVal - scoreBeforeVal,
+    auditVerdict:
+      overallStatus === 'READY TO PUBLISH'
+        ? { status: 'DIPERBAIKI & LOLOS FINAL QC', tone: 'bg-indigo-50 text-indigo-800 border-indigo-200' }
+        : { status: 'PERLU REVISI MANUAL', tone: 'bg-rose-50 text-rose-800 border-rose-200' },
+    integrityWarnings: warningsList,
+    changeReport: {
+      items: normalizedItems,
+      summary: {
+        totalEvaluated: normalizedItems.length || 4,
+        retained: normalizedItems.filter((i) => i.status === 'KEPT').length,
+        optimized: normalizedItems.filter((i) => i.status === 'OPTIMIZED').length,
+        corrected: normalizedItems.filter((i) => i.status === 'CORRECTED').length,
+        criticalIssues: warningsList.filter((w) => w.severity === 'critical').length,
+      },
+    },
+    publishingPackage: pkg,
+    publishingValidation: val,
+    publishingReadiness: {
+      overallStatus,
+      editorialStatus: overallStatus === 'READY TO PUBLISH' ? 'PASSED' : 'HOLD — CRITICAL ISSUES',
+      platformValidationStatus: val.allPassed ? 'PASSED' : 'FAILED',
+      blockingReasons: overallStatus === 'READY TO PUBLISH' ? [] : ['Periksa peringatan AI QC sebelum publish.'],
+    },
+    appliedKnowledgeCount: 0,
+    tokenEstimate: { input: 0, output: 0 },
+  };
+
+  return {
+    id: row.id,
+    createdAt: row.created_at,
+    channelId: spec.channelId,
+    specializationId: spec.id,
+    specializationLabel: spec.label,
+    format: spec.format,
+    finalTitle: pkg.title,
+    finalHashtags: pkg.hashtags,
+    finalTags: pkg.tags,
+    scoreBefore: scoreBeforeVal,
+    scoreAfter: scoreAfterVal,
+    qcResult,
+  };
+}
+
+// ============================================================================
+// 4. UI HELPER COMPONENTS
+// ============================================================================
+function CopyButton({ text, label = 'Copy', className = '' }) {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text || '');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text || '';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    }
+  };
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+        copied
+          ? 'bg-emerald-600 text-white'
+          : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200'
+      } ${className}`}
+    >
+      {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+      <span>{copied ? 'Tersalin!' : label}</span>
+    </button>
+  );
+}
+
+// ============================================================================
+// 5. OWNER AUTHENTICATION SCREEN (FIRST-TIME SETUP & LOGIN)
+// ============================================================================
+function OwnerAuthScreen({ ownerExists, onSetupOwner, onLoginOwner, onEnterLocalDemo, dbError, backendConnected }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [failedAttempts, setFailedAttempts] = useState(0);
+  const [lockedUntil, setLockedUntil] = useState(0);
+
+  const isLocked = lockedUntil > Date.now();
+  const minPasswordLength = backendConnected ? 10 : 8;
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    if (isLocked) {
+      setError('Terlalu banyak percobaan login. Tunggu 30 detik sebelum mencoba lagi.');
+      return;
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !cleanEmail.includes('@')) {
+      setError('Masukkan alamat email pemilik yang valid.');
+      return;
+    }
+    if (password.length < minPasswordLength) {
+      setError(`Password minimal ${minPasswordLength} karakter.`);
+      return;
+    }
+    if (!ownerExists && password !== confirmPassword) {
+      setError('Konfirmasi password tidak cocok.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      if (!ownerExists) {
+        await onSetupOwner(cleanEmail, password);
+      } else {
+        const res = await onLoginOwner(cleanEmail, password);
+        if (!res.ok) {
+          const nextFails = failedAttempts + 1;
+          setFailedAttempts(nextFails);
+          if (nextFails >= 5) {
+            setLockedUntil(Date.now() + 30000);
+            setError('Rate limit aktif (5x gagal). Login dikunci sementara selama 30 detik.');
+          } else {
+            setError(res.error || 'Email atau password salah.');
+          }
+        }
+      }
+    } catch (err) {
+      setError(err?.message || 'Terjadi kesalahan autentikasi.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+        <div className="space-y-2 text-center">
+          <div className="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black text-lg mx-auto shadow-lg">
+            KP
+          </div>
+          <h1 className="text-xl font-extrabold tracking-tight text-white">{APP_META.name}</h1>
+          <p className="text-xs text-slate-400">{APP_META.tagline}</p>
+          <div className="pt-1">
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+                backendConnected
+                  ? 'bg-emerald-950/80 border-emerald-700 text-emerald-300'
+                  : 'bg-amber-950/80 border-amber-700 text-amber-300'
+              }`}
+            >
+              <Server className="w-3 h-3" />
+              {backendConnected ? 'Cloudflare Worker + D1 Connected' : 'Local Fallback Mode'}
+            </span>
+          </div>
+        </div>
+
+        <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 text-xs text-slate-300 flex items-start gap-2.5">
+          <Lock className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+          <div>
+            <p className="font-bold text-white">
+              {ownerExists ? 'Owner Login (Single Account)' : 'First-Time Owner Setup'}
+            </p>
+            <p className="text-slate-400 mt-0.5">
+              {ownerExists
+                ? 'Masuk menggunakan akun pemilik tunggal yang sudah terdaftar.'
+                : 'Buat 1 akun pemilik utama. Setelah dibuat, pendaftaran akun baru otomatis terkunci permanen.'}
+            </p>
+          </div>
+        </div>
+
+        {(error || dbError) && (
+          <div className="rounded-lg bg-rose-950/70 border border-rose-800 p-3 text-xs text-rose-200 flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400" />
+            <span>{error || dbError}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-semibold text-slate-300 mb-1.5">Owner Email</label>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="owner@domain.com"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              Password (min. {minPasswordLength} karakter)
+            </label>
+            <input
+              type="password"
+              required
+              minLength={minPasswordLength}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••••"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 outline-none"
+            />
+          </div>
+
+          {!ownerExists && (
+            <div>
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Konfirmasi Password</label>
+              <input
+                type="password"
+                required
+                minLength={minPasswordLength}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="••••••••••"
+                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 outline-none"
+              />
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={submitting || isLocked}
+            className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-sm font-bold shadow-lg transition cursor-pointer"
+          >
+            {submitting
+              ? 'Memproses...'
+              : ownerExists
+                ? 'Masuk ke Workspace'
+                : 'Buat Akun Owner & Kunci Akses'}
+          </button>
+        </form>
+
+        <div className="pt-2 border-t border-slate-800/80 text-center">
+          <button
+            type="button"
+            onClick={onEnterLocalDemo}
+            className="text-xs font-semibold text-slate-400 hover:text-indigo-400 transition cursor-pointer"
+          >
+            Mode Offline / Demo Lokal
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// 6. DASHBOARD VIEW
+// ============================================================================
+function DashboardView({
+  onSelectSpecialization,
+  onNavigate,
+  activeQCResult,
+  historyCount,
+  historyRecords,
+  usageData,
+  researchLogs,
+  activeModel,
+  backendConnected,
+  workerStatus,
+}) {
+  const usagePct = workerStatus?.aiUsage
+    ? Math.min(100, Number(workerStatus.aiUsage.percentage || 0))
+    : usageData?.configuredDailyBudget
+      ? Math.min(100, Math.round(((usageData.requestsLogged || 0) / usageData.configuredDailyBudget) * 100))
+      : 0;
+  const nearLimit = workerStatus?.aiUsage ? Boolean(workerStatus.aiUsage.warning85) : usagePct >= 85;
+  const latestSuccessResearch = (researchLogs || []).find((r) => r.status === 'Berhasil');
+  const displayReqUsed = workerStatus?.aiUsage ? workerStatus.aiUsage.requestsUsed : usageData?.requestsLogged || 0;
+  const displayReqLimit = workerStatus?.aiUsage ? workerStatus.aiUsage.dailyLimit : usageData?.configuredDailyBudget || 1500;
+  const displayActiveModel = workerStatus?.aiUsage?.activeModel || activeModel?.name || 'Gemini 3.8 Flash (Free Tier)';
+  const displayResearchDate = workerStatus?.seoIntelligence?.lastResearchAt
+    ? new Date(workerStatus.seoIntelligence.lastResearchAt).toLocaleDateString('id-ID')
+    : latestSuccessResearch
+      ? new Date(latestSuccessResearch.timestamp).toLocaleDateString('id-ID')
+      : 'Belum ada siklus selesai';
+  const displayResearchStatus = workerStatus?.seoIntelligence?.status || 'Menunggu Jadwal';
+
+  const avgImprovement = useMemo(() => {
+    if (!historyRecords || historyRecords.length === 0) return 0;
+    const sum = historyRecords.reduce((acc, r) => acc + ((r.scoreAfter || 0) - (r.scoreBefore || 0)), 0);
+    return Math.round((sum / historyRecords.length) * 10) / 10;
+  }, [historyRecords]);
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            QC Publisher Command Center
+          </h2>
+          <p className="text-sm text-slate-600">
+            Pilih salah satu dari 8 spesialisasi terisolasi untuk mengaudit metadata dari Claude sebelum publish.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('metadata-qc')}
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold shadow cursor-pointer"
+        >
+          <ClipboardCheck className="w-4 h-4" />
+          <span>Mulai QC Baru</span>
+        </button>
+      </div>
+
+      {/* 3 Status Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2 shadow-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Weekly SEO Intelligence</span>
+            <Calendar className="w-4 h-4 text-indigo-600" />
+          </div>
+          <div className="text-xs space-y-1 text-slate-700">
+            <p>
+              <span className="text-slate-500">Riset terakhir:</span>{' '}
+              <strong className="text-slate-900">{displayResearchDate}</strong>
+            </p>
+            <p>
+              <span className="text-slate-500">Status:</span>{' '}
+              <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">{displayResearchStatus}</span>
+            </p>
+            <p className="text-[11px] text-slate-500">
+              Jadwal: {workerStatus?.seoIntelligence?.schedule || 'Setiap 7 hari (Cloudflare Cron)'}
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2 shadow-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">AI Usage Monitor</span>
+            <Gauge className={`w-4 h-4 ${nearLimit ? 'text-amber-600' : 'text-emerald-600'}`} />
+          </div>
+          <div className="flex items-baseline justify-between">
+            <span className={`text-lg font-extrabold tabular-nums ${nearLimit ? 'text-amber-700' : 'text-slate-900'}`}>
+              {usagePct}% <span className="text-[11px] font-semibold text-slate-500">ESTIMASI</span>
+            </span>
+            <span className="text-[11px] font-semibold text-slate-600">
+              {displayReqUsed}/{displayReqLimit} req
+            </span>
+          </div>
+          <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+            <div
+              className={`h-full rounded-full ${nearLimit ? 'bg-amber-500' : 'bg-indigo-600'}`}
+              style={{ width: `${usagePct}%` }}
+            />
+          </div>
+          <p className="text-[11px] text-slate-500 truncate">Active: {displayActiveModel}</p>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2 shadow-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Quick QC Stats</span>
+            <Database className="w-4 h-4 text-slate-600" />
+          </div>
+          <p className="text-sm font-bold text-slate-900">
+            {historyCount} Finalized QC Record(s) • Avg +{avgImprovement} pts
+          </p>
+          <p className="text-xs text-slate-600">
+            {activeQCResult
+              ? `Active QC: ${activeQCResult.scoreAfter.total}/100 (${activeQCResult.publishingReadiness.overallStatus})`
+              : 'Siap mengaudit metadata Claude di 8 spesialisasi.'}
+          </p>
+          <p className="text-[11px] text-slate-500">
+            Storage: {backendConnected ? 'Cloudflare D1 + Gemini Free Tier' : `Local DB (${DB_CONFIG.name})`}
+          </p>
+        </div>
+      </div>
+
+      {/* 8 Specializations Grid */}
+      <div className="space-y-3">
+        <h3 className="text-sm font-extrabold text-slate-800 uppercase tracking-wider">
+          8 Spesialisasi QC Terisolasi
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {SPECIALIZATIONS.map((spec) => (
+            <button
+              key={spec.id}
+              type="button"
+              onClick={() => onSelectSpecialization(spec.id)}
+              className="text-left bg-white hover:bg-slate-50 border border-slate-200 hover:border-indigo-400 rounded-xl p-4 shadow-sm transition group cursor-pointer flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${spec.badgeColor}`}>
+                    {spec.format}
+                  </span>
+                  <span className="text-[11px] font-semibold text-slate-500">{spec.defaultLanguageLabel}</span>
+                </div>
+                <h4 className="font-extrabold text-slate-900 text-sm group-hover:text-indigo-700">
+                  {spec.label}
+                </h4>
+                <p className="text-xs text-slate-600 line-clamp-2">{spec.focus}</p>
+              </div>
+              <div className="flex items-center justify-between text-xs font-bold text-indigo-600 pt-2 border-t border-slate-100">
+                <span>Buka QC</span>
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// 7. METADATA QC VIEW (INPUT + RESULTS + PUBLISHING PACKAGE)
+// ============================================================================
+function MetadataQCView({
+  draftInput,
+  setDraftInput,
+  activeResult,
+  isHistoricalView,
+  saveNotice,
+  onRunQC,
+  onRegenerateQC,
+  canRegenerate,
+  onBackToHistory,
+  isAnalyzing,
+  backendConnected,
+}) {
+  const [subTab, setSubTab] = useState(activeResult ? 'results' : 'input');
+  const [formError, setFormError] = useState('');
+
+  useEffect(() => {
+    if (activeResult) setSubTab('results');
+  }, [activeResult]);
+
+  const currentSpec = useMemo(
+    () => SPECIALIZATIONS.find((s) => s.id === draftInput.specializationId) || SPECIALIZATIONS[0],
+    [draftInput.specializationId]
+  );
+
+  const handleAutoParseRaw = () => {
+    if (!draftInput.rawPaste.trim()) return;
+    const parsed = parseRawClaudeMetadata(draftInput.rawPaste);
+    setDraftInput((prev) => ({
+      ...prev,
+      title: parsed.title || prev.title,
+      description: parsed.description || prev.description,
+      hashtags: parsed.hashtags.join(' ') || prev.hashtags,
+      tags: parsed.tags.join(', ') || prev.tags,
+    }));
+  };
+
+  const handleTriggerQC = async () => {
+    setFormError('');
+    let title = draftInput.title.trim();
+    let description = draftInput.description.trim();
+    let hashtagsStr = draftInput.hashtags.trim();
+    let tagsStr = draftInput.tags.trim();
+
+    if (!title && draftInput.rawPaste.trim()) {
+      const auto = parseRawClaudeMetadata(draftInput.rawPaste);
+      title = auto.title;
+      description = description || auto.description;
+      hashtagsStr = hashtagsStr || auto.hashtags.join(' ');
+      tagsStr = tagsStr || auto.tags.join(', ');
+    }
+
+    if (!title || !description) {
+      setFormError('Minimal Judul (Title) dan Deskripsi (Description) harus diisi atau ditempel dari Claude.');
+      return;
+    }
+
+    const parsed = {
+      title,
+      alternativeTitles: draftInput.alternativeTitles
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      description,
+      hashtags: hashtagsStr
+        .split(/[\s,]+/)
+        .map((s) => s.trim())
+        .filter(Boolean),
+      tags: tagsStr
+        .split(/[,\n]+/)
+        .map((s) => s.trim())
+        .filter(Boolean),
+    };
+
+    await onRunQC(parsed, draftInput.specializationId, {
+      thumbnailText: draftInput.thumbnailText,
+      summary: draftInput.summary,
+    });
+    setSubTab('results');
+  };
+
+  const handleDownloadTxt = (res) => {
+    const pkg = res.publishingPackage;
+    const content = [
+      `KINGPITEX AHLI METADATA — FINAL PUBLISHING PACKAGE`,
+      `Specialization : ${res.specialization.label} (${res.specialization.format} | ${res.specialization.defaultLanguageLabel})`,
+      `QC Status      : ${res.publishingReadiness.overallStatus}`,
+      `Score          : ${res.scoreBefore.total}/100 -> ${res.scoreAfter.total}/100`,
+      `Engine         : ${res.sourceEngine}`,
+      `Generated At   : ${new Date(res.timestamp).toLocaleString('id-ID')}`,
+      `====================================================================`,
+      ``,
+      `[FINAL TITLE]`,
+      pkg.title,
+      ``,
+      `[FINAL DESCRIPTION]`,
+      pkg.description,
+      ``,
+      `[FINAL HASHTAGS]`,
+      pkg.hashtags,
+      ``,
+      `[FINAL TAGS]`,
+      pkg.tags,
+      ``,
+    ].join('\n');
+
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateSlug = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `KINGPITEX_${res.specialization.id}_${dateSlug}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          {isHistoricalView && (
+            <button
+              type="button"
+              onClick={onBackToHistory}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Kembali ke Riwayat</span>
+            </button>
+          )}
+          <h2 className="text-xl font-extrabold text-slate-900">Metadata QC Workspace</h2>
+        </div>
+
+        <div className="inline-flex rounded-xl bg-slate-200/70 p-1">
+          <button
+            type="button"
+            onClick={() => setSubTab('input')}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+              subTab === 'input' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            1. Input Metadata
+          </button>
+          <button
+            type="button"
+            disabled={!activeResult}
+            onClick={() => setSubTab('results')}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer disabled:opacity-40 ${
+              subTab === 'results' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            2. Hasil QC &amp; Publish
+          </button>
+        </div>
+      </div>
+
+      {saveNotice && (
+        <div
+          className={`rounded-xl p-3.5 text-xs font-semibold border flex flex-wrap items-center justify-between gap-3 ${
+            saveNotice.type === 'saved'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : saveNotice.type === 'held'
+                ? 'bg-amber-50 border-amber-200 text-amber-800'
+                : 'bg-rose-50 border-rose-200 text-rose-800'
+          }`}
+        >
+          <div className="flex items-center gap-2 flex-1 min-w-[200px]">
+            {saveNotice.type === 'saved' ? (
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            ) : (
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+            )}
+            <span>{saveNotice.message}</span>
+          </div>
+          {saveNotice.type !== 'saved' && !isHistoricalView && canRegenerate && (
+            <button
+              type="button"
+              disabled={isAnalyzing}
+              onClick={onRegenerateQC}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 disabled:opacity-60 text-white text-xs font-bold shadow-sm transition cursor-pointer shrink-0"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isAnalyzing ? 'animate-spin' : ''}`} />
+              <span>{isAnalyzing ? 'Mencoba Ulang AI...' : 'Regenerate QC'}</span>
+            </button>
+          )}
+        </div>
+      )}
+
+      {subTab === 'input' && (
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+          {/* Specialization Selector */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Pilih Spesialisasi Channel &amp; Format (Terisolasi)
+              </label>
+              <select
+                value={draftInput.specializationId}
+                onChange={(e) => setDraftInput((prev) => ({ ...prev, specializationId: e.target.value }))}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-indigo-500 outline-none"
+              >
+                {SPECIALIZATIONS.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.label} — ({s.format} • {s.defaultLanguageLabel})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600">
+              <strong className="text-slate-800">Fokus Audit:</strong> {currentSpec.focus}
+            </div>
+          </div>
+
+          {/* Quick Paste from Claude */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-bold text-slate-700">
+                Tempel Langsung Output Metadata dari Claude (Opsional — Auto Parse)
+              </label>
+              <button
+                type="button"
+                onClick={handleAutoParseRaw}
+                className="text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer"
+              >
+                Pecah Otomatis ke Kolom ↓
+              </button>
+            </div>
+            <textarea
+              rows={4}
+              value={draftInput.rawPaste}
+              onChange={(e) => setDraftInput((prev) => ({ ...prev, rawPaste: e.target.value }))}
+              placeholder="Paste seluruh hasil metadata dari Claude di sini (Title, Description, Hashtags, Tags)..."
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs text-slate-800 focus:border-indigo-500 outline-none"
+            />
+          </div>
+
+          {/* Structured Fields */}
+          <div className="grid grid-cols-1 gap-4">
+            <div>
+              <div className="flex justify-between mb-1">
+                <label className="text-xs font-bold text-slate-700">Title (Judul Utama)</label>
+                <span className={`text-[11px] font-semibold ${draftInput.title.length > 100 ? 'text-rose-600' : 'text-slate-500'}`}>
+                  {draftInput.title.length}/100
+                </span>
+              </div>
+              <input
+                type="text"
+                value={draftInput.title}
+                onChange={(e) => setDraftInput((prev) => ({ ...prev, title: e.target.value }))}
+                placeholder="Judul video YouTube..."
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 outline-none"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between mb-1">
+                <label className="text-xs font-bold text-slate-700">Alternative Titles (Opsional — 1 judul per baris)</label>
+                <span className="text-[11px] font-semibold text-slate-500">
+                  {draftInput.alternativeTitles.split('\n').filter((l) => l.trim()).length} opsi
+                </span>
+              </div>
+              <textarea
+                rows={2}
+                value={draftInput.alternativeTitles}
+                onChange={(e) => setDraftInput((prev) => ({ ...prev, alternativeTitles: e.target.value }))}
+                placeholder="Alternatif judul dari Claude (opsional)..."
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-900 focus:border-indigo-500 outline-none"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between mb-1">
+                <label className="text-xs font-bold text-slate-700">Description (Deskripsi)</label>
+                <span className={`text-[11px] font-semibold ${draftInput.description.length > 5000 ? 'text-rose-600' : 'text-slate-500'}`}>
+                  {draftInput.description.length}/5000
+                </span>
+              </div>
+              <textarea
+                rows={5}
+                value={draftInput.description}
+                onChange={(e) => setDraftInput((prev) => ({ ...prev, description: e.target.value }))}
+                placeholder="Deskripsi video lengkap..."
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 outline-none"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div className="flex justify-between mb-1">
+                  <label className="text-xs font-bold text-slate-700">Hashtags</label>
+                  <span className="text-[11px] font-semibold text-slate-500">
+                    {draftInput.hashtags.split(/\s+/).filter((t) => t.startsWith('#') && t.length > 1).length}/60
+                  </span>
+                </div>
+                <input
+                  type="text"
+                  value={draftInput.hashtags}
+                  onChange={(e) => setDraftInput((prev) => ({ ...prev, hashtags: e.target.value }))}
+                  placeholder="#mobilelegends #mlbb #shorts"
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 outline-none"
+                />
+              </div>
+              <div>
+                <div className="flex justify-between mb-1">
+                  <label className="text-xs font-bold text-slate-700">Combined Tags (dipisah koma)</label>
+                  <span className={`text-[11px] font-semibold ${draftInput.tags.length > 500 ? 'text-rose-600' : 'text-slate-500'}`}>
+                    {draftInput.tags.length}/500
+                  </span>
+                </div>
+                <input
+                  type="text"
+                  value={draftInput.tags}
+                  onChange={(e) => setDraftInput((prev) => ({ ...prev, tags: e.target.value }))}
+                  placeholder="tag 1, tag 2, tag 3..."
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Teks Thumbnail (Opsional)</label>
+                <input
+                  type="text"
+                  value={draftInput.thumbnailText}
+                  onChange={(e) => setDraftInput((prev) => ({ ...prev, thumbnailText: e.target.value }))}
+                  placeholder="Teks yang tampil di thumbnail..."
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-900 focus:border-indigo-500 outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Supporting Context (Fakta / Catatan Video)</label>
+                <input
+                  type="text"
+                  value={draftInput.summary}
+                  onChange={(e) => setDraftInput((prev) => ({ ...prev, summary: e.target.value }))}
+                  placeholder="Ringkasan isi video agar AI tidak mengarang fakta..."
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-900 focus:border-indigo-500 outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          {formError && (
+            <div className="rounded-lg bg-rose-50 border border-rose-200 p-3 text-xs text-rose-700 font-semibold">
+              {formError}
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button
+              type="button"
+              onClick={() =>
+                setDraftInput((prev) => ({
+                  ...prev,
+                  rawPaste: '',
+                  title: '',
+                  alternativeTitles: '',
+                  description: '',
+                  hashtags: '',
+                  tags: '',
+                  thumbnailText: '',
+                  summary: '',
+                }))
+              }
+              className="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"
+            >
+              Reset Form
+            </button>
+
+            <button
+              type="button"
+              disabled={isAnalyzing}
+              onClick={handleTriggerQC}
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-sm font-bold shadow cursor-pointer"
+            >
+              {isAnalyzing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+              <span>
+                {isAnalyzing
+                  ? 'Memproses AI...'
+                  : 'QC & Optimize'}
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {subTab === 'results' && activeResult && (
+        <div className="space-y-5">
+          {/* Score & Verdict Banner */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+            <div className="space-y-1">
+              <span className={`inline-flex px-2.5 py-0.5 rounded-md text-xs font-bold border ${activeResult.specialization.badgeColor}`}>
+                {activeResult.specialization.label}
+              </span>
+              <p className="text-xs text-slate-500">Engine: {activeResult.sourceEngine}</p>
+            </div>
+
+            <div className="flex items-center justify-center gap-4">
+              <div className="text-center">
+                <p className="text-[11px] font-bold text-slate-500 uppercase">Sebelum</p>
+                <p className="text-2xl font-black text-slate-700">{activeResult.scoreBefore.total}</p>
+              </div>
+              <ChevronRight className="w-5 h-5 text-slate-400" />
+              <div className="text-center">
+                <p className="text-[11px] font-bold text-indigo-600 uppercase">Sesudah QC</p>
+                <p className="text-3xl font-black text-indigo-700">{activeResult.scoreAfter.total}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col md:items-end gap-1.5">
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-extrabold border ${
+                  activeResult.publishingReadiness.overallStatus === 'READY TO PUBLISH'
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                    : 'bg-rose-50 text-rose-800 border-rose-200'
+                }`}
+              >
+                {activeResult.publishingReadiness.overallStatus}
+              </span>
+              <span className="text-[11px] text-slate-500">{activeResult.auditVerdict.status}</span>
+              {!isHistoricalView && canRegenerate && (
+                <button
+                  type="button"
+                  disabled={isAnalyzing}
+                  onClick={onRegenerateQC}
+                  className="mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 disabled:opacity-60 text-indigo-700 text-xs font-bold transition cursor-pointer"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${isAnalyzing ? 'animate-spin' : ''}`} />
+                  <span>{isAnalyzing ? 'Memproses AI...' : 'Regenerate QC'}</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Warnings */}
+          {activeResult.integrityWarnings.length > 0 && (
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
+              <h4 className="text-xs font-extrabold text-amber-900 uppercase flex items-center gap-1.5">
+                <AlertTriangle className="w-4 h-4" /> Peringatan Integritas &amp; Audit
+              </h4>
+              <ul className="space-y-1 text-xs text-amber-900 list-disc pl-5">
+                {activeResult.integrityWarnings.map((w, idx) => (
+                  <li key={idx}>
+                    <strong>{w.area}:</strong> {w.message}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Final Publishing Package */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <FileText className="w-4 h-4 text-indigo-600" /> Final Publishing Package
+              </h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <CopyButton
+                  label="Copy All"
+                  text={`TITLE:\n${activeResult.publishingPackage.title}\n\nDESCRIPTION:\n${activeResult.publishingPackage.description}\n\nHASHTAGS:\n${activeResult.publishingPackage.hashtags}\n\nTAGS:\n${activeResult.publishingPackage.tags}`}
+                />
+                <button
+                  type="button"
+                  onClick={() => handleDownloadTxt(activeResult)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download TXT</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Validation Pills */}
+            <div className="flex flex-wrap gap-2">
+              {activeResult.publishingValidation.checks.map((c) => (
+                <span
+                  key={c.key}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold border ${
+                    c.passed
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-rose-50 text-rose-700 border-rose-200'
+                  }`}
+                >
+                  {c.passed ? <CheckCircle2 className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3" />}
+                  {c.label}: {c.detail}
+                </span>
+              ))}
+            </div>
+
+            <div className="space-y-3">
+              {[
+                { key: 'title', label: 'Final Title', value: activeResult.publishingPackage.title },
+                { key: 'description', label: 'Final Description', value: activeResult.publishingPackage.description, multiline: true },
+                { key: 'hashtags', label: 'Final Hashtags', value: activeResult.publishingPackage.hashtags },
+                { key: 'tags', label: 'Final Tags', value: activeResult.publishingPackage.tags },
+              ].map((block) => (
+                <div key={block.key} className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold text-slate-700 uppercase">{block.label}</span>
+                    <CopyButton text={block.value} label={`Copy ${block.label.replace('Final ', '')}`} />
+                  </div>
+                  <div className={`text-sm text-slate-900 ${block.multiline ? 'whitespace-pre-wrap' : 'font-semibold'}`}>
+                    {block.value || '(kosong)'}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Transparent Change Report */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+            <h3 className="text-base font-extrabold text-slate-900">Change Report (Transparansi Audit)</h3>
+            <div className="space-y-2.5">
+              {activeResult.changeReport.items.map((item) => (
+                <div key={item.key} className="rounded-xl border border-slate-200 p-3.5 text-xs space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-extrabold text-slate-900">{item.label}</span>
+                    <span
+                      className={`px-2 py-0.5 rounded font-bold text-[10px] ${
+                        item.status === 'KEPT'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : item.status === 'CORRECTED'
+                            ? 'bg-rose-100 text-rose-800'
+                            : 'bg-indigo-100 text-indigo-800'
+                      }`}
+                    >
+                      {item.status}
+                    </span>
+                  </div>
+                  <p className="text-slate-700">
+                    <strong>Alasan:</strong> {item.reason}
+                  </p>
+                  <p className="text-slate-500">
+                    <strong>Dampak:</strong> {item.expectedBenefit}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============================================================================
+// 8. QC HISTORY VIEW (WITH SAFE INLINE DELETE & BULK DELETE MODAL)
+// ============================================================================
+function QCHistoryView({
+  records,
+  loading,
+  error,
+  onRefresh,
+  onOpenRecord,
+  onDeleteSingle,
+  onDeleteAllConfirmed,
+  onStartNew,
+  backendConnected,
+}) {
+  const [search, setSearch] = useState('');
+  const [specFilter, setSpecFilter] = useState('all');
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+  const [bulkDialog, setBulkDialog] = useState({ open: false, exactCount: 0, loadingCount: false });
+  const [feedback, setFeedback] = useState(null);
+
+  const filtered = useMemo(() => {
+    return (records || []).filter((r) => {
+      const matchSpec = specFilter === 'all' || r.specializationId === specFilter;
+      const q = search.trim().toLowerCase();
+      const matchSearch =
+        !q ||
+        (r.finalTitle || '').toLowerCase().includes(q) ||
+        (r.specializationLabel || '').toLowerCase().includes(q);
+      return matchSpec && matchSearch;
+    });
+  }, [records, search, specFilter]);
+
+  const openBulkConfirm = async () => {
+    if (backendConnected) {
+      setBulkDialog({ open: true, exactCount: records.length, loadingCount: false });
+      return;
+    }
+    setBulkDialog({ open: true, exactCount: records.length, loadingCount: true });
+    try {
+      const exactCount = await kingpitexDB.getHistoryCount();
+      setBulkDialog({ open: true, exactCount, loadingCount: false });
+    } catch (err) {
+      setBulkDialog({ open: false, exactCount: 0, loadingCount: false });
+      setFeedback({ type: 'error', text: err.message });
+    }
+  };
+
+  const handleConfirmBulk = async () => {
+    const res = await onDeleteAllConfirmed();
+    setBulkDialog({ open: false, exactCount: 0, loadingCount: false });
+    if (res.ok) {
+      setFeedback({ type: 'success', text: 'Seluruh riwayat QC berhasil dihapus. SEO Knowledge tetap aman.' });
+    } else {
+      setFeedback({ type: 'error', text: res.error || 'Gagal menghapus riwayat.' });
+    }
+  };
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-extrabold text-slate-900">QC History</h2>
+          <p className="text-xs text-slate-600">
+            Menampilkan {filtered.length} dari {records.length} riwayat QC tersimpan ({backendConnected ? 'Cloudflare D1' : 'IndexedDB Lokal'}).
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onRefresh}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <span>Refresh</span>
+          </button>
+          {records.length > 0 && (
+            <button
+              type="button"
+              onClick={openBulkConfirm}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Clear All History</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {(error || feedback) && (
+        <div
+          className={`rounded-xl p-3 text-xs font-semibold border ${
+            feedback?.type === 'success'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-rose-50 border-rose-200 text-rose-800'
+          }`}
+        >
+          {feedback?.text || error}
+        </div>
+      )}
+
+      <div className="flex flex-col sm:flex-row gap-3">
+        <div className="relative flex-1">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Cari judul atau spesialisasi..."
+            className="w-full rounded-xl border border-slate-300 bg-white pl-9 pr-3.5 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
+          />
+        </div>
+        <select
+          value={specFilter}
+          onChange={(e) => setSpecFilter(e.target.value)}
+          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 outline-none"
+        >
+          <option value="all">Semua Spesialisasi (8)</option>
+          {SPECIALIZATIONS.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-3">
+          <p className="text-sm font-bold text-slate-700">Belum ada riwayat QC yang cocok.</p>
+          <button
+            type="button"
+            onClick={onStartNew}
+            className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer"
+          >
+            Mulai QC Pertama
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {filtered.map((rec) => (
+            <div
+              key={rec.id}
+              className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <div className="space-y-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 text-[11px] font-bold">
+                    {rec.specializationLabel}
+                  </span>
+                  <span className="text-[11px] text-slate-500">
+                    {new Date(rec.createdAt).toLocaleString('id-ID')}
+                  </span>
+                  <span className="text-[11px] font-bold text-emerald-700">
+                    Skor: {rec.scoreBefore} → {rec.scoreAfter}
+                  </span>
+                </div>
+                <p className="text-sm font-bold text-slate-900 truncate">{rec.finalTitle}</p>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => onOpenRecord(rec.id)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 cursor-pointer"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>Buka</span>
+                </button>
+
+                {confirmDeleteId === rec.id ? (
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await onDeleteSingle(rec.id);
+                        setConfirmDeleteId(null);
+                      }}
+                      className="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer"
+                    >
+                      Ya, Hapus
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(null)}
+                      className="px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
+                    >
+                      Batal
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmDeleteId(rec.id)}
+                    className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                    title="Hapus item"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Bulk Delete Modal */}
+      {bulkDialog.open && (
+        <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl space-y-4">
+            <div className="flex items-center gap-2 text-rose-700">
+              <AlertTriangle className="w-5 h-5" />
+              <h3 className="text-base font-extrabold">Konfirmasi Hapus Semua Riwayat</h3>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Anda akan menghapus permanen <strong>{bulkDialog.exactCount}</strong> data riwayat QC. Data{' '}
+              <strong>SEO Knowledge Database</strong> dan akun Owner <strong>tidak</strong> akan ikut terhapus.
+            </p>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setBulkDialog({ open: false, exactCount: 0, loadingCount: false })}
+                className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={bulkDialog.loadingCount}
+                onClick={handleConfirmBulk}
+                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer"
+              >
+                Ya, Hapus {bulkDialog.exactCount} Riwayat
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============================================================================
+// 9. SEO INTELLIGENCE VIEW
+// ============================================================================
+function SEOIntelligenceView({ knowledgeList, workerStatus }) {
+  return (
+    <div className="space-y-5">
+      <div>
+        <h2 className="text-xl font-extrabold text-slate-900">SEO Intelligence Knowledge DB</h2>
+        <p className="text-xs text-slate-600">
+          Aturan isolasi 8 spesialisasi channel &amp; pengetahuan SEO mingguan otomatis via Cloudflare Cron tanpa biaya.
+        </p>
+      </div>
+
+      <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-xs text-indigo-900 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Globe className="w-4 h-4 text-indigo-600" />
+          <span>
+            <strong>Jadwal Otomatis:</strong> {workerStatus?.seoIntelligence?.schedule || 'Setiap 7 hari (Cloudflare Cron)'}
+          </span>
+        </div>
+        <span className="px-2.5 py-0.5 rounded-full bg-white border border-indigo-200 font-bold">
+          Status: {workerStatus?.seoIntelligence?.status || 'Menunggu Jadwal'}
+        </span>
+      </div>
+
+      {/* 8 Channel Specialization Rules */}
+      <div className="space-y-2.5">
+        <h3 className="text-sm font-extrabold text-slate-800 uppercase tracking-wider">
+          Aturan Isolasi 8 Spesialisasi Channel
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          {SPECIALIZATIONS.map((spec) => (
+            <div key={spec.id} className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className={`px-2 py-0.5 rounded text-[11px] font-bold border ${spec.badgeColor}`}>
+                  {spec.label}
+                </span>
+                <span className="text-[11px] font-semibold text-slate-500">
+                  {spec.format} • {spec.defaultLanguageLabel}
+                </span>
+              </div>
+              <p className="text-xs text-slate-700">{spec.focus}</p>
+              <p className="text-[11px] text-rose-700">
+                <strong>Dilarang:</strong> {spec.forbiddenTerms.join(', ')}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {knowledgeList.length > 0 && (
+        <div className="space-y-2.5 pt-2">
+          <h3 className="text-sm font-extrabold text-slate-800 uppercase tracking-wider">
+            Baseline SEO Knowledge Samples
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {knowledgeList.map((item) => {
+              const spec = SPECIALIZATIONS.find((s) => s.id === item.specializationId);
+              return (
+                <div key={item.id} className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`px-2 py-0.5 rounded text-[11px] font-bold border ${spec?.badgeColor || 'bg-slate-100'}`}>
+                      {spec?.label || item.specializationId}
+                    </span>
+                    <span className="text-[11px] text-slate-500">{item.sourceType}</span>
+                  </div>
+                  <h4 className="text-sm font-extrabold text-slate-900">{item.topic}</h4>
+                  <p className="text-xs text-slate-600">{item.patternSummary}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============================================================================
+// 10. SETTINGS VIEW
+// ============================================================================
+function SettingsView({
+  ownerEmail,
+  settings,
+  onSaveSettings,
+  models,
+  onSelectModel,
+  usageData,
+  historyCount,
+  knowledgeCount,
+  onLogout,
+  backendConnected,
+  workerStatus,
+  onTestConnection,
+}) {
+  const [form, setForm] = useState(settings);
+  const [msg, setMsg] = useState('');
+  const [testingConn, setTestingConn] = useState(false);
+  const [connResult, setConnResult] = useState(null);
+
+  useEffect(() => setForm(settings), [settings]);
+
+  const usagePct = workerStatus?.aiUsage
+    ? Math.min(100, Number(workerStatus.aiUsage.percentage || 0))
+    : usageData?.configuredDailyBudget
+      ? Math.min(100, Math.round(((usageData.requestsLogged || 0) / usageData.configuredDailyBudget) * 100))
+      : 0;
+
+  const handleSave = async (e) => {
+    e.preventDefault();
+    await onSaveSettings(form);
+    setMsg('Pengaturan berhasil disimpan.');
+    setTimeout(() => setMsg(''), 2500);
+  };
+
+  const handlePing = async () => {
+    setTestingConn(true);
+    setConnResult(null);
+    const res = await onTestConnection(form.backendEndpointUrl);
+    setConnResult(res);
+    setTestingConn(false);
+  };
+
+  return (
+    <div className="space-y-6 max-w-3xl">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-xl font-extrabold text-slate-900">Settings &amp; Zero-Cost Guard</h2>
+          <p className="text-xs text-slate-600">Owner aktif: <strong>{ownerEmail}</strong></p>
+        </div>
+        <button
+          type="button"
+          onClick={onLogout}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
+        >
+          <LogOut className="w-3.5 h-3.5" />
+          <span>Logout</span>
+        </button>
+      </div>
+
+      {/* Backend Security Card */}
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
+          <span className="font-bold text-slate-900 flex items-center gap-1.5">
+            <Server className="w-3.5 h-3.5 text-emerald-600" /> Backend &amp; API Key Security
+          </span>
+          <p className="text-slate-700">
+            Status:{' '}
+            <strong className={backendConnected ? 'text-emerald-700' : 'text-amber-700'}>
+              {backendConnected ? 'Live Connected (Cloudflare Worker + D1)' : 'Local Browser Fallback'}
+            </strong>
+          </p>
+          <p className="text-slate-500">
+            API Key tidak pernah disimpan di kode frontend atau browser. Semua kunci tersimpan terenkripsi di Cloudflare Secrets.
+          </p>
+        </div>
+
+        <form onSubmit={handleSave} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">Cloudflare Worker Endpoint URL</label>
+            <input
+              type="url"
+              value={form.backendEndpointUrl || ''}
+              onChange={(e) => setForm((prev) => ({ ...prev, backendEndpointUrl: e.target.value }))}
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
+            />
+          </div>
+          {msg && <p className="text-xs font-bold text-emerald-700">{msg}</p>}
+          {connResult && (
+            <p className={`text-xs font-bold ${connResult.ok ? 'text-emerald-700' : 'text-rose-700'}`}>
+              {connResult.message}
+            </p>
+          )}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="submit"
+              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer"
+            >
+              Simpan Konfigurasi
+            </button>
+            <button
+              type="button"
+              disabled={testingConn}
+              onClick={handlePing}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer"
+            >
+              <Wifi className={`w-3.5 h-3.5 ${testingConn ? 'animate-pulse text-indigo-600' : ''}`} />
+              <span>{testingConn ? 'Menguji Koneksi...' : 'Test Koneksi Worker'}</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Model Registry & Usage */}
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-extrabold text-slate-900">Adaptive AI Model Registry (Free Tier Only)</h3>
+          <span className="text-xs font-bold text-slate-600">Estimasi Kuota: {usagePct}%</span>
+        </div>
+        <div className="space-y-2">
+          {models.map((m) => (
+            <div
+              key={m.id}
+              className={`rounded-xl border p-3 flex items-center justify-between gap-3 ${
+                m.active ? 'border-indigo-400 bg-indigo-50/40' : 'border-slate-200'
+              }`}
+            >
+              <div>
+                <p className="text-xs font-extrabold text-slate-900">{m.name}</p>
+                <p className="text-[11px] text-slate-500">
+                  {m.provider} • Free Tier Verified • Limit ~{m.dailyLimit} req/hari
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onSelectModel(m.id)}
+                className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
+                  m.active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                {m.active ? 'Aktif' : 'Pilih'}
+              </button>
+            </div>
+          ))}
+        </div>
+        <div className="text-[11px] text-slate-500 pt-2 border-t border-slate-100 flex justify-between">
+          <span>Total QC History: {historyCount}</span>
+          <span>SEO Knowledge Entries: {knowledgeCount}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// 11. MAIN APPLICATION ROOT
+// ============================================================================
+export default function App() {
+  const [bootLoading, setBootLoading] = useState(true);
+  const [dbError, setDbError] = useState('');
+  const [ownerRecord, setOwnerRecord] = useState(null);
+  const [backendConnected, setBackendConnected] = useState(false);
+  const [workerHasOwner, setWorkerHasOwner] = useState(false);
+  const [workerStatus, setWorkerStatus] = useState(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const [activeNav, setActiveNav] = useState('dashboard');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const [draftInput, setDraftInput] = useState({
+    specializationId: SPECIALIZATIONS[0].id,
+    rawPaste: '',
+    title: '',
+    alternativeTitles: '',
+    description: '',
+    hashtags: '',
+    tags: '',
+    thumbnailText: '',
+    summary: '',
+  });
+
+  const [activeQCResult, setActiveQCResult] = useState(null);
+  const [lastQCRequest, setLastQCRequest] = useState(null);
+  const [isViewingHistorical, setIsViewingHistorical] = useState(false);
+  const [saveNotice, setSaveNotice] = useState(null);
+
+  const [historyRecords, setHistoryRecords] = useState([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState('');
+  const [seoKnowledge, setSeoKnowledge] = useState([]);
+  const [researchLogs, setResearchLogs] = useState([]);
+  const [models, setModels] = useState([]);
+  const [usageData, setUsageData] = useState(null);
+  const [appSettings, setAppSettings] = useState(DEFAULT_APP_SETTINGS);
+
+  const savedIdsRef = useRef(new Set());
+
+  const activeModel = useMemo(() => models.find((m) => m.active) || models[0] || null, [models]);
+
+  const refreshWorkspaceData = useCallback(
+    async (overrideBackendUrl = null, useWorker = null) => {
+      setHistoryLoading(true);
+      setHistoryError('');
+      try {
+        const [histLocal, kb, logs, mods, usage, cfg] = await Promise.all([
+          kingpitexDB.getAllHistory(),
+          kingpitexDB.getSeoKnowledge(),
+          kingpitexDB.getResearchLogs(),
+          kingpitexDB.getModels(),
+          kingpitexDB.getUsage(),
+          kingpitexDB.getSettings(),
+        ]);
+        const endpoint = overrideBackendUrl || cfg.backendEndpointUrl || DEFAULT_APP_SETTINGS.backendEndpointUrl;
+        const shouldUseWorker = useWorker !== null ? useWorker : backendConnected;
+
+        setSeoKnowledge(kb);
+        setResearchLogs(logs);
+        setModels(mods);
+        setUsageData(usage);
+        setAppSettings({ ...cfg, backendEndpointUrl: endpoint });
+
+        if (shouldUseWorker && getStoredWorkerToken()) {
+          try {
+            const [wHist, wStatus] = await Promise.all([
+              workerFetch(endpoint, '/api/history', { method: 'GET' }),
+              workerFetch(endpoint, '/api/status', { method: 'GET' }),
+            ]);
+            const mapped = (wHist?.items || []).map(mapWorkerHistoryRowToUI);
+            setHistoryRecords(mapped);
+            setWorkerStatus(wStatus || null);
+            return;
+          } catch (workerErr) {
+            setHistoryError(`Gagal sinkronisasi D1 Worker (${workerErr.message}); menampilkan cache lokal.`);
+          }
+        }
+        setHistoryRecords(histLocal);
+      } catch (err) {
+        setHistoryError(err?.message || 'Failed loading workspace data.');
+      } finally {
+        setHistoryLoading(false);
+      }
+    },
+    [backendConnected]
+  );
+
+  useEffect(() => {
+    let mounted = true;
+    async function bootstrap() {
+      try {
+        await kingpitexDB.open();
+        await kingpitexDB.seedDefaults();
+        const [owner, cfg] = await Promise.all([kingpitexDB.getOwner(), kingpitexDB.getSettings()]);
+        if (!mounted) return;
+        const endpoint = cfg.backendEndpointUrl || DEFAULT_APP_SETTINGS.backendEndpointUrl;
+        setAppSettings({ ...cfg, backendEndpointUrl: endpoint });
+        setOwnerRecord(owner);
+
+        if (endpoint) {
+          try {
+            const authStatus = await workerFetch(endpoint, '/api/auth/status', { method: 'GET' });
+            if (!mounted) return;
+            setBackendConnected(true);
+            setWorkerHasOwner(Boolean(authStatus?.hasOwner));
+            if (authStatus?.isAuthenticated) {
+              const savedEmail = localStorage.getItem(WORKER_EMAIL_KEY) || sessionStorage.getItem(WORKER_EMAIL_KEY) || owner?.email || 'Owner';
+              setOwnerRecord((prev) => prev || { email: savedEmail });
+              setIsAuthenticated(true);
+              await refreshWorkspaceData(endpoint, true);
+            }
+            return;
+          } catch {
+            if (!mounted) return;
+            setBackendConnected(false);
+          }
+        }
+
+        const sessionToken = sessionStorage.getItem('kingpitex_owner_session');
+        if (owner && sessionToken && sessionToken === owner.email) {
+          setIsAuthenticated(true);
+          await refreshWorkspaceData(endpoint, false);
+        }
+      } catch (err) {
+        if (mounted) setDbError(err?.message || 'IndexedDB unavailable.');
+      } finally {
+        if (mounted) setBootLoading(false);
+      }
+    }
+    bootstrap();
+    return () => {
+      mounted = false;
+    };
+  }, [refreshWorkspaceData]);
+
+  const handleSetupOwner = async (email, password) => {
+    const endpoint = appSettings.backendEndpointUrl || DEFAULT_APP_SETTINGS.backendEndpointUrl;
+    if (backendConnected && endpoint) {
+      await workerFetch(endpoint, '/api/auth/setup', {
+        method: 'POST',
+        body: JSON.stringify({ email, password }),
+      });
+      const loginData = await workerFetch(endpoint, '/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password }),
+      });
+      setStoredWorkerToken(loginData.token, loginData.email || email);
+      setWorkerHasOwner(true);
+      setOwnerRecord({ email: loginData.email || email, createdAt: new Date().toISOString() });
+      setIsAuthenticated(true);
+      await refreshWorkspaceData(endpoint, true);
+      return;
+    }
+
+    const { salt, hash } = await hashPasswordPBKDF2(password);
+    const owner = { email, salt, hash, createdAt: new Date().toISOString() };
+    await kingpitexDB.createOwnerOnce(owner);
+    setOwnerRecord(owner);
+    sessionStorage.setItem('kingpitex_owner_session', email);
+    setIsAuthenticated(true);
+    await refreshWorkspaceData(endpoint, false);
+  };
+
+  const handleLoginOwner = async (email, password) => {
+    const endpoint = appSettings.backendEndpointUrl || DEFAULT_APP_SETTINGS.backendEndpointUrl;
+    if (backendConnected && endpoint) {
+      try {
+        const loginData = await workerFetch(endpoint, '/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password }),
+        });
+        setStoredWorkerToken(loginData.token, loginData.email || email);
+        setOwnerRecord({ email: loginData.email || email });
+        setIsAuthenticated(true);
+        await refreshWorkspaceData(endpoint, true);
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, error: err?.message || 'Email atau password salah.' };
+      }
+    }
+
+    if (!ownerRecord || ownerRecord.email !== email) {
+      return { ok: false, error: 'Email atau password salah.' };
+    }
+    const { hash } = await hashPasswordPBKDF2(password, ownerRecord.salt);
+    if (hash !== ownerRecord.hash) {
+      return { ok: false, error: 'Email atau password salah.' };
+    }
+    sessionStorage.setItem('kingpitex_owner_session', email);
+    setIsAuthenticated(true);
+    await refreshWorkspaceData(endpoint, false);
+    return { ok: true };
+  };
+
+  const handleEnterLocalDemo = async () => {
+    setOwnerRecord((prev) => prev || { email: 'local-demo@kingpitex.local' });
+    setIsAuthenticated(true);
+    await refreshWorkspaceData(appSettings.backendEndpointUrl, false);
+  };
+
+  const handleLogout = async () => {
+    const endpoint = appSettings.backendEndpointUrl || DEFAULT_APP_SETTINGS.backendEndpointUrl;
+    if (backendConnected && endpoint && getStoredWorkerToken()) {
+      try {
+        await workerFetch(endpoint, '/api/auth/logout', { method: 'POST' });
+      } catch {
+        // Ignore network errors on logout
+      }
+    }
+    clearStoredWorkerToken();
+    sessionStorage.removeItem('kingpitex_owner_session');
+    setIsAuthenticated(false);
+    setActiveNav('dashboard');
+  };
+
+  const handleRunQC = async (parsed, specializationId, supporting) => {
+    setIsAnalyzing(true);
+    setSaveNotice(null);
+    setLastQCRequest({ parsed, specializationId, supporting });
+
+    const localResult = runKingpitexQC({
+      parsed,
+      specializationId,
+      supporting,
+      seoKnowledgeList: seoKnowledge,
+    });
+
+    const endpoint = appSettings.backendEndpointUrl || DEFAULT_APP_SETTINGS.backendEndpointUrl;
+
+    if (backendConnected && endpoint && getStoredWorkerToken()) {
+      try {
+        const supportingContext = [
+          supporting?.thumbnailText ? `Thumbnail: ${supporting.thumbnailText}` : '',
+          supporting?.summary ? `Summary: ${supporting.summary}` : '',
+        ]
+          .filter(Boolean)
+          .join('\n');
+
+        const apiRes = await workerFetch(endpoint, '/api/qc/analyze', {
+          method: 'POST',
+          body: JSON.stringify({
+            specializationId: WORKER_SPEC_TO_BACKEND[specializationId] || 'mlbb_short',
+            title: parsed.title,
+            alternativeTitles: parsed.alternativeTitles,
+            description: parsed.description,
+            hashtags: parsed.hashtags.join(' '),
+            tags: parsed.tags.join(', '),
+            supportingContext,
+          }),
+        });
+
+        const ai = apiRes?.result || {};
+        const aiPkg = {
+          title: ai.finalTitle || localResult.publishingPackage.title,
+          description: ai.finalDescription || localResult.publishingPackage.description,
+          hashtags: ai.finalHashtags ?? localResult.publishingPackage.hashtags,
+          tags: ai.finalTags ?? localResult.publishingPackage.tags,
+        };
+        const aiValidation = validatePublishingPackage(aiPkg);
+        const aiScoreBefore = Number(ai.scoreBefore ?? localResult.scoreBefore.total);
+        const aiScoreAfter = Number(ai.scoreAfter ?? localResult.scoreAfter.total);
+        const aiStatus =
+          ai.qcStatus === 'HOLD — NOT READY' || !aiValidation.allPassed
+            ? 'HOLD — NOT READY'
+            : 'READY TO PUBLISH';
+
+        const aiChangeItems =
+          Array.isArray(ai.changeReport) && ai.changeReport.length > 0
+            ? ai.changeReport.map((item, idx) => {
+                const comp = String(item.component || 'TITLE').toUpperCase();
+                return {
+                  key: `${comp.toLowerCase()}-${idx}`,
+                  label: comp,
+                  status: item.status || 'OPTIMIZED',
+                  reason: item.reason || 'Diaudit oleh Gemini Free Tier.',
+                  expectedBenefit: item.impact || 'Meningkatkan relevansi & kepatuhan SEO channel.',
+                };
+              })
+            : localResult.changeReport.items;
+
+        const aiWarnings = [
+          ...localResult.integrityWarnings,
+          ...(Array.isArray(ai.warnings)
+            ? ai.warnings.map((w) => ({ severity: 'warning', area: 'Gemini AI Audit', message: String(w) }))
+            : []),
+        ];
+
+        const mergedResult = {
+          ...localResult,
+          id: apiRes.id || localResult.id,
+          timestamp: apiRes.createdAt || new Date().toISOString(),
+          sourceEngine: `Gemini AI (${apiRes.modelUsed || 'Free Tier'})`,
+          scoreBefore: { total: aiScoreBefore, band: getScoreBand(aiScoreBefore) },
+          scoreAfter: { total: aiScoreAfter, band: getScoreBand(aiScoreAfter) },
+          scoreDelta: aiScoreAfter - aiScoreBefore,
+          auditVerdict:
+            aiStatus === 'READY TO PUBLISH'
+              ? { status: `LOLOS FINAL QC (${apiRes.modelUsed || 'Gemini Free'})`, tone: 'bg-indigo-50 text-indigo-800 border-indigo-200' }
+              : { status: 'PERLU REVISI MANUAL', tone: 'bg-rose-50 text-rose-800 border-rose-200' },
+          integrityWarnings: aiWarnings,
+          changeReport: {
+            items: aiChangeItems,
+            summary: {
+              totalEvaluated: aiChangeItems.length,
+              retained: aiChangeItems.filter((i) => i.status === 'KEPT').length,
+              optimized: aiChangeItems.filter((i) => i.status === 'OPTIMIZED').length,
+              corrected: aiChangeItems.filter((i) => i.status === 'CORRECTED').length,
+              criticalIssues: aiWarnings.filter((w) => w.severity === 'critical').length,
+            },
+          },
+          publishingPackage: aiPkg,
+          publishingValidation: aiValidation,
+          publishingReadiness: {
+            overallStatus: aiStatus,
+            editorialStatus: aiStatus === 'READY TO PUBLISH' ? 'PASSED' : 'HOLD — CRITICAL ISSUES',
+            platformValidationStatus: aiValidation.allPassed ? 'PASSED' : 'FAILED',
+            blockingReasons: aiStatus === 'READY TO PUBLISH' ? [] : ['Periksa peringatan AI QC sebelum publikasi.'],
+          },
+        };
+
+        setActiveQCResult(mergedResult);
+        setIsViewingHistorical(false);
+        setSaveNotice({
+          type: 'saved',
+          message: `Audit selesai via ${apiRes.modelUsed || 'Gemini Free Tier'} & otomatis tersimpan ke Cloudflare D1.`,
+        });
+        await refreshWorkspaceData(endpoint, true);
+        setIsAnalyzing(false);
+        return;
+      } catch (err) {
+        setSaveNotice({
+          type: 'held',
+          message: `Gemini Worker tidak merespons (${err.message}). Menampilkan hasil audit lokal sebagai cadangan aman.`,
+        });
+      }
+    }
+
+    setActiveQCResult(localResult);
+    setIsViewingHistorical(false);
+
+    try {
+      const updatedUsage = await kingpitexDB.recordUsageDelta({
+        requests: 1,
+        inputTokens: localResult.tokenEstimate.input,
+        outputTokens: localResult.tokenEstimate.output,
+      });
+      if (updatedUsage) setUsageData(updatedUsage);
+    } catch {
+      // Ignore usage logging error
+    }
+
+    if (localResult.publishingReadiness.overallStatus === 'READY TO PUBLISH' && !savedIdsRef.current.has(localResult.id)) {
+      try {
+        await kingpitexDB.saveHistoryRecord({
+          id: localResult.id,
+          createdAt: localResult.timestamp,
+          channelId: localResult.specialization.channelId,
+          specializationId: localResult.specialization.id,
+          specializationLabel: localResult.specialization.label,
+          format: localResult.specialization.format,
+          finalTitle: localResult.publishingPackage.title,
+          finalHashtags: localResult.publishingPackage.hashtags,
+          finalTags: localResult.publishingPackage.tags,
+          scoreBefore: localResult.scoreBefore.total,
+          scoreAfter: localResult.scoreAfter.total,
+          qcResult: localResult,
+        });
+        savedIdsRef.current.add(localResult.id);
+        if (!backendConnected || !getStoredWorkerToken()) {
+          setSaveNotice({
+            type: 'saved',
+            message: 'Final QC PASSED — Tersimpan permanen ke QC History lokal.',
+          });
+        }
+        await refreshWorkspaceData(endpoint, false);
+      } catch (err) {
+        setSaveNotice({ type: 'error', message: `Gagal menyimpan riwayat: ${err?.message}` });
+      }
+    }
+    setIsAnalyzing(false);
+  };
+
+  const handleRegenerateQC = async () => {
+    if (!lastQCRequest || isAnalyzing) return;
+    await handleRunQC(
+      lastQCRequest.parsed,
+      lastQCRequest.specializationId,
+      lastQCRequest.supporting
+    );
+  };
+
+  const handleOpenHistoricalRecord = async (id) => {
+    const inMemory = historyRecords.find((r) => r.id === id);
+    if (inMemory?.qcResult) {
+      setActiveQCResult(inMemory.qcResult);
+      setIsViewingHistorical(true);
+      setSaveNotice(null);
+      setActiveNav('metadata-qc');
+      return;
+    }
+    try {
+      const rec = await kingpitexDB.getHistoryById(id);
+      if (!rec?.qcResult) return;
+      setActiveQCResult(rec.qcResult);
+      setIsViewingHistorical(true);
+      setSaveNotice(null);
+      setActiveNav('metadata-qc');
+    } catch (err) {
+      setHistoryError(err?.message || 'Gagal membuka riwayat.');
+    }
+  };
+
+  const handleDeleteSingleHistory = async (id) => {
+    const endpoint = appSettings.backendEndpointUrl || DEFAULT_APP_SETTINGS.backendEndpointUrl;
+    try {
+      if (backendConnected && endpoint && getStoredWorkerToken()) {
+        await workerFetch(endpoint, `/api/history/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      }
+      await kingpitexDB.deleteHistoryById(id);
+      savedIdsRef.current.delete(id);
+      await refreshWorkspaceData(endpoint, backendConnected);
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message };
+    }
+  };
+
+  const handleClearAllHistory = async () => {
+    const endpoint = appSettings.backendEndpointUrl || DEFAULT_APP_SETTINGS.backendEndpointUrl;
+    try {
+      if (backendConnected && endpoint && getStoredWorkerToken()) {
+        await workerFetch(endpoint, '/api/history', { method: 'DELETE' });
+      }
+      await kingpitexDB.clearAllHistory();
+      savedIdsRef.current.clear();
+      await refreshWorkspaceData(endpoint, backendConnected);
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message };
+    }
+  };
+
+  const handleSaveSettings = async (newSettings) => {
+    const saved = await kingpitexDB.saveSettings(newSettings);
+    setAppSettings(saved);
+  };
+
+  const handleTestWorkerConnection = async (customUrl) => {
+    const targetUrl = customUrl || appSettings.backendEndpointUrl || DEFAULT_APP_SETTINGS.backendEndpointUrl;
+    try {
+      const res = await workerFetch(targetUrl, '/api/auth/status', { method: 'GET' });
+      setBackendConnected(true);
+      setWorkerHasOwner(Boolean(res?.hasOwner));
+      return {
+        ok: true,
+        message: `Koneksi Berhasil! Worker aktif (hasOwner: ${res?.hasOwner ? 'Ya' : 'Belum'}, isAuthenticated: ${res?.isAuthenticated ? 'Ya' : 'Tidak'}).`,
+      };
+    } catch (err) {
+      setBackendConnected(false);
+      return {
+        ok: false,
+        message: `Gagal terhubung ke Worker: ${err?.message || 'Network error'}`,
+      };
+    }
+  };
+
+  const handleSelectModel = async (modelId) => {
+    const updated = await kingpitexDB.setActiveModel(modelId);
+    setModels(updated);
+  };
+
+  if (bootLoading) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-200 flex items-center justify-center">
+        <div className="flex items-center gap-3 text-sm font-semibold">
+          <RefreshCw className="w-5 h-5 animate-spin text-indigo-400" />
+          <span>Menghubungkan ke KINGPITEX Backend &amp; LocalDB...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <OwnerAuthScreen
+        ownerExists={backendConnected ? workerHasOwner : Boolean(ownerRecord)}
+        onSetupOwner={handleSetupOwner}
+        onLoginOwner={handleLoginOwner}
+        onEnterLocalDemo={handleEnterLocalDemo}
+        dbError={dbError}
+        backendConnected={backendConnected}
+      />
+    );
+  }
+
+  const navItems = [
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'metadata-qc', label: 'Metadata QC', icon: ClipboardCheck },
+    { id: 'qc-history', label: 'QC History', icon: History },
+    { id: 'seo-intelligence', label: 'SEO Intelligence', icon: BookOpen },
+    { id: 'settings', label: 'Settings', icon: Settings },
+  ];
+
+  const isLiveSession = backendConnected && Boolean(getStoredWorkerToken());
+
+  const renderPage = () => {
+    switch (activeNav) {
+      case 'dashboard':
+        return (
+          <DashboardView
+            onSelectSpecialization={(specId) => {
+              setDraftInput((prev) => ({ ...prev, specializationId: specId }));
+              setActiveQCResult(null);
+              setActiveNav('metadata-qc');
+            }}
+            onNavigate={(page) => setActiveNav(page)}
+            activeQCResult={activeQCResult}
+            historyCount={historyRecords.length}
+            historyRecords={historyRecords}
+            usageData={usageData}
+            researchLogs={researchLogs}
+            activeModel={activeModel}
+            backendConnected={isLiveSession}
+            workerStatus={workerStatus}
+          />
+        );
+      case 'metadata-qc':
+        return (
+          <MetadataQCView
+            draftInput={draftInput}
+            setDraftInput={setDraftInput}
+            activeResult={activeQCResult}
+            isHistoricalView={isViewingHistorical}
+            saveNotice={saveNotice}
+            onRunQC={handleRunQC}
+            onRegenerateQC={handleRegenerateQC}
+            canRegenerate={Boolean(lastQCRequest)}
+            onBackToHistory={() => setActiveNav('qc-history')}
+            isAnalyzing={isAnalyzing}
+            backendConnected={isLiveSession}
+          />
+        );
+      case 'qc-history':
+        return (
+          <QCHistoryView
+            records={historyRecords}
+            loading={historyLoading}
+            error={historyError}
+            onRefresh={() => refreshWorkspaceData()}
+            onOpenRecord={handleOpenHistoricalRecord}
+            onDeleteSingle={handleDeleteSingleHistory}
+            onDeleteAllConfirmed={handleClearAllHistory}
+            onStartNew={() => {
+              setActiveQCResult(null);
+              setActiveNav('metadata-qc');
+            }}
+            backendConnected={isLiveSession}
+          />
+        );
+      case 'seo-intelligence':
+        return <SEOIntelligenceView knowledgeList={seoKnowledge} workerStatus={workerStatus} />;
+      case 'settings':
+        return (
+          <SettingsView
+            ownerEmail={ownerRecord?.email || 'Owner'}
+            settings={appSettings}
+            onSaveSettings={handleSaveSettings}
+            models={models}
+            onSelectModel={handleSelectModel}
+            usageData={usageData}
+            historyCount={historyRecords.length}
+            knowledgeCount={seoKnowledge.length}
+            onLogout={handleLogout}
+            backendConnected={isLiveSession}
+            workerStatus={workerStatus}
+            onTestConnection={handleTestWorkerConnection}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col md:flex-row">
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:flex md:flex-col md:w-64 bg-slate-950 text-slate-100 border-r border-slate-800 shrink-0">
+        <div className="p-5 border-b border-slate-800 space-y-1">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-black text-xs">
+              KP
+            </div>
+            <div>
+              <h1 className="text-sm font-extrabold tracking-tight leading-tight">KINGPITEX</h1>
+              <p className="text-[10px] text-slate-400">AHLI METADATA {APP_META.version}</p>
+            </div>
+          </div>
+          <div className="pt-2">
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                isLiveSession
+                  ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                  : 'bg-amber-950 text-amber-300 border border-amber-800'
+              }`}
+            >
+              <Server className="w-3 h-3" />
+              {isLiveSession ? 'Cloudflare D1 Live' : 'Local Fallback'}
+            </span>
+          </div>
+        </div>
+
+        <nav className="flex-1 p-3 space-y-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeNav === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveNav(item.id)}
+                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  active ? 'bg-indigo-600 text-white shadow' : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="p-3 border-t border-slate-800">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-900 cursor-pointer"
+          >
+            <LogOut className="w-4 h-4" />
+            <span className="truncate">Logout ({ownerRecord?.email || 'Owner'})</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Mobile Top Header */}
+      <header className="md:hidden bg-slate-950 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40">
+        <div className="flex items-center gap-2">
+          <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center font-black text-xs">
+            KP
+          </div>
+          <span className="text-sm font-extrabold">KINGPITEX V1.0</span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((v) => !v)}
+          className="p-2 rounded-lg bg-slate-900 text-slate-200 cursor-pointer"
+        >
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </header>
+
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-slate-900 text-white p-3 space-y-1 border-b border-slate-800">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveNav(item.id);
+                  setMobileMenuOpen(false);
+                }}
+                className={`w-full flex items-center gap-2 px-3 py-2.5 rounded-lg text-xs font-bold ${
+                  activeNav === item.id ? 'bg-indigo-600 text-white' : 'text-slate-300'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Main Content */}
+      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">{renderPage()}</main>
+    </div>
+  );
+}
