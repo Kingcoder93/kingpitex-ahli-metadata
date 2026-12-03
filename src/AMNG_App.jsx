@@ -35,8 +35,8 @@ import {
 // ============================================================================
 const APP_META = {
   name: 'KINGPITEX AHLI METADATA',
-  version: 'V1.1',
-  tagline: 'YouTube Metadata Auto-Finalizer • Zero-Hold Cloudflare + Gemini Free Tier',
+  version: 'V1.2',
+  tagline: 'YouTube Metadata Auto-Finalizer • ALL CAPS Title • 450-550 Tags • Honest Score',
 };
 
 const DB_CONFIG = {
@@ -67,7 +67,30 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-blue-100 text-blue-800 border-blue-200',
     focus: 'MLBB gameplay singkat, epic moments, hero highlights, combo, build, hook cepat.',
     forbiddenTerms: ['magic chess', 'mcgg', 'commander', 'synergy', 'stickman', 'pz ego'],
-    recommendedTags: ['mobile legends', 'mlbb', 'mlbb shorts', 'mobile legends bang bang'],
+    recommendedTags: [
+      'mobile legends',
+      'mlbb',
+      'mlbb shorts',
+      'mobile legends bang bang',
+      'mlbb indonesia',
+      'mobile legends indonesia',
+      'mlbb gameplay',
+      'mlbb highlights',
+      'epic moments mlbb',
+      'mlbb montage',
+      'mlbb ranked',
+      'mlbb mythic',
+      'mlbb tips',
+      'combo hero mlbb',
+      'build tersakit mlbb',
+      'mlbb outplay',
+      'mlbb savage',
+      'mlbb maniac',
+      'mlbb pro player',
+      'shorts mobile legends',
+      'mlbb meta terbaru',
+      'kingpitex',
+    ],
   },
   {
     id: 'mlbb-long',
@@ -82,7 +105,30 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
     focus: 'MLBB gameplay penuh, tutorial, strategi, hero guide, build, rank gameplay, analisis.',
     forbiddenTerms: ['magic chess', 'mcgg', 'commander', 'synergy', 'stickman', 'pz ego'],
-    recommendedTags: ['mobile legends', 'mlbb', 'tutorial mlbb', 'gameplay mobile legends'],
+    recommendedTags: [
+      'mobile legends',
+      'mlbb',
+      'tutorial mlbb',
+      'gameplay mobile legends',
+      'mobile legends bang bang',
+      'mlbb indonesia',
+      'tips mobile legends',
+      'strategi mlbb',
+      'build tersakit mlbb',
+      'emblem mlbb terbaru',
+      'cara main mlbb',
+      'push rank mythic',
+      'mlbb ranked gameplay',
+      'makro mikro mlbb',
+      'rotasi mlbb',
+      'positioning mlbb',
+      'hero guide mlbb',
+      'meta mlbb terbaru',
+      'mlbb solo rank',
+      'analisis gameplay mlbb',
+      'mobile legends pro tips',
+      'kingpitex',
+    ],
   },
   {
     id: 'mcgg-short',
@@ -97,7 +143,29 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
     focus: 'Magic Chess Go Go, commander, synergy, hero, combo, formation, momen kemenangan/kejutan.',
     forbiddenTerms: ['ranked mythic 5v5', 'jungler', 'roamer', 'gold lane', 'stickman', 'pz ego'],
-    recommendedTags: ['magic chess', 'magic chess go go', 'mcgg', 'synergy magic chess'],
+    recommendedTags: [
+      'magic chess',
+      'magic chess go go',
+      'mcgg',
+      'synergy magic chess',
+      'mcgg shorts',
+      'magic chess shorts',
+      'combo magic chess',
+      'commander magic chess',
+      'magic chess indonesia',
+      'mcgg indonesia',
+      'combo terkuat mcgg',
+      'meta magic chess terbaru',
+      'magic chess go go gameplay',
+      'hero bintang 3 mcgg',
+      'ultra synergy mcgg',
+      'formasi magic chess',
+      'build item magic chess',
+      'tips magic chess go go',
+      'magic chess comeback',
+      'auto battler indonesia',
+      'kingpitex',
+    ],
   },
   {
     id: 'mcgg-long',
@@ -112,7 +180,29 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
     focus: 'Magic Chess Go Go, strategi permainan, commander, synergy, formation, combo, build, tutorial.',
     forbiddenTerms: ['ranked mythic 5v5', 'jungler', 'roamer', 'gold lane', 'stickman', 'pz ego'],
-    recommendedTags: ['magic chess', 'magic chess go go', 'strategi magic chess', 'commander mcgg'],
+    recommendedTags: [
+      'magic chess',
+      'magic chess go go',
+      'strategi magic chess',
+      'commander mcgg',
+      'mcgg gameplay',
+      'tutorial magic chess go go',
+      'combo terkuat magic chess',
+      'meta mcgg terbaru',
+      'synergy terkuat mcgg',
+      'magic chess indonesia',
+      'mcgg indonesia',
+      'cara menang magic chess',
+      'formasi terbaik mcgg',
+      'build item mcgg',
+      'push rank magic chess',
+      'tips magic chess go go',
+      'combo late game mcgg',
+      'hero bintang 3 magic chess',
+      'gogo card mcgg',
+      'panduan magic chess pemula',
+      'kingpitex',
+    ],
   },
   {
     id: 'pz-ego-short',
@@ -127,7 +217,29 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
     focus: 'Misteri, sains, luar angkasa, sejarah kuno, laut dalam, fenomena alam. Bedakan fakta vs teori.',
     forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'stickman'],
-    recommendedTags: ['fakta unik', 'misteri', 'sains', 'sejarah', 'pz ego'],
+    recommendedTags: [
+      'fakta unik',
+      'misteri',
+      'sains',
+      'sejarah',
+      'pz ego',
+      'fakta menarik',
+      'misteri dunia',
+      'pengetahuan umum',
+      'sains populer',
+      'fenomena alam',
+      'sejarah dunia',
+      'fakta sains',
+      'edukasi indonesia',
+      'tahukah kamu',
+      'misteri alam semesta',
+      'fakta mengejutkan',
+      'shorts edukasi',
+      'video pendek sains',
+      'cerita sejarah',
+      'teori ilmiah',
+      'fakta dunia',
+    ],
   },
   {
     id: 'pz-ego-long',
@@ -142,7 +254,29 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-orange-100 text-orange-800 border-orange-200',
     focus: 'Dokumenter pengetahuan, misteri, sejarah, sains, fenomena alam. Akurat, tidak mengarang fakta.',
     forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'stickman'],
-    recommendedTags: ['dokumenter', 'misteri dunia', 'sains populer', 'sejarah kuno', 'pz ego'],
+    recommendedTags: [
+      'dokumenter',
+      'misteri dunia',
+      'sains populer',
+      'sejarah kuno',
+      'pz ego',
+      'dokumenter indonesia',
+      'fakta ilmiah',
+      'pengetahuan dunia',
+      'fenomena alam unik',
+      'sejarah peradaban',
+      'misteri belum terpecahkan',
+      'edukasi sains',
+      'eksplorasi pengetahuan',
+      'fakta sejarah dunia',
+      'sains dan teknologi',
+      'misteri laut dalam',
+      'misteri luar angkasa',
+      'video edukasi indonesia',
+      'analisis ilmiah',
+      'wawasan baru',
+      'cerita dokumenter',
+    ],
   },
   {
     id: 'stickman-short',
@@ -157,7 +291,28 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     focus: '2D Stickman animation, fighting, action stories, visual storytelling. Natural English, not gaming/AI video.',
     forbiddenTerms: ['mobile legends', 'magic chess', 'gameplay', 'ai video', 'ai generated', 'fakta unik'],
-    recommendedTags: ['stickman animation', '2d animation', 'stickman fight', 'action shorts'],
+    recommendedTags: [
+      'stickman animation',
+      '2d animation',
+      'stickman fight',
+      'action shorts',
+      'stick figure animation',
+      'animated shorts',
+      'stickman battle',
+      'indie animation',
+      'short animation',
+      'doodle animation',
+      'stickman story',
+      'visual storytelling',
+      '2d animated short',
+      'stickman combat',
+      'cyber stickman 007',
+      'animation shorts',
+      'stick figure fight',
+      'epic stickman',
+      'frame by frame animation',
+      'creative animation',
+    ],
   },
   {
     id: 'stickman-long',
@@ -172,7 +327,28 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-teal-100 text-teal-800 border-teal-200',
     focus: '2D Stickman action animation, fighting stories, character battles, visual storytelling. Natural English.',
     forbiddenTerms: ['mobile legends', 'magic chess', 'gameplay', 'ai video', 'ai generated', 'fakta unik'],
-    recommendedTags: ['stickman animation', 'stickman fight', '2d action animation', 'animated short film'],
+    recommendedTags: [
+      'stickman animation',
+      'stickman fight',
+      '2d action animation',
+      'animated short film',
+      'stick figure animation',
+      'stickman story',
+      'indie 2d animation',
+      'doodle animation',
+      'visual storytelling',
+      'educational animation',
+      'stickman explained',
+      '2d animation video',
+      'animated explainer',
+      'stickman series',
+      'cyber stickman 007',
+      'creative storytelling',
+      'human behavior animation',
+      'psychology animation',
+      'stick figure video',
+      'animated story',
+    ],
   },
 ];
 
@@ -186,6 +362,10 @@ const WORKER_SPEC_FROM_BACKEND = Object.fromEntries(
 
 const WORKER_TOKEN_KEY = 'kingpitex_amng_token';
 const WORKER_EMAIL_KEY = 'kingpitex_amng_email';
+
+const TAGS_MIN_TARGET = 450;
+const TAGS_IDEAL_TOPUP = 495;
+const TAGS_MAX_TARGET = 550;
 
 // ============================================================================
 // 2. CRYPTO, WORKER API CLIENT & INDEXEDDB LOCAL FALLBACK
@@ -332,7 +512,7 @@ class KingpitexLocalDB {
           id: 'kb-mlbb-1',
           specializationId: 'mlbb-short',
           topic: 'Hook Cepat MLBB Shorts',
-          patternSummary: 'Judul <= 65 karakter dengan nama Hero + momen kunci meningkatkan CTR Shorts.',
+          patternSummary: 'Judul ALL CAPS <= 65 karakter dengan nama Hero + momen kunci meningkatkan CTR Shorts.',
           sourceType: 'Internal QC Baseline',
           updatedAt: new Date().toISOString(),
         },
@@ -340,7 +520,7 @@ class KingpitexLocalDB {
           id: 'kb-mcgg-1',
           specializationId: 'mcgg-long',
           topic: 'Struktur Strategi Magic Chess Go Go',
-          patternSummary: 'Sebutkan Commander + Synergy inti di judul dan 2 baris pertama deskripsi.',
+          patternSummary: 'Sebutkan Commander + Synergy inti di judul ALL CAPS dan 2 baris pertama deskripsi.',
           sourceType: 'Internal QC Baseline',
           updatedAt: new Date().toISOString(),
         },
@@ -457,13 +637,13 @@ class KingpitexLocalDB {
 const kingpitexDB = new KingpitexLocalDB();
 
 // ============================================================================
-// 3. METADATA PARSER, AUTO-FULL FINALIZER & VALIDATOR
+// 3. METADATA PARSER, OBJECTIVE HONEST SCORING, AUTO-FULL FINALIZER & VALIDATOR
 // ============================================================================
 function getScoreBand(score) {
   if (score >= 85) return 'Publish Ready';
   if (score >= 70) return 'Good / Needs Polish';
   if (score >= 50) return 'Fair / Risky';
-  return 'Hold / Major Fix Needed';
+  return 'Needs Major Fix';
 }
 
 function smartTrimText(text, maxLen) {
@@ -488,24 +668,175 @@ function smartTrimMultiline(text, maxLen) {
   return sliced.trim();
 }
 
+function hasLowercaseLetters(str) {
+  return /[a-z]/.test(String(str || ''));
+}
+
+function extractTitleTagCandidates(title, spec) {
+  const stopWords = new Set([
+    'yang', 'dan', 'di', 'ke', 'dari', 'ini', 'itu', 'untuk', 'dengan', 'pada', 'atau', 'jadi',
+    'cara', 'tetap', 'meski', 'saat', 'agar', 'bisa', 'bikin', 'paling', 'auto', 'full',
+    'the', 'and', 'for', 'with', 'you', 'your', 'why', 'how', 'what', 'when', 'from', 'that', 'this',
+  ]);
+  const words = String(title || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 3 && !stopWords.has(w));
+
+  const candidates = [];
+  const shortChannel = (spec?.channelShort || '').toLowerCase();
+  if (words.length >= 2) {
+    candidates.push(`${words[0]} ${words[1]}`);
+  }
+  if (words.length >= 1 && shortChannel) {
+    candidates.push(`${words[0]} ${shortChannel}`);
+    candidates.push(`tips ${words[0]} ${shortChannel}`);
+    candidates.push(`gameplay ${words[0]}`);
+  }
+  return candidates;
+}
+
 /**
- * AUTO-FULL FINALIZER (ZERO-HOLD ENFORCER)
- * Menjamin Title <= 100, Description <= 5000, Hashtags <= 15 (bersih),
- * dan Combined Tags <= 500 chars tanpa duplikat & tanpa istilah terlarang.
+ * HITUNG SKOR OBJEKTIF & JUJUR (0-100)
+ * Dihitung murni dari kondisi nyata metadata — tidak dikarang AI dan tidak didongkrak paksa.
+ * Rincian 100 poin:
+ * - Title (25): Panjang ideal (10) + ALL CAPS (8) + Bebas istilah terlarang (7)
+ * - Description (25): Kedalaman panjang (12) + Paragraf rapi (6) + Bebas istilah terlarang (7)
+ * - Tags (30): Kepadatan rentang 450-550 chars (20) + Bersih tanpa duplikat/terlarang (10)
+ * - Hashtags (20): Jumlah optimal (12) + Format bersih & bebas terlarang (8)
+ */
+function calculateObjectiveQCScore(pkg, spec) {
+  const forbidden = (spec?.forbiddenTerms || []).map((t) => t.toLowerCase());
+  const title = String(pkg?.title || '').trim();
+  const desc = String(pkg?.description || '').trim();
+  const hashStr = String(pkg?.hashtags || '').trim();
+  const tagsStr = String(pkg?.tags || '').trim();
+
+  // 1. Title Score (max 25)
+  let titlePts = 0;
+  if (title.length >= 35 && title.length <= 85) titlePts += 10;
+  else if (title.length >= 20 && title.length <= 100) titlePts += 7;
+  else if (title.length > 0 && title.length <= 100) titlePts += 4;
+  else if (title.length > 100) titlePts += 2;
+
+  if (title.length > 0 && !hasLowercaseLetters(title)) titlePts += 8;
+  const titleHasForbidden = forbidden.some((ft) => title.toLowerCase().includes(ft));
+  if (title.length > 0 && !titleHasForbidden) titlePts += 7;
+
+  // 2. Description Score (max 25)
+  let descPts = 0;
+  if (desc.length >= 350 && desc.length <= 5000) descPts += 12;
+  else if (desc.length >= 150 && desc.length <= 5000) descPts += 8;
+  else if (desc.length >= 40 && desc.length <= 5000) descPts += 4;
+  else if (desc.length > 5000) descPts += 3;
+
+  if (desc.includes('\n')) descPts += 6;
+  else if (desc.length >= 120) descPts += 2;
+
+  const descHasForbidden = forbidden.some((ft) => desc.toLowerCase().includes(ft));
+  if (desc.length > 0 && !descHasForbidden) descPts += 7;
+
+  // 3. Tags Score (max 30)
+  let tagsPts = 0;
+  const tagsLen = tagsStr.length;
+  if (tagsLen >= TAGS_MIN_TARGET && tagsLen <= TAGS_MAX_TARGET) {
+    tagsPts += 20;
+  } else if (tagsLen >= 380 && tagsLen < TAGS_MIN_TARGET) {
+    tagsPts += 14;
+  } else if (tagsLen >= 280 && tagsLen < 380) {
+    tagsPts += 10;
+  } else if (tagsLen >= 150 && tagsLen < 280) {
+    tagsPts += 6;
+  } else if (tagsLen > TAGS_MAX_TARGET && tagsLen <= 650) {
+    tagsPts += 10;
+  } else if (tagsLen > 0) {
+    tagsPts += 3;
+  }
+
+  const tagItems = tagsStr
+    .split(/[,\n]+/)
+    .map((t) => t.trim())
+    .filter(Boolean);
+  const uniqueTagCount = new Set(tagItems.map((t) => t.toLowerCase())).size;
+  const tagDupes = tagItems.length - uniqueTagCount;
+  const tagsHaveForbidden = forbidden.some((ft) => tagsStr.toLowerCase().includes(ft));
+  if (tagItems.length > 0) {
+    let cleanPts = 10;
+    if (tagsHaveForbidden) cleanPts -= 6;
+    if (tagDupes > 0) cleanPts -= Math.min(4, tagDupes * 2);
+    tagsPts += Math.max(0, cleanPts);
+  }
+
+  // 4. Hashtags Score (max 20)
+  let hashPts = 0;
+  const hashTokens = hashStr
+    .split(/[\s,]+/)
+    .map((h) => h.trim())
+    .filter(Boolean);
+  const validHashes = hashTokens.filter((h) => h.startsWith('#') && h.length > 1);
+  const maxOptimalHash = spec?.format === 'Shorts' ? 8 : 15;
+
+  if (validHashes.length >= 3 && validHashes.length <= maxOptimalHash) {
+    hashPts += 12;
+  } else if (validHashes.length >= 1 && validHashes.length <= 25) {
+    hashPts += 7;
+  } else if (validHashes.length > 25 && validHashes.length <= 60) {
+    hashPts += 4;
+  }
+
+  const uniqueHashCount = new Set(validHashes.map((h) => h.toLowerCase())).size;
+  const hashDupes = validHashes.length - uniqueHashCount;
+  const hashHasForbidden = forbidden.some((ft) =>
+    hashStr.toLowerCase().includes(ft.replace(/\s+/g, ''))
+  );
+  if (validHashes.length > 0) {
+    let cleanHashPts = 8;
+    if (hashHasForbidden) cleanHashPts -= 5;
+    if (hashDupes > 0) cleanHashPts -= Math.min(3, hashDupes * 2);
+    hashPts += Math.max(0, cleanHashPts);
+  }
+
+  const total = Math.max(0, Math.min(100, titlePts + descPts + tagsPts + hashPts));
+  return {
+    total,
+    band: getScoreBand(total),
+    breakdown: {
+      title: titlePts,
+      description: descPts,
+      tags: tagsPts,
+      hashtags: hashPts,
+    },
+  };
+}
+
+/**
+ * AUTO-FULL FINALIZER (V1.2)
+ * 1. Title WAJIB ALL CAPS (<= 100 chars)
+ * 2. Description <= 5000 chars
+ * 3. Hashtags bersih & optimal
+ * 4. Combined Tags WAJIB masuk rentang 450-550 chars (kurang -> ditambah relevan, >550 -> dipangkas)
  */
 function enforceAutoFinalPackage(rawPkg, spec) {
   const autoFixes = [];
   const forbidden = (spec?.forbiddenTerms || []).map((t) => t.toLowerCase());
 
-  // 1. Title (<= 100 chars, clean word boundary)
+  // 1. Title: Wajib ALL CAPS & <= 100 chars
   const rawTitle = String(rawPkg.title || '').trim();
-  let finalTitle = rawTitle;
-  if (finalTitle.length > 100) {
-    finalTitle = smartTrimText(finalTitle, 100);
+  const hadLower = hasLowercaseLetters(rawTitle);
+  let finalTitle = rawTitle.toUpperCase();
+  const wasTooLong = finalTitle.length > 100;
+  if (wasTooLong) {
+    finalTitle = smartTrimText(finalTitle, 100).toUpperCase();
+  }
+  if (hadLower || wasTooLong) {
+    const reasons = [];
+    if (hadLower) reasons.push('dikonversi penuh ke HURUF KAPITAL SEMUA (ALL CAPS)');
+    if (wasTooLong) reasons.push(`dipadatkan dari ${rawTitle.length} menjadi ${finalTitle.length} karakter (<= 100)`);
     autoFixes.push({
       component: 'TITLE',
-      reason: `Auto-padatkan judul dari ${rawTitle.length} menjadi ${finalTitle.length} karakter (<= 100 batas YouTube).`,
-      impact: 'Judul tampil utuh & siap langsung tempel ke YouTube Studio.',
+      reason: `Auto-finalisasi judul: ${reasons.join(' & ')}.`,
+      impact: 'Judul tegas, konsisten ALL CAPS, dan tampil utuh di YouTube Studio.',
     });
   }
 
@@ -521,7 +852,7 @@ function enforceAutoFinalPackage(rawPkg, spec) {
     });
   }
 
-  // 3. Hashtags (clean, dedupe, remove forbidden, max 15)
+  // 3. Hashtags (clean, dedupe, remove forbidden, max optimal)
   const rawHashStr = String(rawPkg.hashtags || '').trim();
   const rawHashes = rawHashStr
     .split(/[\s,]+/)
@@ -550,12 +881,12 @@ function enforceAutoFinalPackage(rawPkg, spec) {
   if (rawHashes.length > maxHash || removedForbiddenHash > 0) {
     autoFixes.push({
       component: 'HASHTAGS',
-      reason: `Auto-rapikan hashtag menjadi ${trimmedHashes.length} hashtag bersih (buang duplikat/lintas channel & cegah spam).`,
-      impact: 'Hashtag optimal dan aman dari penalti spam algoritma YouTube.',
+      reason: `Auto-rapikan hashtag menjadi ${trimmedHashes.length} hashtag bersih (buang duplikat/lintas channel).`,
+      impact: 'Hashtag optimal dan aman dari indikasi spam di YouTube.',
     });
   }
 
-  // 4. Combined Tags (dedupe, remove forbidden, strict <= 500 chars)
+  // 4. Combined Tags: Target 450-550 karakter
   const rawTagsStr = String(rawPkg.tags || '').trim();
   const rawTagsList = rawTagsStr
     .split(/[,\n]+/)
@@ -577,27 +908,71 @@ function enforceAutoFinalPackage(rawPkg, spec) {
     }
   }
 
-  // Bangun ulang daftar tag sampai mentok <= 500 karakter
+  // A. Jika melebihi 550 karakter -> pangkas rapi sampai <= 550 (idealnya <= 520)
   const finalTagsList = [];
   let currentLen = 0;
+  let wasTrimmed = false;
+  const trimCeiling = rawTagsStr.length > TAGS_MAX_TARGET ? 520 : TAGS_MAX_TARGET;
+
   for (const tag of cleanTags) {
-    const addedLen = finalTagsList.length === 0 ? tag.length : tag.length + 2; // ", "
-    if (currentLen + addedLen <= 500) {
+    const addedLen = finalTagsList.length === 0 ? tag.length : tag.length + 2;
+    if (currentLen + addedLen <= trimCeiling) {
       finalTagsList.push(tag);
       currentLen += addedLen;
     } else if (finalTagsList.length === 0) {
-      finalTagsList.push(smartTrimText(tag, 500));
+      finalTagsList.push(smartTrimText(tag, TAGS_IDEAL_TOPUP));
       currentLen = finalTagsList[0].length;
+      wasTrimmed = true;
       break;
+    } else {
+      wasTrimmed = true;
+    }
+  }
+
+  // B. Jika kurang dari 450 karakter -> tambahkan tag relevan dari judul & pool spesialisasi hingga 450-510 chars
+  let addedTagsCount = 0;
+  if (currentLen < TAGS_MIN_TARGET) {
+    const fallbackPool = [
+      ...extractTitleTagCandidates(finalTitle, spec),
+      ...(spec?.recommendedTags || []),
+    ];
+
+    for (const candidate of fallbackPool) {
+      const cleanCand = String(candidate || '').trim();
+      if (!cleanCand) continue;
+      const low = cleanCand.toLowerCase();
+      if (seenTag.has(low) || forbidden.some((ft) => low.includes(ft))) continue;
+
+      const addedLen = finalTagsList.length === 0 ? cleanCand.length : cleanCand.length + 2;
+      if (currentLen + addedLen <= TAGS_IDEAL_TOPUP) {
+        finalTagsList.push(cleanCand);
+        seenTag.add(low);
+        currentLen += addedLen;
+        addedTagsCount++;
+        if (currentLen >= 485) break;
+      } else if (currentLen < TAGS_MIN_TARGET && currentLen + addedLen <= TAGS_MAX_TARGET) {
+        finalTagsList.push(cleanCand);
+        seenTag.add(low);
+        currentLen += addedLen;
+        addedTagsCount++;
+        break;
+      }
     }
   }
 
   const finalTags = finalTagsList.join(', ');
-  if (rawTagsStr.length > 500 || removedForbiddenTag > 0 || finalTagsList.length < rawTagsList.length) {
+  if (wasTrimmed || addedTagsCount > 0 || removedForbiddenTag > 0) {
+    const actions = [];
+    if (wasTrimmed) actions.push(`dipangkas dari ${rawTagsStr.length} menjadi ${finalTags.length} karakter`);
+    if (addedTagsCount > 0) actions.push(`ditambah ${addedTagsCount} tag relevan (${rawTagsStr.length} → ${finalTags.length} karakter)`);
+    if (removedForbiddenTag > 0) actions.push(`dibuang ${removedForbiddenTag} tag lintas channel`);
     autoFixes.push({
       component: 'TAGS',
-      reason: `Auto-pangkas & bersihkan tags dari ${rawTagsStr.length} menjadi ${finalTags.length}/500 karakter (${finalTagsList.length} tag inti dipertahankan).`,
-      impact: '100% siap langsung copas ke kotak Tags YouTube Studio tanpa error merah.',
+      reason: `Auto-maksimalkan tags ke rentang 450–550 karakter: ${actions.join(', ')}.`,
+      impact:
+        finalTags.length > 500
+          ? 'Slot tag terisi maksimal (kelebihan sedikit di atas 500, tinggal hapus 1–2 tag terakhir di YouTube Studio).'
+          : 'Slot 500 karakter YouTube terisi maksimal & langsung siap copas.',
     });
   }
 
@@ -613,35 +988,42 @@ function enforceAutoFinalPackage(rawPkg, spec) {
 }
 
 function validatePublishingPackage(pkg) {
-  const titleLen = (pkg.title || '').trim().length;
+  const titleText = (pkg.title || '').trim();
+  const titleLen = titleText.length;
+  const titleAllCaps = titleLen > 0 && !hasLowercaseLetters(titleText);
   const descLen = (pkg.description || '').trim().length;
   const tagsLen = (pkg.tags || '').trim().length;
   const hashtagCount = (pkg.hashtags || '')
     .split(/\s+/)
     .filter((t) => t.startsWith('#') && t.length > 1).length;
 
+  const tagsInRange = tagsLen >= TAGS_MIN_TARGET && tagsLen <= TAGS_MAX_TARGET;
+
   const checks = [
     {
       key: 'title',
-      label: 'Title Limit (<= 100 chars)',
-      passed: titleLen > 0 && titleLen <= 100,
-      detail: `${titleLen}/100 chars`,
+      label: 'Title (ALL CAPS <= 100)',
+      passed: titleLen > 0 && titleLen <= 100 && titleAllCaps,
+      detail: `${titleLen}/100 chars${titleAllCaps ? ' • ALL CAPS' : ' • Ada huruf kecil'}`,
     },
     {
       key: 'description',
-      label: 'Description Limit (<= 5000 chars)',
+      label: 'Description (<= 5000)',
       passed: descLen > 0 && descLen <= 5000,
       detail: `${descLen}/5000 chars`,
     },
     {
       key: 'tags',
-      label: 'Combined Tags (<= 500 chars)',
-      passed: tagsLen <= 500,
-      detail: `${tagsLen}/500 chars`,
+      label: 'Tags Target (450-550 chars)',
+      passed: tagsInRange,
+      detail:
+        tagsLen > 500 && tagsLen <= TAGS_MAX_TARGET
+          ? `${tagsLen} chars (Hapus 1-2 tag di YT Studio)`
+          : `${tagsLen}/500 chars`,
     },
     {
       key: 'hashtags',
-      label: 'Hashtags Limit (<= 60 hashtags)',
+      label: 'Hashtags (<= 60)',
       passed: hashtagCount <= 60,
       detail: `${hashtagCount} hashtag(s)`,
     },
@@ -713,49 +1095,45 @@ function runKingpitexQC({ parsed, specializationId, supporting, seoKnowledgeList
   const spec = SPECIALIZATIONS.find((s) => s.id === specializationId) || SPECIALIZATIONS[0];
   const changeItems = [];
 
-  const origTitle = (parsed.title || '').trim();
-  const origDesc = (parsed.description || '').trim();
-  const origHashtagsStr = (Array.isArray(parsed.hashtags) ? parsed.hashtags : []).join(' ');
-  const origTagsStr = (Array.isArray(parsed.tags) ? parsed.tags : []).join(', ');
+  const origPkg = {
+    title: (parsed.title || '').trim(),
+    description: (parsed.description || '').trim(),
+    hashtags: (Array.isArray(parsed.hashtags) ? parsed.hashtags : []).join(' '),
+    tags: (Array.isArray(parsed.tags) ? parsed.tags : []).join(', '),
+  };
 
-  const { pkg, autoFixes } = enforceAutoFinalPackage(
-    {
-      title: origTitle,
-      description: origDesc,
-      hashtags: origHashtagsStr,
-      tags: origTagsStr,
-    },
-    spec
-  );
+  const scoreBeforeObj = calculateObjectiveQCScore(origPkg, spec);
+  const { pkg, autoFixes } = enforceAutoFinalPackage(origPkg, spec);
+  const scoreAfterObj = calculateObjectiveQCScore(pkg, spec);
 
   const fixMap = Object.fromEntries(autoFixes.map((f) => [f.component, f]));
 
   changeItems.push({
     key: 'title-0',
     label: 'TITLE',
-    originalValue: origTitle,
+    originalValue: origPkg.title,
     finalValue: pkg.title,
     status: fixMap.TITLE ? 'CORRECTED' : 'KEPT',
     importance: fixMap.TITLE ? 'HIGH' : 'MEDIUM',
-    reason: fixMap.TITLE ? fixMap.TITLE.reason : 'Judul sudah ringkas dan memenuhi batas <= 100 karakter YouTube.',
-    expectedBenefit: fixMap.TITLE ? fixMap.TITLE.impact : 'Judul terbaca utuh di layar mobile & desktop.',
+    reason: fixMap.TITLE ? fixMap.TITLE.reason : 'Judul sudah ALL CAPS dan memenuhi batas <= 100 karakter.',
+    expectedBenefit: fixMap.TITLE ? fixMap.TITLE.impact : 'Judul tegas & terbaca utuh di layar mobile maupun desktop.',
   });
 
   changeItems.push({
     key: 'description-1',
     label: 'DESCRIPTION',
-    originalValue: origDesc,
+    originalValue: origPkg.description,
     finalValue: pkg.description,
     status: fixMap.DESCRIPTION ? 'CORRECTED' : 'KEPT',
     importance: fixMap.DESCRIPTION ? 'HIGH' : 'LOW',
-    reason: fixMap.DESCRIPTION ? fixMap.DESCRIPTION.reason : 'Deskripsi jelas dan aman di bawah batas 5000 karakter.',
+    reason: fixMap.DESCRIPTION ? fixMap.DESCRIPTION.reason : 'Deskripsi aman di bawah batas 5000 karakter.',
     expectedBenefit: fixMap.DESCRIPTION ? fixMap.DESCRIPTION.impact : 'Struktur SEO deskripsi terbaca utuh tanpa spam.',
   });
 
   changeItems.push({
     key: 'hashtags-2',
     label: 'HASHTAGS',
-    originalValue: origHashtagsStr || '(kosong)',
+    originalValue: origPkg.hashtags || '(kosong)',
     finalValue: pkg.hashtags || '(kosong)',
     status: fixMap.HASHTAGS ? 'CORRECTED' : 'KEPT',
     importance: 'MEDIUM',
@@ -766,22 +1144,15 @@ function runKingpitexQC({ parsed, specializationId, supporting, seoKnowledgeList
   changeItems.push({
     key: 'tags-3',
     label: 'TAGS',
-    originalValue: origTagsStr || '(kosong)',
+    originalValue: origPkg.tags || '(kosong)',
     finalValue: pkg.tags || '(kosong)',
     status: fixMap.TAGS ? 'CORRECTED' : 'KEPT',
     importance: fixMap.TAGS ? 'HIGH' : 'LOW',
-    reason: fixMap.TAGS ? fixMap.TAGS.reason : 'Tags sudah bersih dan aman di bawah 500 karakter.',
-    expectedBenefit: fixMap.TAGS ? fixMap.TAGS.impact : 'Siap langsung tempel ke YouTube Studio tanpa error.',
+    reason: fixMap.TAGS ? fixMap.TAGS.reason : 'Tags sudah maksimal di rentang 450–550 karakter.',
+    expectedBenefit: fixMap.TAGS ? fixMap.TAGS.impact : 'Slot kata kunci YouTube dimanfaatkan secara penuh.',
   });
 
   const validation = validatePublishingPackage(pkg);
-  const baseScore = Math.max(
-    45,
-    88 - (origTitle.length > 100 ? 12 : 0) - (origTagsStr.length > 500 ? 15 : 0) - (origDesc.length > 5000 ? 10 : 0)
-  );
-  const afterScore = Math.min(96, Math.max(baseScore, 90));
-  const overallStatus = 'READY TO PUBLISH';
-
   const appliedKnowledgeCount = seoKnowledgeList.filter((k) => k.specializationId === spec.id).length;
 
   return {
@@ -802,11 +1173,11 @@ function runKingpitexQC({ parsed, specializationId, supporting, seoKnowledgeList
     alternativeTitles: parsed.alternativeTitles || [],
     verificationScope: {
       hasSupportingContext: Boolean(supporting?.summary || supporting?.script || supporting?.transcript || supporting?.thumbnailText),
-      note: 'Auto-finalisasi lokal: seluruh batas karakter YouTube Studio otomatis dibereskan.',
+      note: 'Skor dihitung objektif berdasarkan kondisi riil metadata sebelum & sesudah auto-finalisasi.',
     },
-    scoreBefore: { total: baseScore, band: getScoreBand(baseScore) },
-    scoreAfter: { total: afterScore, band: getScoreBand(afterScore) },
-    scoreDelta: afterScore - baseScore,
+    scoreBefore: scoreBeforeObj,
+    scoreAfter: scoreAfterObj,
+    scoreDelta: scoreAfterObj.total - scoreBeforeObj.total,
     auditVerdict: { status: 'AUTO-FINAL • SIAP COPAS', tone: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
     integrityWarnings: [],
     changeReport: {
@@ -822,14 +1193,14 @@ function runKingpitexQC({ parsed, specializationId, supporting, seoKnowledgeList
     publishingPackage: pkg,
     publishingValidation: validation,
     publishingReadiness: {
-      overallStatus,
+      overallStatus: 'READY TO PUBLISH',
       editorialStatus: 'PASSED',
       platformValidationStatus: 'PASSED',
       blockingReasons: [],
     },
     appliedKnowledgeCount,
     tokenEstimate: {
-      input: Math.ceil((origTitle.length + origDesc.length + origTagsStr.length) / 4),
+      input: Math.ceil((origPkg.title.length + origPkg.description.length + origPkg.tags.length) / 4),
       output: Math.ceil((pkg.title.length + pkg.description.length + pkg.tags.length) / 4),
     },
   };
@@ -855,9 +1226,9 @@ function mapWorkerHistoryRowToUI(row) {
     spec
   );
   const val = validatePublishingPackage(pkg);
+  const realAfterScore = calculateObjectiveQCScore(pkg, spec);
   const scoreBeforeVal = Number(row.score_before || 0);
-  const scoreAfterVal = Number(row.score_after || 0);
-  const overallStatus = 'READY TO PUBLISH';
+  const scoreAfterVal = realAfterScore.total;
 
   const normalizedItems = (Array.isArray(parsedReport) ? parsedReport : []).map((c, idx) => {
     const comp = String(c.component || 'TITLE').toUpperCase();
@@ -903,7 +1274,7 @@ function mapWorkerHistoryRowToUI(row) {
       note: 'Riwayat dimuat langsung dari database Cloudflare D1.',
     },
     scoreBefore: { total: scoreBeforeVal, band: getScoreBand(scoreBeforeVal) },
-    scoreAfter: { total: scoreAfterVal, band: getScoreBand(scoreAfterVal) },
+    scoreAfter: realAfterScore,
     scoreDelta: scoreAfterVal - scoreBeforeVal,
     auditVerdict: { status: 'AUTO-FINAL • SIAP COPAS', tone: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
     integrityWarnings: [],
@@ -920,7 +1291,7 @@ function mapWorkerHistoryRowToUI(row) {
     publishingPackage: pkg,
     publishingValidation: val,
     publishingReadiness: {
-      overallStatus,
+      overallStatus: 'READY TO PUBLISH',
       editorialStatus: 'PASSED',
       platformValidationStatus: 'PASSED',
       blockingReasons: [],
@@ -1203,7 +1574,7 @@ function DashboardView({
             QC Publisher Command Center
           </h2>
           <p className="text-sm text-slate-600">
-            Pilih salah satu dari 8 spesialisasi terisolasi untuk auto-finalisasi metadata siap copas ke YouTube Studio.
+            Auto-finalisasi metadata: Judul ALL CAPS, Tags maksimal 450–550 karakter, dan skor objektif tanpa rekayasa.
           </p>
         </div>
         <button
@@ -1266,12 +1637,12 @@ function DashboardView({
             <Database className="w-4 h-4 text-slate-600" />
           </div>
           <p className="text-sm font-bold text-slate-900">
-            {historyCount} Finalized QC Record(s) • Avg +{avgImprovement} pts
+            {historyCount} Finalized QC Record(s) • Avg {avgImprovement >= 0 ? `+${avgImprovement}` : avgImprovement} pts
           </p>
           <p className="text-xs text-slate-600">
             {activeQCResult
               ? `Active QC: ${activeQCResult.scoreAfter.total}/100 (${activeQCResult.publishingReadiness.overallStatus})`
-              : 'Mode Auto-Full aktif: hasil otomatis siap copas.'}
+              : 'Mode V1.2 aktif: ALL CAPS + Tags 450-550 + Skor Jujur.'}
           </p>
           <p className="text-[11px] text-slate-500">
             Storage: {backendConnected ? 'Cloudflare D1 + Gemini Free Tier' : `Local DB (${DB_CONFIG.name})`}
@@ -1405,7 +1776,7 @@ function MetadataQCView({
       `KINGPITEX AHLI METADATA — FINAL PUBLISHING PACKAGE`,
       `Specialization : ${res.specialization.label} (${res.specialization.format} | ${res.specialization.defaultLanguageLabel})`,
       `QC Status      : ${res.publishingReadiness.overallStatus}`,
-      `Score          : ${res.scoreBefore.total}/100 -> ${res.scoreAfter.total}/100`,
+      `Real Score     : ${res.scoreBefore.total}/100 -> ${res.scoreAfter.total}/100`,
       `Engine         : ${res.sourceEngine}`,
       `Generated At   : ${new Date(res.timestamp).toLocaleString('id-ID')}`,
       `====================================================================`,
@@ -1560,9 +1931,9 @@ function MetadataQCView({
           <div className="grid grid-cols-1 gap-4">
             <div>
               <div className="flex justify-between mb-1">
-                <label className="text-xs font-bold text-slate-700">Title (Judul Utama)</label>
+                <label className="text-xs font-bold text-slate-700">Title (Otomatis jadi HURUF KAPITAL SEMUA)</label>
                 <span className={`text-[11px] font-semibold ${draftInput.title.length > 100 ? 'text-amber-600' : 'text-slate-500'}`}>
-                  {draftInput.title.length}/100 {draftInput.title.length > 100 ? '(akan auto-dipadatkan)' : ''}
+                  {draftInput.title.length}/100 {draftInput.title.length > 100 ? '(auto-padatkan)' : ''}
                 </span>
               </div>
               <input
@@ -1624,9 +1995,18 @@ function MetadataQCView({
               </div>
               <div>
                 <div className="flex justify-between mb-1">
-                  <label className="text-xs font-bold text-slate-700">Combined Tags (dipisah koma)</label>
-                  <span className={`text-[11px] font-semibold ${draftInput.tags.length > 500 ? 'text-amber-600' : 'text-slate-500'}`}>
-                    {draftInput.tags.length}/500 {draftInput.tags.length > 500 ? '(auto-pangkas <= 500)' : ''}
+                  <label className="text-xs font-bold text-slate-700">Combined Tags (Target Auto: 450–550 chars)</label>
+                  <span
+                    className={`text-[11px] font-semibold ${
+                      draftInput.tags.length < 450 || draftInput.tags.length > 550 ? 'text-amber-600' : 'text-emerald-600'
+                    }`}
+                  >
+                    {draftInput.tags.length} chars{' '}
+                    {draftInput.tags.length < 450
+                      ? '(auto-tambah)'
+                      : draftInput.tags.length > 550
+                        ? '(auto-pangkas)'
+                        : '(optimal)'}
                   </span>
                 </div>
                 <input
@@ -1714,16 +2094,23 @@ function MetadataQCView({
               <p className="text-xs text-slate-500">Engine: {activeResult.sourceEngine}</p>
             </div>
 
-            <div className="flex items-center justify-center gap-4">
-              <div className="text-center">
-                <p className="text-[11px] font-bold text-slate-500 uppercase">Sebelum</p>
-                <p className="text-2xl font-black text-slate-700">{activeResult.scoreBefore.total}</p>
+            <div className="flex flex-col items-center gap-1">
+              <div className="flex items-center justify-center gap-4">
+                <div className="text-center">
+                  <p className="text-[11px] font-bold text-slate-500 uppercase">Sebelum (Riil)</p>
+                  <p className="text-2xl font-black text-slate-700">{activeResult.scoreBefore.total}</p>
+                </div>
+                <ChevronRight className="w-5 h-5 text-slate-400" />
+                <div className="text-center">
+                  <p className="text-[11px] font-bold text-indigo-600 uppercase">Sesudah (Riil)</p>
+                  <p className="text-3xl font-black text-indigo-700">{activeResult.scoreAfter.total}</p>
+                </div>
               </div>
-              <ChevronRight className="w-5 h-5 text-slate-400" />
-              <div className="text-center">
-                <p className="text-[11px] font-bold text-indigo-600 uppercase">Sesudah QC</p>
-                <p className="text-3xl font-black text-indigo-700">{activeResult.scoreAfter.total}</p>
-              </div>
+              {activeResult.scoreAfter.breakdown && (
+                <p className="text-[10px] text-slate-500 font-medium">
+                  Title {activeResult.scoreAfter.breakdown.title}/25 • Desc {activeResult.scoreAfter.breakdown.description}/25 • Tags {activeResult.scoreAfter.breakdown.tags}/30 • Hash {activeResult.scoreAfter.breakdown.hashtags}/20
+                </p>
+              )}
             </div>
 
             <div className="flex flex-col md:items-end gap-1.5">
@@ -1775,7 +2162,7 @@ function MetadataQCView({
                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold border ${
                     c.passed
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                      : 'bg-rose-50 text-rose-700 border-rose-200'
+                      : 'bg-amber-50 text-amber-800 border-amber-200'
                   }`}
                 >
                   {c.passed ? <CheckCircle2 className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3" />}
@@ -1786,15 +2173,15 @@ function MetadataQCView({
 
             <div className="space-y-3">
               {[
-                { key: 'title', label: 'Final Title', value: activeResult.publishingPackage.title },
+                { key: 'title', label: 'Final Title (ALL CAPS)', value: activeResult.publishingPackage.title },
                 { key: 'description', label: 'Final Description', value: activeResult.publishingPackage.description, multiline: true },
                 { key: 'hashtags', label: 'Final Hashtags', value: activeResult.publishingPackage.hashtags },
-                { key: 'tags', label: 'Final Tags', value: activeResult.publishingPackage.tags },
+                { key: 'tags', label: 'Final Tags (450–550 chars)', value: activeResult.publishingPackage.tags },
               ].map((block) => (
                 <div key={block.key} className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-extrabold text-slate-700 uppercase">{block.label}</span>
-                    <CopyButton text={block.value} label={`Copy ${block.label.replace('Final ', '')}`} />
+                    <CopyButton text={block.value} label={`Copy ${block.key.charAt(0).toUpperCase() + block.key.slice(1)}`} />
                   </div>
                   <div className={`text-sm text-slate-900 ${block.multiline ? 'whitespace-pre-wrap' : 'font-semibold'}`}>
                     {block.value || '(kosong)'}
@@ -2541,6 +2928,14 @@ export default function App() {
     setLastQCRequest({ parsed, specializationId, supporting });
 
     const spec = SPECIALIZATIONS.find((s) => s.id === specializationId) || SPECIALIZATIONS[0];
+    const origPkg = {
+      title: (parsed.title || '').trim(),
+      description: (parsed.description || '').trim(),
+      hashtags: (Array.isArray(parsed.hashtags) ? parsed.hashtags : []).join(' '),
+      tags: (Array.isArray(parsed.tags) ? parsed.tags : []).join(', '),
+    };
+    const realScoreBefore = calculateObjectiveQCScore(origPkg, spec);
+
     const localResult = runKingpitexQC({
       parsed,
       specializationId,
@@ -2552,8 +2947,13 @@ export default function App() {
 
     if (backendConnected && endpoint && getStoredWorkerToken()) {
       try {
-        const autoFinalDirective =
-          '[WAJIB AUTO-FINAL] Langsung perbaiki dan rombak total bagian yang lemah menjadi versi FINAL SIAP PUBLISH. Title WAJIB <= 100 karakter, Combined Tags WAJIB <= 500 karakter, Hashtags optimal <= 15. Dilarang mengembalikan teks mentah yang sama atau status HOLD.';
+        const autoFinalDirective = [
+          '[WAJIB AUTO-FINAL V1.2]',
+          '1. finalTitle WAJIB HURUF KAPITAL SEMUA (ALL CAPS, tanpa satu pun huruf kecil) dan <= 100 karakter.',
+          '2. finalTags WAJIB dimaksimalkan hingga total panjang 470-510 karakter (rentang 450-550 karakter). Jika kurang, tambahkan kata kunci SEO relevan; jika kelebihan jauh, pangkas.',
+          '3. finalHashtags optimal (Shorts 5-8, Long-form 8-15).',
+          '4. Dilarang mengembalikan teks mentah yang sama atau status HOLD.',
+        ].join('\n');
 
         const supportingContext = [
           autoFinalDirective,
@@ -2584,11 +2984,12 @@ export default function App() {
           tags: ai.finalTags ?? localResult.publishingPackage.tags,
         };
 
-        // Paksa auto-finalisasi agar 100% lolos batas YouTube Studio (Zero-Hold)
+        // Paksa aturan V1.2: ALL CAPS Title + Tags 450-550 chars
         const { pkg: finalAiPkg, autoFixes } = enforceAutoFinalPackage(rawAiPkg, spec);
         const aiValidation = validatePublishingPackage(finalAiPkg);
-        const aiScoreBefore = Number(ai.scoreBefore ?? localResult.scoreBefore.total);
-        const aiScoreAfter = Math.max(Number(ai.scoreAfter ?? localResult.scoreAfter.total), 88);
+
+        // Skor Jujur & Objektif (dihitung nyata dari metadata sebelum vs sesudah)
+        const realScoreAfter = calculateObjectiveQCScore(finalAiPkg, spec);
 
         const baseChangeItems =
           Array.isArray(ai.changeReport) && ai.changeReport.length > 0
@@ -2606,7 +3007,7 @@ export default function App() {
 
         const extraAutoFixItems = autoFixes.map((fix, idx) => ({
           key: `autofix-${fix.component.toLowerCase()}-${idx}`,
-          label: `${fix.component} (AUTO-FIX)`,
+          label: `${fix.component} (AUTO-FIX V1.2)`,
           status: 'CORRECTED',
           reason: fix.reason,
           expectedBenefit: fix.impact,
@@ -2618,10 +3019,10 @@ export default function App() {
           ...localResult,
           id: apiRes.id || localResult.id,
           timestamp: apiRes.createdAt || new Date().toISOString(),
-          sourceEngine: `Gemini AI (${apiRes.modelUsed || 'Free Tier'}) + Auto-Finalizer`,
-          scoreBefore: { total: aiScoreBefore, band: getScoreBand(aiScoreBefore) },
-          scoreAfter: { total: aiScoreAfter, band: getScoreBand(aiScoreAfter) },
-          scoreDelta: aiScoreAfter - aiScoreBefore,
+          sourceEngine: `Gemini AI (${apiRes.modelUsed || 'Free Tier'}) + Auto-Finalizer V1.2`,
+          scoreBefore: realScoreBefore,
+          scoreAfter: realScoreAfter,
+          scoreDelta: realScoreAfter.total - realScoreBefore.total,
           auditVerdict: {
             status: 'AUTO-FINAL • 100% SIAP COPAS',
             tone: 'bg-emerald-50 text-emerald-800 border-emerald-200',
@@ -2651,7 +3052,7 @@ export default function App() {
         setIsViewingHistorical(false);
         setSaveNotice({
           type: 'saved',
-          message: `Auto-Finalisasi selesai via ${apiRes.modelUsed || 'Gemini Free Tier'} & tersimpan ke Cloudflare D1. Tinggal copas!`,
+          message: `Auto-Finalisasi V1.2 selesai via ${apiRes.modelUsed || 'Gemini Free Tier'} (Skor Riil: ${realScoreBefore.total} → ${realScoreAfter.total}). Tinggal copas!`,
         });
         await refreshWorkspaceData(endpoint, true);
         setIsAnalyzing(false);
@@ -2659,7 +3060,7 @@ export default function App() {
       } catch (err) {
         setSaveNotice({
           type: 'held',
-          message: `Gemini Worker tidak merespons (${err.message}). Menampilkan hasil Auto-Final lokal (siap copas).`,
+          message: `Gemini Worker tidak merespons (${err.message}). Menampilkan hasil Auto-Final lokal (Skor Riil: ${localResult.scoreBefore.total} → ${localResult.scoreAfter.total}).`,
         });
       }
     }
@@ -2698,7 +3099,7 @@ export default function App() {
         if (!backendConnected || !getStoredWorkerToken()) {
           setSaveNotice({
             type: 'saved',
-            message: 'Auto-Finalisasi selesai — Tersimpan ke QC History lokal & siap copas!',
+            message: `Auto-Finalisasi V1.2 selesai (Skor Riil: ${localResult.scoreBefore.total} → ${localResult.scoreAfter.total}) — siap copas!`,
           });
         }
         await refreshWorkspaceData(endpoint, false);
