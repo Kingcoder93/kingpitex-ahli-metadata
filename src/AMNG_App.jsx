@@ -28,6 +28,7 @@ import {
   Eye,
   BookOpen,
   Wifi,
+  Layers,
 } from 'lucide-react';
 
 // ============================================================================
@@ -35,8 +36,8 @@ import {
 // ============================================================================
 const APP_META = {
   name: 'KINGPITEX AHLI METADATA',
-  version: 'V1.3',
-  tagline: 'YouTube Metadata Auto-Finalizer • ALL CAPS • Smart SEO Tags • Honest Score',
+  version: 'V1.4',
+  tagline: 'YouTube Metadata Auto-Finalizer • ALL CAPS • Smart SEO • Mode Series',
 };
 
 const DB_CONFIG = {
@@ -67,6 +68,11 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-blue-100 text-blue-800 border-blue-200',
     focus: 'MLBB gameplay singkat, epic moments, hero highlights, combo, build, hook cepat.',
     forbiddenTerms: ['magic chess', 'mcgg', 'commander', 'synergy', 'stickman', 'pz ego'],
+    seriesPreset: {
+      seriesName: 'ROAD TO MYTHIC',
+      episodeLabel: 'PART 1',
+      lockedKeywords: 'road to mythic mlbb, solo rank mythic, kingpitex',
+    },
     intentTemplatesId: [
       '{entity} mlbb',
       '{entity} mobile legends',
@@ -107,6 +113,11 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
     focus: 'MLBB gameplay penuh, tutorial, strategi, hero guide, build, rank gameplay, analisis.',
     forbiddenTerms: ['magic chess', 'mcgg', 'commander', 'synergy', 'stickman', 'pz ego'],
+    seriesPreset: {
+      seriesName: 'ROAD TO MYTHIC',
+      episodeLabel: 'EPISODE 1',
+      lockedKeywords: 'road to mythic mlbb, push rank solo mythic, kingpitex',
+    },
     intentTemplatesId: [
       'cara main {entity} mlbb',
       'tutorial {entity} mobile legends',
@@ -148,6 +159,11 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
     focus: 'Magic Chess Go Go, commander, synergy, hero, combo, formation, momen kemenangan/kejutan.',
     forbiddenTerms: ['ranked mythic 5v5', 'jungler', 'roamer', 'gold lane', 'stickman', 'pz ego'],
+    seriesPreset: {
+      seriesName: 'EKSPERIMEN COMBO MCGG',
+      episodeLabel: 'PART 1',
+      lockedKeywords: 'eksperimen combo magic chess, mcgg meta, kingpitex',
+    },
     intentTemplatesId: [
       '{entity} magic chess',
       '{entity} mcgg',
@@ -188,6 +204,11 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
     focus: 'Magic Chess Go Go, strategi permainan, commander, synergy, formation, combo, build, tutorial.',
     forbiddenTerms: ['ranked mythic 5v5', 'jungler', 'roamer', 'gold lane', 'stickman', 'pz ego'],
+    seriesPreset: {
+      seriesName: 'PUSH RANK MYTHIC MCGG',
+      episodeLabel: 'EPISODE 1',
+      lockedKeywords: 'push rank magic chess go go, strategi mcgg, kingpitex',
+    },
     intentTemplatesId: [
       'cara main {entity} magic chess',
       'combo {entity} mcgg terbaru',
@@ -228,6 +249,11 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
     focus: 'Misteri, sains, luar angkasa, sejarah kuno, laut dalam, fenomena alam. Bedakan fakta vs teori.',
     forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'stickman'],
+    seriesPreset: {
+      seriesName: 'ARSIP MISTERI DUNIA',
+      episodeLabel: 'BAGIAN 1',
+      lockedKeywords: 'pz ego, arsip misteri dunia, dokumenter singkat',
+    },
     intentTemplatesId: [
       'fakta {entity}',
       'misteri {entity}',
@@ -267,6 +293,11 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-orange-100 text-orange-800 border-orange-200',
     focus: 'Dokumenter pengetahuan, misteri, sejarah, sains, fenomena alam. Akurat, tidak mengarang fakta.',
     forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'stickman'],
+    seriesPreset: {
+      seriesName: 'JEJAK PERADABAN KUNO',
+      episodeLabel: 'EPISODE 1',
+      lockedKeywords: 'pz ego, dokumenter sejarah indonesia, jejak peradaban kuno',
+    },
     intentTemplatesId: [
       'dokumenter {entity}',
       'sejarah lengkap {entity}',
@@ -306,6 +337,11 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     focus: '2D Stickman animation, fighting, action stories, visual storytelling. Natural English, not gaming/AI video.',
     forbiddenTerms: ['mobile legends', 'magic chess', 'gameplay', 'ai video', 'ai generated', 'fakta unik'],
+    seriesPreset: {
+      seriesName: 'CYBER STICKMAN 007',
+      episodeLabel: 'S01E01',
+      lockedKeywords: 'cyber stickman 007, agent seven, cyber isekai, zero mana full tech',
+    },
     intentTemplatesEn: [
       '{entity} stickman animation',
       '{entity} stickman fight',
@@ -345,6 +381,11 @@ const SPECIALIZATIONS = [
     badgeColor: 'bg-teal-100 text-teal-800 border-teal-200',
     focus: '2D Stickman action animation, fighting stories, character battles, visual storytelling. Natural English.',
     forbiddenTerms: ['mobile legends', 'magic chess', 'gameplay', 'ai video', 'ai generated', 'fakta unik'],
+    seriesPreset: {
+      seriesName: 'CYBER STICKMAN 007',
+      episodeLabel: 'EPISODE 1',
+      lockedKeywords: 'cyber stickman 007, agent seven, cyber isekai, drone commander, zero mana',
+    },
     intentTemplatesEn: [
       '{entity} stickman animation',
       '{entity} animated story',
@@ -658,7 +699,7 @@ class KingpitexLocalDB {
 const kingpitexDB = new KingpitexLocalDB();
 
 // ============================================================================
-// 3. SMART SEO TAG DEDUPLICATOR, MULTI-INTENT GENERATOR & OBJECTIVE SCORING
+// 3. SMART SEO TAG DEDUPLICATOR, SERIES ENGINE & OBJECTIVE SCORING
 // ============================================================================
 function getScoreBand(score) {
   if (score >= 85) return 'Publish Ready';
@@ -693,7 +734,6 @@ function hasLowercaseLetters(str) {
   return /[a-z]/.test(String(str || ''));
 }
 
-// Normalisasi token kata untuk mendeteksi tag yang hampir sama (sinonim ejaan, urutan terbalik, imbuhan)
 const TAG_FILLER_WORDS = new Set([
   'yang', 'dan', 'di', 'ke', 'dari', 'ini', 'itu', 'untuk', 'dengan', 'pada', 'atau',
   'the', 'and', 'for', 'with', 'of', 'in', 'to', 'a', 'an',
@@ -760,12 +800,6 @@ function getTagTokenSet(tag) {
   return new Set(tokens.length > 0 ? tokens : rawWords);
 }
 
-/**
- * Mengecek apakah tag kandidat hampir sama dengan tag yang sudah ada di daftar:
- * 1. Exact case-insensitive match
- * 2. Susunan kata inti identik meski dibolak-balik ("argus magic chess" vs "magic chess argus")
- * 3. Jaccard token overlap >= 0.75 (misal: "combo argus magic chess" vs "kombo argus magic chess go")
- */
 function isNearDuplicateTag(candidateTag, existingTokenSets) {
   const candSet = getTagTokenSet(candidateTag);
   if (candSet.size === 0) return true;
@@ -786,7 +820,6 @@ function isNearDuplicateTag(candidateTag, existingTokenSets) {
 
     if (jaccard >= 0.75) return true;
 
-    // Jika salah satu hanya 1-2 kata dan 100% katanya sudah tercakup dalam tag 2-3 kata yang sangat mirip
     const minSize = Math.min(candSet.size, prevSet.size);
     const maxSize = Math.max(candSet.size, prevSet.size);
     if (minSize >= 2 && maxSize - minSize === 1 && intersection === minSize) {
@@ -796,9 +829,6 @@ function isNearDuplicateTag(candidateTag, existingTokenSets) {
   return false;
 }
 
-/**
- * Ekstrak entitas utama dari Judul + Deskripsi untuk membangun Tag SEO Multi-Intent
- */
 function extractSmartSEOCandidates(title, description, spec) {
   const stopWords = new Set([
     'yang', 'dan', 'di', 'ke', 'dari', 'ini', 'itu', 'untuk', 'dengan', 'pada', 'atau', 'jadi',
@@ -826,7 +856,6 @@ function extractSmartSEOCandidates(title, description, spec) {
   const titleWords = cleanWords(title);
   const descWords = cleanWords(description);
 
-  // Hitung frekuensi kemunculan kata kunci di judul (bobot 3) dan deskripsi (bobot 1)
   const freq = new Map();
   for (const w of titleWords) freq.set(w, (freq.get(w) || 0) + 3);
   for (const w of descWords) freq.set(w, (freq.get(w) || 0) + 1);
@@ -838,7 +867,6 @@ function extractSmartSEOCandidates(title, description, spec) {
 
   const generated = [];
 
-  // Frasa 2 kata berurutan dari judul (misal: "gobekli tepe", "nana melissa", "argus titan")
   if (titleWords.length >= 2) {
     generated.push(`${titleWords[0]} ${titleWords[1]}`);
   }
@@ -846,7 +874,6 @@ function extractSmartSEOCandidates(title, description, spec) {
     generated.push(`${titleWords[0]} ${titleWords[2]}`);
   }
 
-  // Bangun variasi Multi-Intent berdasarkan entitas utama & spesialisasi channel
   const templates =
     spec?.defaultLanguage === 'en'
       ? spec?.intentTemplatesEn || []
@@ -863,7 +890,6 @@ function extractSmartSEOCandidates(title, description, spec) {
 
 /**
  * HITUNG SKOR OBJEKTIF & JUJUR (0-100)
- * Dihitung murni dari kondisi nyata metadata — tidak dikarang AI dan tidak didongkrak paksa.
  */
 function calculateObjectiveQCScore(pkg, spec) {
   const forbidden = (spec?.forbiddenTerms || []).map((t) => t.toLowerCase());
@@ -896,7 +922,7 @@ function calculateObjectiveQCScore(pkg, spec) {
   const descHasForbidden = forbidden.some((ft) => desc.toLowerCase().includes(ft));
   if (desc.length > 0 && !descHasForbidden) descPts += 7;
 
-  // 3. Tags Score (max 30) — menilai kepadatan 450-550 chars + kebebasan dari tag mirip/duplikat
+  // 3. Tags Score (max 30)
   let tagsPts = 0;
   const tagsLen = tagsStr.length;
   if (tagsLen >= TAGS_MIN_TARGET && tagsLen <= TAGS_MAX_TARGET) {
@@ -979,44 +1005,100 @@ function calculateObjectiveQCScore(pkg, spec) {
 }
 
 /**
- * AUTO-FULL FINALIZER (V1.3)
- * 1. Title WAJIB ALL CAPS (<= 100 chars)
- * 2. Description <= 5000 chars
- * 3. Hashtags bersih & optimal
- * 4. Smart SEO Tags: Hapus tag mirip/duplikat -> isi ulang dengan variasi Multi-Intent SEO ke 450-550 chars
+ * AUTO-FULL FINALIZER (V1.4 — dengan Mode Series / Episodik)
  */
-function enforceAutoFinalPackage(rawPkg, spec) {
+function enforceAutoFinalPackage(rawPkg, spec, seriesConfig = null) {
   const autoFixes = [];
   const forbidden = (spec?.forbiddenTerms || []).map((t) => t.toLowerCase());
+  const isSeries = Boolean(seriesConfig?.enabled);
+  const seriesName = String(seriesConfig?.seriesName || '').trim();
+  const episodeLabel = String(seriesConfig?.episodeLabel || '').trim();
+  const lockedKeywordsRaw = String(seriesConfig?.lockedKeywords || '').trim();
 
-  // 1. Title: Wajib ALL CAPS & <= 100 chars
+  // 1. Title: Wajib ALL CAPS + Label Episode jika Mode Series aktif (<= 100 chars)
   const rawTitle = String(rawPkg.title || '').trim();
   const hadLower = hasLowercaseLetters(rawTitle);
   let finalTitle = rawTitle.toUpperCase();
+  let injectedSeriesTitle = false;
+
+  if (isSeries && (seriesName || episodeLabel)) {
+    const upSeries = seriesName.toUpperCase();
+    const upEp = episodeLabel.toUpperCase();
+    const hasEp = upEp && finalTitle.includes(upEp);
+    const hasSeries = upSeries && finalTitle.includes(upSeries);
+
+    let suffix = '';
+    if (!hasSeries && !hasEp && upSeries && upEp) {
+      suffix = ` | ${upSeries} (${upEp})`;
+    } else if (!hasEp && upEp) {
+      suffix = ` | ${upEp}`;
+    } else if (!hasSeries && upSeries) {
+      suffix = ` | ${upSeries}`;
+    }
+
+    if (suffix) {
+      const maxBaseLen = Math.max(25, 100 - suffix.length);
+      const trimmedBase = finalTitle.length > maxBaseLen ? smartTrimText(finalTitle, maxBaseLen) : finalTitle;
+      finalTitle = `${trimmedBase}${suffix}`;
+      injectedSeriesTitle = true;
+    }
+  }
+
   const wasTooLong = finalTitle.length > 100;
   if (wasTooLong) {
     finalTitle = smartTrimText(finalTitle, 100).toUpperCase();
   }
-  if (hadLower || wasTooLong) {
+
+  if (hadLower || wasTooLong || injectedSeriesTitle) {
     const reasons = [];
-    if (hadLower) reasons.push('dikonversi penuh ke HURUF KAPITAL SEMUA (ALL CAPS)');
-    if (wasTooLong) reasons.push(`dipadatkan dari ${rawTitle.length} menjadi ${finalTitle.length} karakter (<= 100)`);
+    if (hadLower) reasons.push('dikonversi penuh ke ALL CAPS');
+    if (injectedSeriesTitle) reasons.push(`disisipkan penanda series (${[seriesName, episodeLabel].filter(Boolean).join(' • ').toUpperCase()})`);
+    if (wasTooLong) reasons.push(`dipadatkan menjadi ${finalTitle.length} karakter (<= 100)`);
     autoFixes.push({
       component: 'TITLE',
       reason: `Auto-finalisasi judul: ${reasons.join(' & ')}.`,
-      impact: 'Judul tegas, konsisten ALL CAPS, dan tampil utuh di YouTube Studio.',
+      impact: 'Judul konsisten ALL CAPS, terindeks sebagai episode berseri, dan tampil utuh di YouTube.',
     });
   }
 
-  // 2. Description (<= 5000 chars)
+  // 2. Description (<= 5000 chars + Blok Navigasi Playlist/Episode jika Mode Series aktif)
   const rawDesc = String(rawPkg.description || '').trim();
   let finalDescription = rawDesc;
-  if (finalDescription.length > 5000) {
+  let injectedSeriesDesc = false;
+
+  if (isSeries && (seriesName || episodeLabel)) {
+    const lowerDesc = finalDescription.toLowerCase();
+    const alreadyHasPlaylistBlock =
+      lowerDesc.includes('playlist') ||
+      lowerDesc.includes('previous episode') ||
+      lowerDesc.includes('episode sebelumnya');
+
+    if (!alreadyHasPlaylistBlock) {
+      const headerTitle = [seriesName.toUpperCase(), episodeLabel.toUpperCase()].filter(Boolean).join(' — ');
+      const seriesBlock =
+        spec?.defaultLanguage === 'en'
+          ? `\n\n━━━━━━━━━━━━━━━━━━━━\n📺 SERIES: ${headerTitle}\n▶ Watch Full Season Playlist: [Paste Playlist Link Here]\n⏮ Previous Episode: [Paste Previous Episode Link Here]\n━━━━━━━━━━━━━━━━━━━━`
+          : `\n\n━━━━━━━━━━━━━━━━━━━━\n📺 SERIES: ${headerTitle}\n▶ Tonton Full Playlist Series: [Tempel Link Playlist di Sini]\n⏮ Episode Sebelumnya: [Tempel Link Episode Sebelumnya]\n━━━━━━━━━━━━━━━━━━━━`;
+      if (finalDescription.length + seriesBlock.length <= 5000) {
+        finalDescription = `${finalDescription}${seriesBlock}`;
+        injectedSeriesDesc = true;
+      }
+    }
+  }
+
+  const descTrimmed = finalDescription.length > 5000;
+  if (descTrimmed) {
     finalDescription = smartTrimMultiline(finalDescription, 5000);
+  }
+
+  if (descTrimmed || injectedSeriesDesc) {
+    const dReasons = [];
+    if (injectedSeriesDesc) dReasons.push('ditambahkan blok navigasi Playlist & Episode Sebelumnya');
+    if (descTrimmed) dReasons.push(`dipangkas ke ${finalDescription.length} karakter (<= 5000)`);
     autoFixes.push({
       component: 'DESCRIPTION',
-      reason: `Auto-pangkas deskripsi dari ${rawDesc.length} menjadi ${finalDescription.length} karakter (<= 5000 batas YouTube).`,
-      impact: 'Deskripsi lolos validasi panjang YouTube Studio tanpa error.',
+      reason: `Auto-finalisasi deskripsi: ${dReasons.join(' & ')}.`,
+      impact: 'Mendorong penonton melanjutkan ke episode berikutnya (session watch time).',
     });
   }
 
@@ -1054,7 +1136,20 @@ function enforceAutoFinalPackage(rawPkg, spec) {
     });
   }
 
-  // 4. Smart SEO Tags: Buang duplikat & tag hampir sama -> isi variasi Multi-Intent SEO (450-550 chars)
+  // 4. Smart SEO Tags: Kunci Tag Series/Lore di depan -> Buang duplikat/mirip -> Isi variasi Multi-Intent (450-550 chars)
+  const lockedTagsList = [];
+  if (isSeries) {
+    if (seriesName) lockedTagsList.push(seriesName.toLowerCase());
+    if (seriesName && episodeLabel) lockedTagsList.push(`${seriesName.toLowerCase()} ${episodeLabel.toLowerCase()}`);
+    if (lockedKeywordsRaw) {
+      lockedKeywordsRaw
+        .split(/[,\n]+/)
+        .map((k) => k.trim().toLowerCase())
+        .filter(Boolean)
+        .forEach((k) => lockedTagsList.push(k));
+    }
+  }
+
   const rawTagsStr = String(rawPkg.tags || '').trim();
   const rawTagsList = rawTagsStr
     .split(/[,\n]+/)
@@ -1065,7 +1160,20 @@ function enforceAutoFinalPackage(rawPkg, spec) {
   const cleanTags = [];
   let removedForbiddenTag = 0;
   let removedSimilarTag = 0;
+  let lockedCount = 0;
 
+  // Masukkan tag series/lore terkunci lebih dulu
+  for (const lt of lockedTagsList) {
+    const low = lt.toLowerCase();
+    if (forbidden.some((ft) => low.includes(ft))) continue;
+    if (!isNearDuplicateTag(lt, acceptedTokenSets)) {
+      acceptedTokenSets.push(getTagTokenSet(lt));
+      cleanTags.push(lt);
+      lockedCount++;
+    }
+  }
+
+  // Lanjutkan dengan tag dari input/AI yang tidak mirip dengan tag terkunci maupun sesamanya
   for (const t of rawTagsList) {
     const low = t.toLowerCase();
     if (forbidden.some((ft) => low.includes(ft))) {
@@ -1080,7 +1188,6 @@ function enforceAutoFinalPackage(rawPkg, spec) {
     cleanTags.push(t);
   }
 
-  // A. Jika melebihi 550 karakter -> pangkas rapi sampai <= 520
   const finalTagsList = [];
   const activeTokenSets = [];
   let currentLen = 0;
@@ -1105,7 +1212,6 @@ function enforceAutoFinalPackage(rawPkg, spec) {
     }
   }
 
-  // B. Jika kurang dari 450 karakter -> suntikkan variasi Multi-Intent SEO yang unik (tidak mirip tag yang sudah ada)
   let addedSeoTagsCount = 0;
   if (currentLen < TAGS_MIN_TARGET) {
     const smartCandidates = [
@@ -1138,8 +1244,9 @@ function enforceAutoFinalPackage(rawPkg, spec) {
   }
 
   const finalTags = finalTagsList.join(', ');
-  if (wasTrimmed || addedSeoTagsCount > 0 || removedSimilarTag > 0 || removedForbiddenTag > 0) {
+  if (wasTrimmed || addedSeoTagsCount > 0 || removedSimilarTag > 0 || removedForbiddenTag > 0 || lockedCount > 0) {
     const actions = [];
+    if (lockedCount > 0) actions.push(`kunci ${lockedCount} tag identitas series/lore di posisi teratas`);
     if (removedSimilarTag > 0) actions.push(`hapus ${removedSimilarTag} tag kembar/hampir sama`);
     if (removedForbiddenTag > 0) actions.push(`buang ${removedForbiddenTag} tag lintas channel`);
     if (wasTrimmed) actions.push(`dipangkas ke ${finalTags.length} karakter`);
@@ -1150,7 +1257,7 @@ function enforceAutoFinalPackage(rawPkg, spec) {
       impact:
         finalTags.length > 500
           ? 'Slot tag terisi maksimal dengan variasi kata kunci unik (kelebihan tipis di atas 500, hapus 1–2 tag terakhir di YT Studio).'
-          : 'Slot 500 karakter terisi kata kunci SEO unik & multi-intent tanpa pengulangan.',
+          : 'Identitas series terkunci & slot 500 karakter terisi kata kunci SEO unik.',
     });
   }
 
@@ -1269,7 +1376,7 @@ function parseRawClaudeMetadata(rawText) {
   return { title, alternativeTitles: [], description, hashtags, tags };
 }
 
-function runKingpitexQC({ parsed, specializationId, supporting, seoKnowledgeList = [] }) {
+function runKingpitexQC({ parsed, specializationId, supporting, seriesConfig = null, seoKnowledgeList = [] }) {
   const spec = SPECIALIZATIONS.find((s) => s.id === specializationId) || SPECIALIZATIONS[0];
   const changeItems = [];
 
@@ -1281,7 +1388,7 @@ function runKingpitexQC({ parsed, specializationId, supporting, seoKnowledgeList
   };
 
   const scoreBeforeObj = calculateObjectiveQCScore(origPkg, spec);
-  const { pkg, autoFixes } = enforceAutoFinalPackage(origPkg, spec);
+  const { pkg, autoFixes } = enforceAutoFinalPackage(origPkg, spec, seriesConfig);
   const scoreAfterObj = calculateObjectiveQCScore(pkg, spec);
 
   const fixMap = Object.fromEntries(autoFixes.map((f) => [f.component, f]));
@@ -1332,11 +1439,14 @@ function runKingpitexQC({ parsed, specializationId, supporting, seoKnowledgeList
 
   const validation = validatePublishingPackage(pkg);
   const appliedKnowledgeCount = seoKnowledgeList.filter((k) => k.specializationId === spec.id).length;
+  const seriesBadge = seriesConfig?.enabled
+    ? ` • Series (${[seriesConfig.seriesName, seriesConfig.episodeLabel].filter(Boolean).join(' ')})`
+    : '';
 
   return {
     id: crypto.randomUUID(),
     timestamp: new Date().toISOString(),
-    sourceEngine: 'Smart SEO Auto-Finalizer V1.3 (Local)',
+    sourceEngine: `Smart SEO Auto-Finalizer V1.4 (Local)${seriesBadge}`,
     specialization: {
       id: spec.id,
       channelId: spec.channelId,
@@ -1401,7 +1511,8 @@ function mapWorkerHistoryRowToUI(row) {
       hashtags: row.final_hashtags || '',
       tags: row.final_tags || '',
     },
-    spec
+    spec,
+    null
   );
   const val = validatePublishingPackage(pkg);
   const realAfterScore = calculateObjectiveQCScore(pkg, spec);
@@ -1434,7 +1545,7 @@ function mapWorkerHistoryRowToUI(row) {
   const qcResult = {
     id: row.id,
     timestamp: row.created_at,
-    sourceEngine: 'Cloudflare Worker + Smart SEO V1.3',
+    sourceEngine: 'Cloudflare Worker + Smart SEO V1.4',
     specialization: {
       id: spec.id,
       channelId: spec.channelId,
@@ -1752,7 +1863,7 @@ function DashboardView({
             QC Publisher Command Center
           </h2>
           <p className="text-sm text-slate-600">
-            Smart SEO V1.3: Judul ALL CAPS, saring tag kembar/hampir sama, dan suntik variasi pencarian 450–550 karakter.
+            Smart SEO V1.4: Judul ALL CAPS, anti-tag mirip 450–550 chars, dan sakelar Mode Series untuk konten berseri.
           </p>
         </div>
         <button
@@ -1820,7 +1931,7 @@ function DashboardView({
           <p className="text-xs text-slate-600">
             {activeQCResult
               ? `Active QC: ${activeQCResult.scoreAfter.total}/100 (${activeQCResult.publishingReadiness.overallStatus})`
-              : 'Mode V1.3 aktif: Anti-Tag Mirip + SEO Multi-Intent + Skor Jujur.'}
+              : 'Mode V1.4 aktif: Mode Series + Anti-Tag Mirip + SEO Multi-Intent.'}
           </p>
           <p className="text-[11px] text-slate-500">
             Storage: {backendConnected ? 'Cloudflare D1 + Gemini Free Tier' : `Local DB (${DB_CONFIG.name})`}
@@ -1866,7 +1977,7 @@ function DashboardView({
 }
 
 // ============================================================================
-// 7. METADATA QC VIEW (INPUT + RESULTS + PUBLISHING PACKAGE)
+// 7. METADATA QC VIEW (INPUT + MODE SERIES + RESULTS + PUBLISHING PACKAGE)
 // ============================================================================
 function MetadataQCView({
   draftInput,
@@ -1891,6 +2002,43 @@ function MetadataQCView({
     () => SPECIALIZATIONS.find((s) => s.id === draftInput.specializationId) || SPECIALIZATIONS[0],
     [draftInput.specializationId]
   );
+
+  const handleSpecializationChange = (newSpecId) => {
+    const nextSpec = SPECIALIZATIONS.find((s) => s.id === newSpecId) || SPECIALIZATIONS[0];
+    setDraftInput((prev) => ({
+      ...prev,
+      specializationId: newSpecId,
+      seriesName: prev.isSeries ? nextSpec.seriesPreset.seriesName : prev.seriesName,
+      episodeLabel: prev.isSeries ? nextSpec.seriesPreset.episodeLabel : prev.episodeLabel,
+      lockedKeywords: prev.isSeries ? nextSpec.seriesPreset.lockedKeywords : prev.lockedKeywords,
+    }));
+  };
+
+  const handleToggleSeries = () => {
+    setDraftInput((prev) => {
+      const nextEnabled = !prev.isSeries;
+      if (nextEnabled) {
+        return {
+          ...prev,
+          isSeries: true,
+          seriesName: prev.seriesName.trim() || currentSpec.seriesPreset.seriesName,
+          episodeLabel: prev.episodeLabel.trim() || currentSpec.seriesPreset.episodeLabel,
+          lockedKeywords: prev.lockedKeywords.trim() || currentSpec.seriesPreset.lockedKeywords,
+        };
+      }
+      return { ...prev, isSeries: false };
+    });
+  };
+
+  const handleApplySeriesPreset = () => {
+    setDraftInput((prev) => ({
+      ...prev,
+      isSeries: true,
+      seriesName: currentSpec.seriesPreset.seriesName,
+      episodeLabel: currentSpec.seriesPreset.episodeLabel,
+      lockedKeywords: currentSpec.seriesPreset.lockedKeywords,
+    }));
+  };
 
   const handleAutoParseRaw = () => {
     if (!draftInput.rawPaste.trim()) return;
@@ -1941,10 +2089,24 @@ function MetadataQCView({
         .filter(Boolean),
     };
 
-    await onRunQC(parsed, draftInput.specializationId, {
-      thumbnailText: draftInput.thumbnailText,
-      summary: draftInput.summary,
-    });
+    const seriesConfig = draftInput.isSeries
+      ? {
+          enabled: true,
+          seriesName: draftInput.seriesName.trim(),
+          episodeLabel: draftInput.episodeLabel.trim(),
+          lockedKeywords: draftInput.lockedKeywords.trim(),
+        }
+      : { enabled: false };
+
+    await onRunQC(
+      parsed,
+      draftInput.specializationId,
+      {
+        thumbnailText: draftInput.thumbnailText,
+        summary: draftInput.summary,
+      },
+      seriesConfig
+    );
     setSubTab('results');
   };
 
@@ -2067,7 +2229,7 @@ function MetadataQCView({
               </label>
               <select
                 value={draftInput.specializationId}
-                onChange={(e) => setDraftInput((prev) => ({ ...prev, specializationId: e.target.value }))}
+                onChange={(e) => handleSpecializationChange(e.target.value)}
                 className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-indigo-500 outline-none"
               >
                 {SPECIALIZATIONS.map((s) => (
@@ -2080,6 +2242,103 @@ function MetadataQCView({
             <div className="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600">
               <strong className="text-slate-800">Fokus Audit:</strong> {currentSpec.focus}
             </div>
+          </div>
+
+          {/* Flexible Mode Series / Episodik Toggle Card */}
+          <div
+            className={`rounded-xl border p-4 transition space-y-3.5 ${
+              draftInput.isSeries
+                ? 'bg-indigo-50/60 border-indigo-300'
+                : 'bg-slate-50/80 border-slate-200'
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <Layers className={`w-4 h-4 mt-0.5 shrink-0 ${draftInput.isSeries ? 'text-indigo-600' : 'text-slate-500'}`} />
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-extrabold text-slate-900">Mode Series / Konten Berseri</span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        draftInput.isSeries
+                          ? 'bg-indigo-600 text-white'
+                          : 'bg-slate-200 text-slate-700'
+                      }`}
+                    >
+                      {draftInput.isSeries ? 'AKTIF' : 'OFF (Video Lepas)'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 mt-0.5">
+                    Nyalakan untuk episode berseri (misal CYBER STICKMAN 007, Road to Mythic, atau Dokumenter Berjilid) agar nomor episode, blok playlist, dan tag karakter tetap terkunci.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleToggleSeries}
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition cursor-pointer ${
+                  draftInput.isSeries ? 'bg-indigo-600' : 'bg-slate-300'
+                }`}
+                aria-label="Toggle Mode Series"
+              >
+                <span
+                  className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition ${
+                    draftInput.isSeries ? 'translate-x-6' : 'translate-x-1'
+                  }`}
+                />
+              </button>
+            </div>
+
+            {draftInput.isSeries && (
+              <div className="pt-2 border-t border-indigo-200/80 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-indigo-900">
+                    Pengaturan Episode ({currentSpec.channelName})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleApplySeriesPreset}
+                    className="text-[11px] font-bold text-indigo-700 hover:text-indigo-900 underline cursor-pointer"
+                  >
+                    Isi Preset Default {currentSpec.channelShort}
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Nama Series</label>
+                    <input
+                      type="text"
+                      value={draftInput.seriesName}
+                      onChange={(e) => setDraftInput((prev) => ({ ...prev, seriesName: e.target.value }))}
+                      placeholder={currentSpec.seriesPreset.seriesName}
+                      className="w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-indigo-500 outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Season / Episode</label>
+                    <input
+                      type="text"
+                      value={draftInput.episodeLabel}
+                      onChange={(e) => setDraftInput((prev) => ({ ...prev, episodeLabel: e.target.value }))}
+                      placeholder={currentSpec.seriesPreset.episodeLabel}
+                      className="w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-indigo-500 outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Tag Karakter / Lore Tetap</label>
+                    <input
+                      type="text"
+                      value={draftInput.lockedKeywords}
+                      onChange={(e) => setDraftInput((prev) => ({ ...prev, lockedKeywords: e.target.value }))}
+                      placeholder={currentSpec.seriesPreset.lockedKeywords}
+                      className="w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Quick Paste from Claude */}
@@ -2255,7 +2514,7 @@ function MetadataQCView({
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-sm font-bold shadow cursor-pointer"
             >
               {isAnalyzing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-              <span>{isAnalyzing ? 'Memproses Smart SEO V1.3...' : 'Auto-Fix & Finalize'}</span>
+              <span>{isAnalyzing ? 'Memproses Smart SEO V1.4...' : 'Auto-Fix & Finalize'}</span>
             </button>
           </div>
         </div>
@@ -2898,6 +3157,10 @@ export default function App() {
 
   const [draftInput, setDraftInput] = useState({
     specializationId: SPECIALIZATIONS[0].id,
+    isSeries: false,
+    seriesName: '',
+    episodeLabel: '',
+    lockedKeywords: '',
     rawPaste: '',
     title: '',
     alternativeTitles: '',
@@ -3100,10 +3363,10 @@ export default function App() {
     setActiveNav('dashboard');
   };
 
-  const handleRunQC = async (parsed, specializationId, supporting) => {
+  const handleRunQC = async (parsed, specializationId, supporting, seriesConfig = null) => {
     setIsAnalyzing(true);
     setSaveNotice(null);
-    setLastQCRequest({ parsed, specializationId, supporting });
+    setLastQCRequest({ parsed, specializationId, supporting, seriesConfig });
 
     const spec = SPECIALIZATIONS.find((s) => s.id === specializationId) || SPECIALIZATIONS[0];
     const origPkg = {
@@ -3118,6 +3381,7 @@ export default function App() {
       parsed,
       specializationId,
       supporting,
+      seriesConfig,
       seoKnowledgeList: seoKnowledge,
     });
 
@@ -3125,13 +3389,20 @@ export default function App() {
 
     if (backendConnected && endpoint && getStoredWorkerToken()) {
       try {
+        const seriesDirective = seriesConfig?.enabled
+          ? `5. MODE SERIES AKTIF: Series="${seriesConfig.seriesName}", Episode="${seriesConfig.episodeLabel}", Tag Karakter/Lore Terkunci="${seriesConfig.lockedKeywords}". Pastikan penanda episode muncul rapi di finalTitle (ALL CAPS) dan seluruh tag karakter/lore terkunci wajib dipertahankan.`
+          : '';
+
         const autoFinalDirective = [
-          '[WAJIB SMART SEO V1.3]',
+          '[WAJIB SMART SEO V1.4]',
           '1. finalTitle WAJIB HURUF KAPITAL SEMUA (ALL CAPS, tanpa satu pun huruf kecil) dan <= 100 karakter.',
-          '2. finalTags WAJIB menghapus semua tag kembar atau hampir sama (urutan kata terbalik / sinonim tipis), lalu menggantinya dengan variasi 5 lapis niat pencarian YouTube (Exact Entity, Long-Tail Search Query, How-To/Tutorial, Broad Niche, Meta/Evergreen) hingga total panjang 470-515 karakter.',
+          '2. finalTags WAJIB menghapus semua tag kembar atau hampir sama (urutan kata terbalik / sinonim tipis), lalu menggantinya dengan variasi 5 lapis niat pencarian YouTube hingga total panjang 470-515 karakter.',
           '3. finalHashtags optimal (Shorts 5-8, Long-form 8-15).',
           '4. Dilarang mengembalikan teks mentah yang sama atau status HOLD.',
-        ].join('\n');
+          seriesDirective,
+        ]
+          .filter(Boolean)
+          .join('\n');
 
         const supportingContext = [
           autoFinalDirective,
@@ -3151,6 +3422,7 @@ export default function App() {
             hashtags: parsed.hashtags.join(' '),
             tags: parsed.tags.join(', '),
             supportingContext,
+            seriesConfig: seriesConfig?.enabled ? seriesConfig : null,
           }),
         });
 
@@ -3162,11 +3434,9 @@ export default function App() {
           tags: ai.finalTags ?? localResult.publishingPackage.tags,
         };
 
-        // Paksa aturan V1.3: ALL CAPS Title + Smart SEO Deduplicator & 450-550 chars
-        const { pkg: finalAiPkg, autoFixes } = enforceAutoFinalPackage(rawAiPkg, spec);
+        // Paksa aturan V1.4: ALL CAPS Title + Mode Series + Smart SEO Deduplicator & 450-550 chars
+        const { pkg: finalAiPkg, autoFixes } = enforceAutoFinalPackage(rawAiPkg, spec, seriesConfig);
         const aiValidation = validatePublishingPackage(finalAiPkg);
-
-        // Skor Jujur & Objektif (dihitung nyata dari metadata sebelum vs sesudah)
         const realScoreAfter = calculateObjectiveQCScore(finalAiPkg, spec);
 
         const baseChangeItems =
@@ -3185,19 +3455,22 @@ export default function App() {
 
         const extraAutoFixItems = autoFixes.map((fix, idx) => ({
           key: `autofix-${fix.component.toLowerCase()}-${idx}`,
-          label: `${fix.component} (SMART SEO V1.3)`,
+          label: `${fix.component} (SMART SEO V1.4)`,
           status: 'CORRECTED',
           reason: fix.reason,
           expectedBenefit: fix.impact,
         }));
 
         const aiChangeItems = [...baseChangeItems, ...extraAutoFixItems];
+        const seriesTag = seriesConfig?.enabled
+          ? ` • Series (${[seriesConfig.seriesName, seriesConfig.episodeLabel].filter(Boolean).join(' ')})`
+          : '';
 
         const mergedResult = {
           ...localResult,
           id: apiRes.id || localResult.id,
           timestamp: apiRes.createdAt || new Date().toISOString(),
-          sourceEngine: `Gemini AI (${apiRes.modelUsed || 'Free Tier'}) + Smart SEO V1.3`,
+          sourceEngine: `Gemini AI (${apiRes.modelUsed || 'Free Tier'}) + Smart SEO V1.4${seriesTag}`,
           scoreBefore: realScoreBefore,
           scoreAfter: realScoreAfter,
           scoreDelta: realScoreAfter.total - realScoreBefore.total,
@@ -3230,7 +3503,7 @@ export default function App() {
         setIsViewingHistorical(false);
         setSaveNotice({
           type: 'saved',
-          message: `Smart SEO V1.3 selesai via ${apiRes.modelUsed || 'Gemini Free Tier'} (Skor Riil: ${realScoreBefore.total} → ${realScoreAfter.total}). Tinggal copas!`,
+          message: `Smart SEO V1.4 selesai via ${apiRes.modelUsed || 'Gemini Free Tier'} (Skor Riil: ${realScoreBefore.total} → ${realScoreAfter.total}). Tinggal copas!`,
         });
         await refreshWorkspaceData(endpoint, true);
         setIsAnalyzing(false);
@@ -3277,7 +3550,7 @@ export default function App() {
         if (!backendConnected || !getStoredWorkerToken()) {
           setSaveNotice({
             type: 'saved',
-            message: `Smart SEO V1.3 selesai (Skor Riil: ${localResult.scoreBefore.total} → ${localResult.scoreAfter.total}) — siap copas!`,
+            message: `Smart SEO V1.4 selesai (Skor Riil: ${localResult.scoreBefore.total} → ${localResult.scoreAfter.total}) — siap copas!`,
           });
         }
         await refreshWorkspaceData(endpoint, false);
@@ -3293,7 +3566,8 @@ export default function App() {
     await handleRunQC(
       lastQCRequest.parsed,
       lastQCRequest.specializationId,
-      lastQCRequest.supporting
+      lastQCRequest.supporting,
+      lastQCRequest.seriesConfig
     );
   };
 
@@ -3417,7 +3691,14 @@ export default function App() {
         return (
           <DashboardView
             onSelectSpecialization={(specId) => {
-              setDraftInput((prev) => ({ ...prev, specializationId: specId }));
+              const targetSpec = SPECIALIZATIONS.find((s) => s.id === specId) || SPECIALIZATIONS[0];
+              setDraftInput((prev) => ({
+                ...prev,
+                specializationId: specId,
+                seriesName: prev.isSeries ? targetSpec.seriesPreset.seriesName : prev.seriesName,
+                episodeLabel: prev.isSeries ? targetSpec.seriesPreset.episodeLabel : prev.episodeLabel,
+                lockedKeywords: prev.isSeries ? targetSpec.seriesPreset.lockedKeywords : prev.lockedKeywords,
+              }));
               setActiveQCResult(null);
               setActiveNav('metadata-qc');
             }}
