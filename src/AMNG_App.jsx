@@ -36,8 +36,8 @@ import {
 // ============================================================================
 const APP_META = {
   name: 'KINGPITEX AHLI METADATA',
-  version: 'V1.4',
-  tagline: 'YouTube Metadata Auto-Finalizer • ALL CAPS • Smart SEO • Mode Series',
+  version: 'V1.5',
+  tagline: 'YouTube Metadata Auto-Finalizer • ALL CAPS • Shorts #SHORTS • Smart SEO • Mode Series',
 };
 
 const DB_CONFIG = {
@@ -51,7 +51,7 @@ const DEFAULT_APP_SETTINGS = {
   showLimitedVerificationNotice: true,
   backendEndpointUrl: 'https://kingpitex-ahli-metadata-api.alvianutama23.workers.dev',
   zeroCostGuardEnabled: true,
-  weeklyCronSchedule: 'Every Sunday 02:00 UTC (Cloudflare Workers Cron)',
+  weeklyCronSchedule: 'Setiap Minggu 02:00 UTC / 10:00 WITA (Cloudflare Cron)',
 };
 
 const SPECIALIZATIONS = [
@@ -63,6 +63,7 @@ const SPECIALIZATIONS = [
     channelShort: 'MLBB',
     label: 'Mobile Legends Short',
     format: 'Shorts',
+    shortTitleHashtags: '#MLBB #SHORTS',
     defaultLanguage: 'id',
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-blue-100 text-blue-800 border-blue-200',
@@ -108,6 +109,7 @@ const SPECIALIZATIONS = [
     channelShort: 'MLBB',
     label: 'Mobile Legends Long-form',
     format: 'Long-form',
+    shortTitleHashtags: '',
     defaultLanguage: 'id',
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
@@ -154,6 +156,7 @@ const SPECIALIZATIONS = [
     channelShort: 'MCGG',
     label: 'Magic Chess Short',
     format: 'Shorts',
+    shortTitleHashtags: '#MAGICCHESSGOGO #SHORTS',
     defaultLanguage: 'id',
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
@@ -199,6 +202,7 @@ const SPECIALIZATIONS = [
     channelShort: 'MCGG',
     label: 'Magic Chess Long-form',
     format: 'Long-form',
+    shortTitleHashtags: '',
     defaultLanguage: 'id',
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
@@ -244,6 +248,7 @@ const SPECIALIZATIONS = [
     channelShort: 'PZ EGO',
     label: 'PZ EGO Short',
     format: 'Shorts',
+    shortTitleHashtags: '#FAKTAUNIK #SHORTS',
     defaultLanguage: 'id',
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
@@ -288,6 +293,7 @@ const SPECIALIZATIONS = [
     channelShort: 'PZ EGO',
     label: 'PZ EGO Long-form',
     format: 'Long-form',
+    shortTitleHashtags: '',
     defaultLanguage: 'id',
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-orange-100 text-orange-800 border-orange-200',
@@ -332,6 +338,7 @@ const SPECIALIZATIONS = [
     channelShort: 'CS007',
     label: 'CYBER STICKMAN 007 Short',
     format: 'Shorts',
+    shortTitleHashtags: '#STICKMAN #SHORTS',
     defaultLanguage: 'en',
     defaultLanguageLabel: 'English',
     badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
@@ -376,6 +383,7 @@ const SPECIALIZATIONS = [
     channelShort: 'CS007',
     label: 'CYBER STICKMAN 007 Long-form',
     format: 'Long-form',
+    shortTitleHashtags: '',
     defaultLanguage: 'en',
     defaultLanguageLabel: 'English',
     badgeColor: 'bg-teal-100 text-teal-800 border-teal-200',
@@ -574,7 +582,7 @@ class KingpitexLocalDB {
           id: 'kb-mlbb-1',
           specializationId: 'mlbb-short',
           topic: 'Hook Cepat MLBB Shorts',
-          patternSummary: 'Judul ALL CAPS <= 65 karakter dengan nama Hero + momen kunci meningkatkan CTR Shorts.',
+          patternSummary: 'Judul ALL CAPS + #MLBB #SHORTS (<= 100 char) dengan nama Hero + momen kunci meningkatkan CTR Shorts.',
           sourceType: 'Internal QC Baseline',
           updatedAt: new Date().toISOString(),
         },
@@ -598,7 +606,7 @@ class KingpitexLocalDB {
           id: 'kb-stickman-1',
           specializationId: 'stickman-short',
           topic: 'Natural English Animation Positioning',
-          patternSummary: 'Gunakan istilah 2D Stickman Animation & Action Fight; hindari kata gaming/AI video.',
+          patternSummary: 'Gunakan istilah 2D Stickman Animation & akhiri judul dengan #STICKMAN #SHORTS; hindari kata gaming/AI video.',
           sourceType: 'Internal QC Baseline',
           updatedAt: new Date().toISOString(),
         },
@@ -699,7 +707,7 @@ class KingpitexLocalDB {
 const kingpitexDB = new KingpitexLocalDB();
 
 // ============================================================================
-// 3. SMART SEO TAG DEDUPLICATOR, SERIES ENGINE & OBJECTIVE SCORING
+// 3. SMART SEO TAG DEDUPLICATOR, SERIES ENGINE, SHORTS #SHORTS & SCORING
 // ============================================================================
 function getScoreBand(score) {
   if (score >= 85) return 'Publish Ready';
@@ -900,7 +908,7 @@ function calculateObjectiveQCScore(pkg, spec) {
 
   // 1. Title Score (max 25)
   let titlePts = 0;
-  if (title.length >= 35 && title.length <= 85) titlePts += 10;
+  if (title.length >= 35 && title.length <= 100) titlePts += 10;
   else if (title.length >= 20 && title.length <= 100) titlePts += 7;
   else if (title.length > 0 && title.length <= 100) titlePts += 4;
   else if (title.length > 100) titlePts += 2;
@@ -1005,7 +1013,7 @@ function calculateObjectiveQCScore(pkg, spec) {
 }
 
 /**
- * AUTO-FULL FINALIZER (V1.4 — dengan Mode Series / Episodik)
+ * AUTO-FULL FINALIZER (V1.5 — Mode Series + Shorts 1 Niche #SHORTS + Smart SEO Tags)
  */
 function enforceAutoFinalPackage(rawPkg, spec, seriesConfig = null) {
   const autoFixes = [];
@@ -1014,12 +1022,25 @@ function enforceAutoFinalPackage(rawPkg, spec, seriesConfig = null) {
   const seriesName = String(seriesConfig?.seriesName || '').trim();
   const episodeLabel = String(seriesConfig?.episodeLabel || '').trim();
   const lockedKeywordsRaw = String(seriesConfig?.lockedKeywords || '').trim();
+  const isShorts = spec?.format === 'Shorts' && Boolean(spec?.shortTitleHashtags);
 
-  // 1. Title: Wajib ALL CAPS + Label Episode jika Mode Series aktif (<= 100 chars)
+  // 1. Title: Wajib ALL CAPS + Label Episode (jika Series aktif) + 2 Hashtag Shorts (jika Shorts) <= 100 chars
   const rawTitle = String(rawPkg.title || '').trim();
   const hadLower = hasLowercaseLetters(rawTitle);
   let finalTitle = rawTitle.toUpperCase();
   let injectedSeriesTitle = false;
+  let injectedShortsTags = false;
+
+  const reqShortTags = isShorts ? spec.shortTitleHashtags.split(/\s+/).filter(Boolean) : [];
+  if (isShorts) {
+    for (const tag of reqShortTags) {
+      const escaped = tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      finalTitle = finalTitle.replace(new RegExp(`\\s*${escaped}\\b`, 'gi'), '');
+    }
+    finalTitle = finalTitle.replace(/\s+/g, ' ').trim();
+  }
+
+  const shortsSuffix = isShorts ? ` ${reqShortTags.join(' ')}` : '';
 
   if (isSeries && (seriesName || episodeLabel)) {
     const upSeries = seriesName.toUpperCase();
@@ -1027,37 +1048,52 @@ function enforceAutoFinalPackage(rawPkg, spec, seriesConfig = null) {
     const hasEp = upEp && finalTitle.includes(upEp);
     const hasSeries = upSeries && finalTitle.includes(upSeries);
 
-    let suffix = '';
+    let seriesSuffix = '';
     if (!hasSeries && !hasEp && upSeries && upEp) {
-      suffix = ` | ${upSeries} (${upEp})`;
+      seriesSuffix = ` | ${upSeries} (${upEp})`;
     } else if (!hasEp && upEp) {
-      suffix = ` | ${upEp}`;
+      seriesSuffix = ` | ${upEp}`;
     } else if (!hasSeries && upSeries) {
-      suffix = ` | ${upSeries}`;
+      seriesSuffix = ` | ${upSeries}`;
     }
 
-    if (suffix) {
-      const maxBaseLen = Math.max(25, 100 - suffix.length);
+    if (seriesSuffix) {
+      const maxBaseLen = Math.max(15, 100 - seriesSuffix.length - shortsSuffix.length);
       const trimmedBase = finalTitle.length > maxBaseLen ? smartTrimText(finalTitle, maxBaseLen) : finalTitle;
-      finalTitle = `${trimmedBase}${suffix}`;
+      finalTitle = `${trimmedBase}${seriesSuffix}`;
       injectedSeriesTitle = true;
     }
   }
 
-  const wasTooLong = finalTitle.length > 100;
-  if (wasTooLong) {
+  if (isShorts) {
+    const origHadAllReq = reqShortTags.every((t) => rawTitle.toUpperCase().includes(t.toUpperCase()));
+    const maxBaseLen = Math.max(15, 100 - shortsSuffix.length);
+    if (finalTitle.length > maxBaseLen) {
+      finalTitle = smartTrimText(finalTitle, maxBaseLen);
+    }
+    finalTitle = `${finalTitle}${shortsSuffix}`.toUpperCase();
+    if (!origHadAllReq) {
+      injectedShortsTags = true;
+    }
+  }
+
+  const wasTooLong = rawTitle.length > 100 || finalTitle.length > 100;
+  if (finalTitle.length > 100) {
     finalTitle = smartTrimText(finalTitle, 100).toUpperCase();
   }
 
-  if (hadLower || wasTooLong || injectedSeriesTitle) {
+  if (hadLower || wasTooLong || injectedSeriesTitle || injectedShortsTags) {
     const reasons = [];
     if (hadLower) reasons.push('dikonversi penuh ke ALL CAPS');
     if (injectedSeriesTitle) reasons.push(`disisipkan penanda series (${[seriesName, episodeLabel].filter(Boolean).join(' • ').toUpperCase()})`);
+    if (injectedShortsTags) reasons.push(`disematkan 2 hashtag wajib Shorts (${spec.shortTitleHashtags})`);
     if (wasTooLong) reasons.push(`dipadatkan menjadi ${finalTitle.length} karakter (<= 100)`);
     autoFixes.push({
       component: 'TITLE',
       reason: `Auto-finalisasi judul: ${reasons.join(' & ')}.`,
-      impact: 'Judul konsisten ALL CAPS, terindeks sebagai episode berseri, dan tampil utuh di YouTube.',
+      impact: isShorts
+        ? 'Judul Shorts konsisten ALL CAPS, terindeks via 2 hashtag utama (1 niche + #SHORTS), dan utuh <= 100 karakter.'
+        : 'Judul konsisten ALL CAPS, terindeks sebagai episode berseri, dan tampil utuh di YouTube.',
     });
   }
 
@@ -1136,7 +1172,7 @@ function enforceAutoFinalPackage(rawPkg, spec, seriesConfig = null) {
     });
   }
 
-  // 4. Smart SEO Tags: Kunci Tag Series/Lore di depan -> Buang duplikat/mirip -> Isi variasi Multi-Intent (450-550 chars)
+  // 4. Smart SEO Tags
   const lockedTagsList = [];
   if (isSeries) {
     if (seriesName) lockedTagsList.push(seriesName.toLowerCase());
@@ -1162,7 +1198,6 @@ function enforceAutoFinalPackage(rawPkg, spec, seriesConfig = null) {
   let removedSimilarTag = 0;
   let lockedCount = 0;
 
-  // Masukkan tag series/lore terkunci lebih dulu
   for (const lt of lockedTagsList) {
     const low = lt.toLowerCase();
     if (forbidden.some((ft) => low.includes(ft))) continue;
@@ -1173,7 +1208,6 @@ function enforceAutoFinalPackage(rawPkg, spec, seriesConfig = null) {
     }
   }
 
-  // Lanjutkan dengan tag dari input/AI yang tidak mirip dengan tag terkunci maupun sesamanya
   for (const t of rawTagsList) {
     const low = t.toLowerCase();
     if (forbidden.some((ft) => low.includes(ft))) {
@@ -1446,7 +1480,7 @@ function runKingpitexQC({ parsed, specializationId, supporting, seriesConfig = n
   return {
     id: crypto.randomUUID(),
     timestamp: new Date().toISOString(),
-    sourceEngine: `Smart SEO Auto-Finalizer V1.4 (Local)${seriesBadge}`,
+    sourceEngine: `Smart SEO Auto-Finalizer V1.5 (Local)${seriesBadge}`,
     specialization: {
       id: spec.id,
       channelId: spec.channelId,
@@ -1545,7 +1579,7 @@ function mapWorkerHistoryRowToUI(row) {
   const qcResult = {
     id: row.id,
     timestamp: row.created_at,
-    sourceEngine: 'Cloudflare Worker + Smart SEO V1.4',
+    sourceEngine: 'Cloudflare Worker + Smart SEO V1.5',
     specialization: {
       id: spec.id,
       channelId: spec.channelId,
@@ -1831,6 +1865,8 @@ function DashboardView({
   activeModel,
   backendConnected,
   workerStatus,
+  runningSeoResearch,
+  onRunSeoNow,
 }) {
   const usagePct = workerStatus?.aiUsage
     ? Math.min(100, Number(workerStatus.aiUsage.percentage || 0))
@@ -1843,9 +1879,9 @@ function DashboardView({
   const displayReqLimit = workerStatus?.aiUsage ? workerStatus.aiUsage.dailyLimit : usageData?.configuredDailyBudget || 1500;
   const displayActiveModel = workerStatus?.aiUsage?.activeModel || activeModel?.name || 'Gemini 3.8 Flash (Free Tier)';
   const displayResearchDate = workerStatus?.seoIntelligence?.lastResearchAt
-    ? new Date(workerStatus.seoIntelligence.lastResearchAt).toLocaleDateString('id-ID')
+    ? new Date(workerStatus.seoIntelligence.lastResearchAt).toLocaleString('id-ID')
     : latestSuccessResearch
-      ? new Date(latestSuccessResearch.timestamp).toLocaleDateString('id-ID')
+      ? new Date(latestSuccessResearch.timestamp).toLocaleString('id-ID')
       : 'Belum ada siklus selesai';
   const displayResearchStatus = workerStatus?.seoIntelligence?.status || 'Menunggu Jadwal';
 
@@ -1863,7 +1899,7 @@ function DashboardView({
             QC Publisher Command Center
           </h2>
           <p className="text-sm text-slate-600">
-            Smart SEO V1.4: Judul ALL CAPS, anti-tag mirip 450–550 chars, dan sakelar Mode Series untuk konten berseri.
+            Smart SEO V1.5: Judul ALL CAPS, format Shorts (1 niche + #SHORTS), anti-tag mirip 450–550 chars, &amp; Mode Series.
           </p>
         </div>
         <button
@@ -1890,12 +1926,33 @@ function DashboardView({
             </p>
             <p>
               <span className="text-slate-500">Status:</span>{' '}
-              <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold">{displayResearchStatus}</span>
+              <span
+                className={`px-1.5 py-0.5 rounded font-semibold ${
+                  displayResearchStatus === 'SUCCESS'
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : displayResearchStatus === 'FAILED'
+                      ? 'bg-rose-100 text-rose-800'
+                      : 'bg-slate-100 text-slate-800'
+                }`}
+              >
+                {displayResearchStatus}
+              </span>
             </p>
             <p className="text-[11px] text-slate-500">
-              Jadwal: {workerStatus?.seoIntelligence?.schedule || 'Setiap 7 hari (Cloudflare Cron)'}
+              Jadwal: {workerStatus?.seoIntelligence?.schedule || 'Setiap Minggu 02:00 UTC (10:00 WITA)'}
             </p>
           </div>
+          {backendConnected && (
+            <button
+              type="button"
+              disabled={runningSeoResearch}
+              onClick={onRunSeoNow}
+              className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 disabled:opacity-60 text-indigo-700 text-[11px] font-bold transition cursor-pointer"
+            >
+              <RefreshCw className={`w-3 h-3 ${runningSeoResearch ? 'animate-spin' : ''}`} />
+              <span>{runningSeoResearch ? 'Menjalankan...' : 'Jalankan Riset Sekarang'}</span>
+            </button>
+          )}
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2 shadow-sm">
@@ -1931,7 +1988,7 @@ function DashboardView({
           <p className="text-xs text-slate-600">
             {activeQCResult
               ? `Active QC: ${activeQCResult.scoreAfter.total}/100 (${activeQCResult.publishingReadiness.overallStatus})`
-              : 'Mode V1.4 aktif: Mode Series + Anti-Tag Mirip + SEO Multi-Intent.'}
+              : 'Mode V1.5 aktif: Shorts #SHORTS + Mode Series + Anti-Tag Mirip.'}
           </p>
           <p className="text-[11px] text-slate-500">
             Storage: {backendConnected ? 'Cloudflare D1 + Gemini Free Tier' : `Local DB (${DB_CONFIG.name})`}
@@ -1963,6 +2020,11 @@ function DashboardView({
                   {spec.label}
                 </h4>
                 <p className="text-xs text-slate-600 line-clamp-2">{spec.focus}</p>
+                {spec.shortTitleHashtags && (
+                  <p className="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 rounded px-2 py-0.5 inline-block">
+                    Auto Title: {spec.shortTitleHashtags}
+                  </p>
+                )}
               </div>
               <div className="flex items-center justify-between text-xs font-bold text-indigo-600 pt-2 border-t border-slate-100">
                 <span>Buka QC</span>
@@ -2239,8 +2301,13 @@ function MetadataQCView({
                 ))}
               </select>
             </div>
-            <div className="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600">
-              <strong className="text-slate-800">Fokus Audit:</strong> {currentSpec.focus}
+            <div className="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600 space-y-1">
+              <p><strong className="text-slate-800">Fokus Audit:</strong> {currentSpec.focus}</p>
+              {currentSpec.shortTitleHashtags && (
+                <p className="text-indigo-700 font-bold">
+                  Auto-Akhiran Judul Shorts: {currentSpec.shortTitleHashtags}
+                </p>
+              )}
             </div>
           </div>
 
@@ -2368,7 +2435,9 @@ function MetadataQCView({
           <div className="grid grid-cols-1 gap-4">
             <div>
               <div className="flex justify-between mb-1">
-                <label className="text-xs font-bold text-slate-700">Title (Otomatis jadi HURUF KAPITAL SEMUA)</label>
+                <label className="text-xs font-bold text-slate-700">
+                  Title {currentSpec.shortTitleHashtags ? `(Auto: ALL CAPS + ${currentSpec.shortTitleHashtags})` : '(Otomatis jadi HURUF KAPITAL SEMUA)'}
+                </label>
                 <span className={`text-[11px] font-semibold ${draftInput.title.length > 100 ? 'text-amber-600' : 'text-slate-500'}`}>
                   {draftInput.title.length}/100 {draftInput.title.length > 100 ? '(auto-padatkan)' : ''}
                 </span>
@@ -2514,7 +2583,7 @@ function MetadataQCView({
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-sm font-bold shadow cursor-pointer"
             >
               {isAnalyzing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-              <span>{isAnalyzing ? 'Memproses Smart SEO V1.4...' : 'Auto-Fix & Finalize'}</span>
+              <span>{isAnalyzing ? 'Memproses Smart SEO V1.5...' : 'Auto-Fix & Finalize'}</span>
             </button>
           </div>
         </div>
@@ -2908,22 +2977,67 @@ function QCHistoryView({
 // ============================================================================
 // 9. SEO INTELLIGENCE VIEW
 // ============================================================================
-function SEOIntelligenceView({ knowledgeList, workerStatus }) {
+function SEOIntelligenceView({
+  knowledgeList,
+  workerStatus,
+  backendConnected,
+  runningSeoResearch,
+  seoRunNotice,
+  onRunSeoNow,
+}) {
   return (
     <div className="space-y-5">
-      <div>
-        <h2 className="text-xl font-extrabold text-slate-900">SEO Intelligence Knowledge DB</h2>
-        <p className="text-xs text-slate-600">
-          Aturan isolasi 8 spesialisasi channel & pengetahuan SEO mingguan otomatis via Cloudflare Cron tanpa biaya.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-extrabold text-slate-900">SEO Intelligence Knowledge DB</h2>
+          <p className="text-xs text-slate-600">
+            Aturan isolasi 8 spesialisasi channel &amp; pengetahuan SEO mingguan otomatis via Cloudflare Cron tanpa biaya.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          disabled={!backendConnected || runningSeoResearch}
+          onClick={onRunSeoNow}
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold shadow cursor-pointer"
+        >
+          <RefreshCw className={`w-4 h-4 ${runningSeoResearch ? 'animate-spin' : ''}`} />
+          <span>{runningSeoResearch ? 'Menjalankan Riset YouTube...' : 'Jalankan Riset Sekarang'}</span>
+        </button>
       </div>
 
+      {seoRunNotice && (
+        <div
+          className={`rounded-xl p-3.5 text-xs font-semibold border flex items-center gap-2 ${
+            seoRunNotice.type === 'success'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : seoRunNotice.type === 'warning'
+                ? 'bg-amber-50 border-amber-200 text-amber-800'
+                : 'bg-rose-50 border-rose-200 text-rose-800'
+          }`}
+        >
+          {seoRunNotice.type === 'success' ? (
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+          ) : (
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+          )}
+          <span>{seoRunNotice.message}</span>
+        </div>
+      )}
+
       <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-xs text-indigo-900 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Globe className="w-4 h-4 text-indigo-600" />
-          <span>
-            <strong>Jadwal Otomatis:</strong> {workerStatus?.seoIntelligence?.schedule || 'Setiap 7 hari (Cloudflare Cron)'}
-          </span>
+        <div className="space-y-0.5">
+          <div className="flex items-center gap-2">
+            <Globe className="w-4 h-4 text-indigo-600" />
+            <span>
+              <strong>Jadwal Otomatis:</strong> {workerStatus?.seoIntelligence?.schedule || 'Setiap Minggu 02:00 UTC (10:00 WITA)'}
+            </span>
+          </div>
+          {workerStatus?.seoIntelligence?.notes && (
+            <p className="text-[11px] text-indigo-800 pl-6">
+              Catatan terakhir: {workerStatus.seoIntelligence.notes}
+            </p>
+          )}
         </div>
         <span className="px-2.5 py-0.5 rounded-full bg-white border border-indigo-200 font-bold">
           Status: {workerStatus?.seoIntelligence?.status || 'Menunggu Jadwal'}
@@ -2947,6 +3061,11 @@ function SEOIntelligenceView({ knowledgeList, workerStatus }) {
                 </span>
               </div>
               <p className="text-xs text-slate-700">{spec.focus}</p>
+              {spec.shortTitleHashtags && (
+                <p className="text-[11px] text-indigo-700 font-semibold">
+                  Hashtag Wajib di Judul: {spec.shortTitleHashtags}
+                </p>
+              )}
               <p className="text-[11px] text-rose-700">
                 <strong>Dilarang:</strong> {spec.forbiddenTerms.join(', ')}
               </p>
@@ -3150,6 +3269,8 @@ export default function App() {
   const [workerHasOwner, setWorkerHasOwner] = useState(false);
   const [workerStatus, setWorkerStatus] = useState(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [runningSeoResearch, setRunningSeoResearch] = useState(false);
+  const [seoRunNotice, setSeoRunNotice] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const [activeNav, setActiveNav] = useState('dashboard');
@@ -3363,6 +3484,35 @@ export default function App() {
     setActiveNav('dashboard');
   };
 
+  const handleRunSeoNow = async () => {
+    const endpoint = appSettings.backendEndpointUrl || DEFAULT_APP_SETTINGS.backendEndpointUrl;
+    if (!backendConnected || !getStoredWorkerToken()) {
+      setSeoRunNotice({
+        type: 'warning',
+        message: 'Riset SEO manual membutuhkan koneksi live ke Cloudflare Worker.',
+      });
+      return;
+    }
+    setRunningSeoResearch(true);
+    setSeoRunNotice(null);
+    setActiveNav('seo-intelligence');
+    try {
+      const res = await workerFetch(endpoint, '/api/seo/run-now', { method: 'POST' });
+      setSeoRunNotice({
+        type: res.status === 'SUCCESS' ? 'success' : res.status === 'NO_CHANGE' ? 'warning' : 'error',
+        message: `[${res.status}] ${res.notes || 'Siklus riset SEO selesai.'}`,
+      });
+      await refreshWorkspaceData(endpoint, true);
+    } catch (err) {
+      setSeoRunNotice({
+        type: 'error',
+        message: `Gagal menjalankan riset SEO: ${err?.message || 'Worker error'}`,
+      });
+    } finally {
+      setRunningSeoResearch(false);
+    }
+  };
+
   const handleRunQC = async (parsed, specializationId, supporting, seriesConfig = null) => {
     setIsAnalyzing(true);
     setSaveNotice(null);
@@ -3389,13 +3539,17 @@ export default function App() {
 
     if (backendConnected && endpoint && getStoredWorkerToken()) {
       try {
+        const shortDirective = spec.format === 'Shorts' && spec.shortTitleHashtags
+          ? `   - KHUSUS SHORTS: Akhiri finalTitle dengan "${spec.shortTitleHashtags}" (format: JUDUL ${spec.shortTitleHashtags}) dan total <= 100 karakter.`
+          : '';
         const seriesDirective = seriesConfig?.enabled
           ? `5. MODE SERIES AKTIF: Series="${seriesConfig.seriesName}", Episode="${seriesConfig.episodeLabel}", Tag Karakter/Lore Terkunci="${seriesConfig.lockedKeywords}". Pastikan penanda episode muncul rapi di finalTitle (ALL CAPS) dan seluruh tag karakter/lore terkunci wajib dipertahankan.`
           : '';
 
         const autoFinalDirective = [
-          '[WAJIB SMART SEO V1.4]',
+          '[WAJIB SMART SEO V1.5]',
           '1. finalTitle WAJIB HURUF KAPITAL SEMUA (ALL CAPS, tanpa satu pun huruf kecil) dan <= 100 karakter.',
+          shortDirective,
           '2. finalTags WAJIB menghapus semua tag kembar atau hampir sama (urutan kata terbalik / sinonim tipis), lalu menggantinya dengan variasi 5 lapis niat pencarian YouTube hingga total panjang 470-515 karakter.',
           '3. finalHashtags optimal (Shorts 5-8, Long-form 8-15).',
           '4. Dilarang mengembalikan teks mentah yang sama atau status HOLD.',
@@ -3434,7 +3588,6 @@ export default function App() {
           tags: ai.finalTags ?? localResult.publishingPackage.tags,
         };
 
-        // Paksa aturan V1.4: ALL CAPS Title + Mode Series + Smart SEO Deduplicator & 450-550 chars
         const { pkg: finalAiPkg, autoFixes } = enforceAutoFinalPackage(rawAiPkg, spec, seriesConfig);
         const aiValidation = validatePublishingPackage(finalAiPkg);
         const realScoreAfter = calculateObjectiveQCScore(finalAiPkg, spec);
@@ -3455,7 +3608,7 @@ export default function App() {
 
         const extraAutoFixItems = autoFixes.map((fix, idx) => ({
           key: `autofix-${fix.component.toLowerCase()}-${idx}`,
-          label: `${fix.component} (SMART SEO V1.4)`,
+          label: `${fix.component} (SMART SEO V1.5)`,
           status: 'CORRECTED',
           reason: fix.reason,
           expectedBenefit: fix.impact,
@@ -3470,7 +3623,7 @@ export default function App() {
           ...localResult,
           id: apiRes.id || localResult.id,
           timestamp: apiRes.createdAt || new Date().toISOString(),
-          sourceEngine: `Gemini AI (${apiRes.modelUsed || 'Free Tier'}) + Smart SEO V1.4${seriesTag}`,
+          sourceEngine: `Gemini AI (${apiRes.modelUsed || 'Free Tier'}) + Smart SEO V1.5${seriesTag}`,
           scoreBefore: realScoreBefore,
           scoreAfter: realScoreAfter,
           scoreDelta: realScoreAfter.total - realScoreBefore.total,
@@ -3503,7 +3656,7 @@ export default function App() {
         setIsViewingHistorical(false);
         setSaveNotice({
           type: 'saved',
-          message: `Smart SEO V1.4 selesai via ${apiRes.modelUsed || 'Gemini Free Tier'} (Skor Riil: ${realScoreBefore.total} → ${realScoreAfter.total}). Tinggal copas!`,
+          message: `Smart SEO V1.5 selesai via ${apiRes.modelUsed || 'Gemini Free Tier'} (Skor Riil: ${realScoreBefore.total} → ${realScoreAfter.total}). Tinggal copas!`,
         });
         await refreshWorkspaceData(endpoint, true);
         setIsAnalyzing(false);
@@ -3550,7 +3703,7 @@ export default function App() {
         if (!backendConnected || !getStoredWorkerToken()) {
           setSaveNotice({
             type: 'saved',
-            message: `Smart SEO V1.4 selesai (Skor Riil: ${localResult.scoreBefore.total} → ${localResult.scoreAfter.total}) — siap copas!`,
+            message: `Smart SEO V1.5 selesai (Skor Riil: ${localResult.scoreBefore.total} → ${localResult.scoreAfter.total}) — siap copas!`,
           });
         }
         await refreshWorkspaceData(endpoint, false);
@@ -3711,6 +3864,8 @@ export default function App() {
             activeModel={activeModel}
             backendConnected={isLiveSession}
             workerStatus={workerStatus}
+            runningSeoResearch={runningSeoResearch}
+            onRunSeoNow={handleRunSeoNow}
           />
         );
       case 'metadata-qc':
@@ -3746,7 +3901,16 @@ export default function App() {
           />
         );
       case 'seo-intelligence':
-        return <SEOIntelligenceView knowledgeList={seoKnowledge} workerStatus={workerStatus} />;
+        return (
+          <SEOIntelligenceView
+            knowledgeList={seoKnowledge}
+            workerStatus={workerStatus}
+            backendConnected={isLiveSession}
+            runningSeoResearch={runningSeoResearch}
+            seoRunNotice={seoRunNotice}
+            onRunSeoNow={handleRunSeoNow}
+          />
+        );
       case 'settings':
         return (
           <SettingsView
