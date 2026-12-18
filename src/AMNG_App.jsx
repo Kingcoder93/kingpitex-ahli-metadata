@@ -32,11 +32,11 @@ import {
 } from 'lucide-react';
 
 // ============================================================================
-// 1. APP METADATA & 8 ISOLATED SPECIALIZATIONS
+// 1. APP METADATA & 10 ISOLATED SPECIALIZATIONS
 // ============================================================================
 const APP_META = {
   name: 'KINGPITEX AHLI METADATA',
-  version: 'V1.5',
+  version: 'V1.6',
   tagline: 'YouTube Metadata Auto-Finalizer • ALL CAPS • Shorts #SHORTS • Smart SEO • Mode Series',
 };
 
@@ -68,7 +68,7 @@ const SPECIALIZATIONS = [
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-blue-100 text-blue-800 border-blue-200',
     focus: 'MLBB gameplay singkat, epic moments, hero highlights, combo, build, hook cepat.',
-    forbiddenTerms: ['magic chess', 'mcgg', 'commander', 'synergy', 'stickman', 'pz ego'],
+    forbiddenTerms: ['magic chess', 'mcgg', 'commander', 'synergy', 'stickman', 'pz ego', 'coreworks'],
     seriesPreset: {
       seriesName: 'ROAD TO MYTHIC',
       episodeLabel: 'PART 1',
@@ -114,7 +114,7 @@ const SPECIALIZATIONS = [
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
     focus: 'MLBB gameplay penuh, tutorial, strategi, hero guide, build, rank gameplay, analisis.',
-    forbiddenTerms: ['magic chess', 'mcgg', 'commander', 'synergy', 'stickman', 'pz ego'],
+    forbiddenTerms: ['magic chess', 'mcgg', 'commander', 'synergy', 'stickman', 'pz ego', 'coreworks'],
     seriesPreset: {
       seriesName: 'ROAD TO MYTHIC',
       episodeLabel: 'EPISODE 1',
@@ -161,7 +161,7 @@ const SPECIALIZATIONS = [
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
     focus: 'Magic Chess Go Go, commander, synergy, hero, combo, formation, momen kemenangan/kejutan.',
-    forbiddenTerms: ['ranked mythic 5v5', 'jungler', 'roamer', 'gold lane', 'stickman', 'pz ego'],
+    forbiddenTerms: ['ranked mythic 5v5', 'jungler', 'roamer', 'gold lane', 'stickman', 'pz ego', 'coreworks'],
     seriesPreset: {
       seriesName: 'EKSPERIMEN COMBO MCGG',
       episodeLabel: 'PART 1',
@@ -207,7 +207,7 @@ const SPECIALIZATIONS = [
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
     focus: 'Magic Chess Go Go, strategi permainan, commander, synergy, formation, combo, build, tutorial.',
-    forbiddenTerms: ['ranked mythic 5v5', 'jungler', 'roamer', 'gold lane', 'stickman', 'pz ego'],
+    forbiddenTerms: ['ranked mythic 5v5', 'jungler', 'roamer', 'gold lane', 'stickman', 'pz ego', 'coreworks'],
     seriesPreset: {
       seriesName: 'PUSH RANK MYTHIC MCGG',
       episodeLabel: 'EPISODE 1',
@@ -253,7 +253,7 @@ const SPECIALIZATIONS = [
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
     focus: 'Misteri, sains, luar angkasa, sejarah kuno, laut dalam, fenomena alam. Bedakan fakta vs teori.',
-    forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'stickman'],
+    forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'stickman', 'coreworks'],
     seriesPreset: {
       seriesName: 'ARSIP MISTERI DUNIA',
       episodeLabel: 'BAGIAN 1',
@@ -298,7 +298,7 @@ const SPECIALIZATIONS = [
     defaultLanguageLabel: 'Indonesian',
     badgeColor: 'bg-orange-100 text-orange-800 border-orange-200',
     focus: 'Dokumenter pengetahuan, misteri, sejarah, sains, fenomena alam. Akurat, tidak mengarang fakta.',
-    forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'stickman'],
+    forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'stickman', 'coreworks'],
     seriesPreset: {
       seriesName: 'JEJAK PERADABAN KUNO',
       episodeLabel: 'EPISODE 1',
@@ -343,7 +343,7 @@ const SPECIALIZATIONS = [
     defaultLanguageLabel: 'English',
     badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     focus: '2D Stickman animation, fighting, action stories, visual storytelling. Natural English, not gaming/AI video.',
-    forbiddenTerms: ['mobile legends', 'magic chess', 'gameplay', 'ai video', 'ai generated', 'fakta unik'],
+    forbiddenTerms: ['mobile legends', 'magic chess', 'gameplay', 'ai video', 'ai generated', 'fakta unik', 'coreworks'],
     seriesPreset: {
       seriesName: 'CYBER STICKMAN 007',
       episodeLabel: 'S01E01',
@@ -388,7 +388,7 @@ const SPECIALIZATIONS = [
     defaultLanguageLabel: 'English',
     badgeColor: 'bg-teal-100 text-teal-800 border-teal-200',
     focus: '2D Stickman action animation, fighting stories, character battles, visual storytelling. Natural English.',
-    forbiddenTerms: ['mobile legends', 'magic chess', 'gameplay', 'ai video', 'ai generated', 'fakta unik'],
+    forbiddenTerms: ['mobile legends', 'magic chess', 'gameplay', 'ai video', 'ai generated', 'fakta unik', 'coreworks'],
     seriesPreset: {
       seriesName: 'CYBER STICKMAN 007',
       episodeLabel: 'EPISODE 1',
@@ -418,6 +418,98 @@ const SPECIALIZATIONS = [
       'stickman series',
       'cyber stickman 007',
       'creative storytelling',
+    ],
+  },
+  {
+    id: 'coreworks-short',
+    backendId: 'coreworks_short',
+    channelId: 'coreworks',
+    channelName: 'CoreWorks',
+    channelShort: 'CW',
+    label: 'CoreWorks Short',
+    format: 'Shorts',
+    youtubeCategory: 'Science & Technology',
+    shortTitleHashtags: '#HOWITWORKS #SHORTS',
+    defaultLanguage: 'en',
+    defaultLanguageLabel: 'English',
+    badgeColor: 'bg-cyan-100 text-cyan-800 border-cyan-200',
+    focus: 'How it works, everyday engineering, hidden mechanics, cutaway diagrams, clever design.',
+    forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'mcgg', 'stickman', 'pz ego', 'fakta unik', 'gameplay'],
+    seriesPreset: {
+      seriesName: 'COREWORKS',
+      episodeLabel: 'S1E1',
+      lockedKeywords: 'coreworks, how it works, everyday engineering, hidden mechanics',
+    },
+    intentTemplatesEn: [
+      'how {entity} works',
+      '{entity} engineering explained',
+      '{entity} hidden mechanics',
+      '{entity} cutaway diagram',
+      '{entity} mechanical design',
+      'inside {entity} mechanism',
+    ],
+    recommendedTags: [
+      'how it works',
+      'everyday engineering',
+      'hidden mechanics',
+      'engineering explained',
+      'cutaway diagram',
+      'technical blueprint',
+      'modern machines',
+      'infrastructure explained',
+      'mechanical design',
+      'how things work',
+      'engineering shorts',
+      'science and technology',
+      'coreworks',
+      'clever design',
+      'machine mechanism',
+    ],
+  },
+  {
+    id: 'coreworks-long',
+    backendId: 'coreworks_long',
+    channelId: 'coreworks',
+    channelName: 'CoreWorks',
+    channelShort: 'CW',
+    label: 'CoreWorks Long-form',
+    format: 'Long-form',
+    youtubeCategory: 'Science & Technology',
+    shortTitleHashtags: '',
+    defaultLanguage: 'en',
+    defaultLanguageLabel: 'English',
+    badgeColor: 'bg-sky-100 text-sky-800 border-sky-200',
+    focus: 'Deep dives into everyday engineering, hidden mechanics, modern machines, infrastructure, 3D cutaway blueprint explanations.',
+    forbiddenTerms: ['mobile legends', 'mlbb', 'magic chess', 'mcgg', 'stickman', 'pz ego', 'fakta unik', 'gameplay'],
+    seriesPreset: {
+      seriesName: 'COREWORKS',
+      episodeLabel: 'S1E1',
+      lockedKeywords: 'coreworks, how it works, everyday engineering, 3d cutaway blueprint',
+    },
+    intentTemplatesEn: [
+      'how {entity} works',
+      '{entity} engineering explained',
+      '{entity} 3d cutaway blueprint',
+      '{entity} hidden mechanics',
+      '{entity} modern machine breakdown',
+      '{entity} infrastructure explained',
+    ],
+    recommendedTags: [
+      'how it works',
+      'everyday engineering',
+      'hidden mechanics',
+      'engineering explained',
+      'cutaway diagram',
+      'technical blueprint',
+      'modern machines',
+      'infrastructure explained',
+      'mechanical design',
+      '3d cutaway explanation',
+      'engineering documentary',
+      'science and technology',
+      'how machines work',
+      'coreworks',
+      'industrial engineering',
     ],
   },
 ];
@@ -610,6 +702,14 @@ class KingpitexLocalDB {
           sourceType: 'Internal QC Baseline',
           updatedAt: new Date().toISOString(),
         },
+        {
+          id: 'kb-coreworks-1',
+          specializationId: 'coreworks-long',
+          topic: 'Engineering Cutaway SEO Baseline',
+          patternSummary: 'Fokus pada frasa how it works, cutaway diagram, dan hidden mechanics dalam Bahasa Inggris (Science & Technology).',
+          sourceType: 'Internal QC Baseline',
+          updatedAt: new Date().toISOString(),
+        },
       ];
       for (const kb of seeds) {
         await this._tx('seo_knowledge', 'readwrite', (s) => s.put(kb));
@@ -778,6 +878,11 @@ const CANONICAL_SYNONYMS = {
   faktanya: 'fakta',
   sejarahnya: 'sejarah',
   misterinya: 'misteri',
+  machines: 'machine',
+  diagrams: 'diagram',
+  blueprints: 'blueprint',
+  mechanics: 'mechanic',
+  designs: 'design',
 };
 
 function normalizeStemToken(word) {
@@ -848,6 +953,7 @@ function extractSmartSEOCandidates(title, description, spec) {
     'this', 'watch', 'video', 'full', 'episode', 'part', 'story', 'new', 'best', 'ever',
     'mobile', 'legends', 'mlbb', 'magic', 'chess', 'mcgg', 'go', 'stickman', 'shorts', 'short',
     'bintang', 'hero', 'combo', 'synergy', 'gameplay', 'tutorial', 'fakta', 'misteri', 'sejarah',
+    'works', 'howitworks', 'coreworks',
   ]);
 
   const cleanWords = (txt) =>
@@ -1013,7 +1119,7 @@ function calculateObjectiveQCScore(pkg, spec) {
 }
 
 /**
- * AUTO-FULL FINALIZER (V1.5 — Mode Series + Shorts 1 Niche #SHORTS + Smart SEO Tags)
+ * AUTO-FULL FINALIZER (V1.6 — 10 Spesialisasi + Mode Series + Shorts 1 Niche #SHORTS + Smart SEO Tags)
  */
 function enforceAutoFinalPackage(rawPkg, spec, seriesConfig = null) {
   const autoFixes = [];
@@ -1480,7 +1586,7 @@ function runKingpitexQC({ parsed, specializationId, supporting, seriesConfig = n
   return {
     id: crypto.randomUUID(),
     timestamp: new Date().toISOString(),
-    sourceEngine: `Smart SEO Auto-Finalizer V1.5 (Local)${seriesBadge}`,
+    sourceEngine: `Smart SEO Auto-Finalizer V1.6 (Local)${seriesBadge}`,
     specialization: {
       id: spec.id,
       channelId: spec.channelId,
@@ -1488,6 +1594,7 @@ function runKingpitexQC({ parsed, specializationId, supporting, seriesConfig = n
       channelShort: spec.channelShort,
       label: spec.label,
       format: spec.format,
+      youtubeCategory: spec.youtubeCategory || '',
       defaultLanguageLabel: spec.defaultLanguageLabel,
       badgeColor: spec.badgeColor,
     },
@@ -1579,7 +1686,7 @@ function mapWorkerHistoryRowToUI(row) {
   const qcResult = {
     id: row.id,
     timestamp: row.created_at,
-    sourceEngine: 'Cloudflare Worker + Smart SEO V1.5',
+    sourceEngine: 'Cloudflare Worker + Smart SEO V1.6',
     specialization: {
       id: spec.id,
       channelId: spec.channelId,
@@ -1587,6 +1694,7 @@ function mapWorkerHistoryRowToUI(row) {
       channelShort: spec.channelShort,
       label: spec.label,
       format: spec.format,
+      youtubeCategory: spec.youtubeCategory || '',
       defaultLanguageLabel: spec.defaultLanguageLabel,
       badgeColor: spec.badgeColor,
     },
@@ -1899,7 +2007,7 @@ function DashboardView({
             QC Publisher Command Center
           </h2>
           <p className="text-sm text-slate-600">
-            Smart SEO V1.5: Judul ALL CAPS, format Shorts (1 niche + #SHORTS), anti-tag mirip 450–550 chars, &amp; Mode Series.
+            Smart SEO V1.6: 10 Spesialisasi (termasuk CoreWorks), ALL CAPS, Shorts (1 niche + #SHORTS), &amp; Mode Series.
           </p>
         </div>
         <button
@@ -1988,7 +2096,7 @@ function DashboardView({
           <p className="text-xs text-slate-600">
             {activeQCResult
               ? `Active QC: ${activeQCResult.scoreAfter.total}/100 (${activeQCResult.publishingReadiness.overallStatus})`
-              : 'Mode V1.5 aktif: Shorts #SHORTS + Mode Series + Anti-Tag Mirip.'}
+              : 'Mode V1.6 aktif: 10 Spesialisasi + Shorts #SHORTS + Mode Series.'}
           </p>
           <p className="text-[11px] text-slate-500">
             Storage: {backendConnected ? 'Cloudflare D1 + Gemini Free Tier' : `Local DB (${DB_CONFIG.name})`}
@@ -1996,12 +2104,12 @@ function DashboardView({
         </div>
       </div>
 
-      {/* 8 Specializations Grid */}
+      {/* 10 Specializations Grid */}
       <div className="space-y-3">
         <h3 className="text-sm font-extrabold text-slate-800 uppercase tracking-wider">
-          8 Spesialisasi QC Terisolasi
+          10 Spesialisasi QC Terisolasi
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
           {SPECIALIZATIONS.map((spec) => (
             <button
               key={spec.id}
@@ -2177,6 +2285,7 @@ function MetadataQCView({
     const content = [
       `KINGPITEX AHLI METADATA — FINAL PUBLISHING PACKAGE`,
       `Specialization : ${res.specialization.label} (${res.specialization.format} | ${res.specialization.defaultLanguageLabel})`,
+      res.specialization.youtubeCategory ? `Category       : ${res.specialization.youtubeCategory}` : null,
       `QC Status      : ${res.publishingReadiness.overallStatus}`,
       `Real Score     : ${res.scoreBefore.total}/100 -> ${res.scoreAfter.total}/100`,
       `Engine         : ${res.sourceEngine}`,
@@ -2195,7 +2304,9 @@ function MetadataQCView({
       `[FINAL TAGS]`,
       pkg.tags,
       ``,
-    ].join('\n');
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
 
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -2303,6 +2414,11 @@ function MetadataQCView({
             </div>
             <div className="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600 space-y-1">
               <p><strong className="text-slate-800">Fokus Audit:</strong> {currentSpec.focus}</p>
+              {currentSpec.youtubeCategory && (
+                <p className="text-cyan-800 font-semibold">
+                  Kategori YouTube Default: {currentSpec.youtubeCategory}
+                </p>
+              )}
               {currentSpec.shortTitleHashtags && (
                 <p className="text-indigo-700 font-bold">
                   Auto-Akhiran Judul Shorts: {currentSpec.shortTitleHashtags}
@@ -2336,7 +2452,7 @@ function MetadataQCView({
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-600 mt-0.5">
-                    Nyalakan untuk episode berseri (misal CYBER STICKMAN 007, Road to Mythic, atau Dokumenter Berjilid) agar nomor episode, blok playlist, dan tag karakter tetap terkunci.
+                    Nyalakan untuk episode berseri (misal CoreWorks S1E1, CYBER STICKMAN 007, Road to Mythic, atau Dokumenter Berjilid) agar nomor episode, blok playlist, dan tag karakter tetap terkunci.
                   </p>
                 </div>
               </div>
@@ -2495,7 +2611,7 @@ function MetadataQCView({
                   type="text"
                   value={draftInput.hashtags}
                   onChange={(e) => setDraftInput((prev) => ({ ...prev, hashtags: e.target.value }))}
-                  placeholder="#mobilelegends #mlbb #shorts"
+                  placeholder="#howitworks #engineering #shorts"
                   className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 outline-none"
                 />
               </div>
@@ -2583,7 +2699,7 @@ function MetadataQCView({
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-sm font-bold shadow cursor-pointer"
             >
               {isAnalyzing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-              <span>{isAnalyzing ? 'Memproses Smart SEO V1.5...' : 'Auto-Fix & Finalize'}</span>
+              <span>{isAnalyzing ? 'Memproses Smart SEO V1.6...' : 'Auto-Fix & Finalize'}</span>
             </button>
           </div>
         </div>
@@ -2598,6 +2714,11 @@ function MetadataQCView({
                 {activeResult.specialization.label}
               </span>
               <p className="text-xs text-slate-500">Engine: {activeResult.sourceEngine}</p>
+              {activeResult.specialization.youtubeCategory && (
+                <p className="text-[11px] text-cyan-800 font-semibold">
+                  Category: {activeResult.specialization.youtubeCategory}
+                </p>
+              )}
             </div>
 
             <div className="flex flex-col items-center gap-1">
@@ -2850,7 +2971,7 @@ function QCHistoryView({
           onChange={(e) => setSpecFilter(e.target.value)}
           className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 outline-none"
         >
-          <option value="all">Semua Spesialisasi (8)</option>
+          <option value="all">Semua Spesialisasi (10)</option>
           {SPECIALIZATIONS.map((s) => (
             <option key={s.id} value={s.id}>
               {s.label}
@@ -2991,7 +3112,7 @@ function SEOIntelligenceView({
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">SEO Intelligence Knowledge DB</h2>
           <p className="text-xs text-slate-600">
-            Aturan isolasi 8 spesialisasi channel &amp; pengetahuan SEO mingguan otomatis via Cloudflare Cron tanpa biaya.
+            Aturan isolasi 10 spesialisasi channel &amp; pengetahuan SEO mingguan otomatis via Cloudflare Cron tanpa biaya.
           </p>
         </div>
 
@@ -3044,10 +3165,10 @@ function SEOIntelligenceView({
         </span>
       </div>
 
-      {/* 8 Channel Specialization Rules */}
+      {/* 10 Channel Specialization Rules */}
       <div className="space-y-2.5">
         <h3 className="text-sm font-extrabold text-slate-800 uppercase tracking-wider">
-          Aturan Isolasi 8 Spesialisasi Channel
+          Aturan Isolasi 10 Spesialisasi Channel
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {SPECIALIZATIONS.map((spec) => (
@@ -3061,6 +3182,11 @@ function SEOIntelligenceView({
                 </span>
               </div>
               <p className="text-xs text-slate-700">{spec.focus}</p>
+              {spec.youtubeCategory && (
+                <p className="text-[11px] text-cyan-800 font-semibold">
+                  Kategori YouTube: {spec.youtubeCategory}
+                </p>
+              )}
               {spec.shortTitleHashtags && (
                 <p className="text-[11px] text-indigo-700 font-semibold">
                   Hashtag Wajib di Judul: {spec.shortTitleHashtags}
@@ -3542,14 +3668,18 @@ export default function App() {
         const shortDirective = spec.format === 'Shorts' && spec.shortTitleHashtags
           ? `   - KHUSUS SHORTS: Akhiri finalTitle dengan "${spec.shortTitleHashtags}" (format: JUDUL ${spec.shortTitleHashtags}) dan total <= 100 karakter.`
           : '';
+        const categoryDirective = spec.youtubeCategory
+          ? `   - Kategori YouTube Default: ${spec.youtubeCategory}.`
+          : '';
         const seriesDirective = seriesConfig?.enabled
           ? `5. MODE SERIES AKTIF: Series="${seriesConfig.seriesName}", Episode="${seriesConfig.episodeLabel}", Tag Karakter/Lore Terkunci="${seriesConfig.lockedKeywords}". Pastikan penanda episode muncul rapi di finalTitle (ALL CAPS) dan seluruh tag karakter/lore terkunci wajib dipertahankan.`
           : '';
 
         const autoFinalDirective = [
-          '[WAJIB SMART SEO V1.5]',
+          '[WAJIB SMART SEO V1.6]',
           '1. finalTitle WAJIB HURUF KAPITAL SEMUA (ALL CAPS, tanpa satu pun huruf kecil) dan <= 100 karakter.',
           shortDirective,
+          categoryDirective,
           '2. finalTags WAJIB menghapus semua tag kembar atau hampir sama (urutan kata terbalik / sinonim tipis), lalu menggantinya dengan variasi 5 lapis niat pencarian YouTube hingga total panjang 470-515 karakter.',
           '3. finalHashtags optimal (Shorts 5-8, Long-form 8-15).',
           '4. Dilarang mengembalikan teks mentah yang sama atau status HOLD.',
@@ -3608,7 +3738,7 @@ export default function App() {
 
         const extraAutoFixItems = autoFixes.map((fix, idx) => ({
           key: `autofix-${fix.component.toLowerCase()}-${idx}`,
-          label: `${fix.component} (SMART SEO V1.5)`,
+          label: `${fix.component} (SMART SEO V1.6)`,
           status: 'CORRECTED',
           reason: fix.reason,
           expectedBenefit: fix.impact,
@@ -3623,7 +3753,7 @@ export default function App() {
           ...localResult,
           id: apiRes.id || localResult.id,
           timestamp: apiRes.createdAt || new Date().toISOString(),
-          sourceEngine: `Gemini AI (${apiRes.modelUsed || 'Free Tier'}) + Smart SEO V1.5${seriesTag}`,
+          sourceEngine: `Gemini AI (${apiRes.modelUsed || 'Free Tier'}) + Smart SEO V1.6${seriesTag}`,
           scoreBefore: realScoreBefore,
           scoreAfter: realScoreAfter,
           scoreDelta: realScoreAfter.total - realScoreBefore.total,
@@ -3656,7 +3786,7 @@ export default function App() {
         setIsViewingHistorical(false);
         setSaveNotice({
           type: 'saved',
-          message: `Smart SEO V1.5 selesai via ${apiRes.modelUsed || 'Gemini Free Tier'} (Skor Riil: ${realScoreBefore.total} → ${realScoreAfter.total}). Tinggal copas!`,
+          message: `Smart SEO V1.6 selesai via ${apiRes.modelUsed || 'Gemini Free Tier'} (Skor Riil: ${realScoreBefore.total} → ${realScoreAfter.total}). Tinggal copas!`,
         });
         await refreshWorkspaceData(endpoint, true);
         setIsAnalyzing(false);
@@ -3703,7 +3833,7 @@ export default function App() {
         if (!backendConnected || !getStoredWorkerToken()) {
           setSaveNotice({
             type: 'saved',
-            message: `Smart SEO V1.5 selesai (Skor Riil: ${localResult.scoreBefore.total} → ${localResult.scoreAfter.total}) — siap copas!`,
+            message: `Smart SEO V1.6 selesai (Skor Riil: ${localResult.scoreBefore.total} → ${localResult.scoreAfter.total}) — siap copas!`,
           });
         }
         await refreshWorkspaceData(endpoint, false);
